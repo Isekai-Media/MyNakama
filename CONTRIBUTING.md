@@ -120,7 +120,7 @@ module and the page together.
 ## Your contribution and its licence
 
 Nakama's code is under the [GNU Affero General Public License v3.0 only](./LICENSE) (AGPL-3.0-only). Every
-contributor agrees to the [Contributor Licence Agreement](./CLA.md) (**DRAFT, for a lawyer's read**). On your first
+contributor agrees to the [Contributor Licence Agreement](./CLA.md) (it applies now, and is under legal review). On your first
 pull request, a bot asks you to sign it; a pull request is merged only once it is signed. In short:
 
 - you keep your copyright, and grant the project owner the right to use your contribution and to **relicense** it,

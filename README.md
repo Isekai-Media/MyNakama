@@ -111,8 +111,8 @@ Logs are in the `logs` folder inside the data folder (Settings › About and pri
 
 Contributions are welcome. [CONTRIBUTING.md](./CONTRIBUTING.md) says how to build Nakama from source, which checks a
 change must pass, and how to propose it. The maintainer reviews every pull request, and a pull request is merged only
-once its author has signed the [Contributor Licence Agreement](./CLA.md) (a draft). Please follow the
-[code of conduct](./CODE_OF_CONDUCT.md).
+once its author has signed the [Contributor Licence Agreement](./CLA.md) (it applies now, and is under legal review).
+Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 How the code is laid out: [ARCHITECTURE.md](./ARCHITECTURE.md). Every doc, one page per part of the app:
 [docs/README.md](./docs/README.md).
