@@ -43,7 +43,7 @@ it('reads each state from the daemon answers, and null when one is missing', () 
   });
   expect(states).toEqual({ persona: null, mic: true, wake: false, voice: true, 'quiet-hours': true });
   expect(readToggles({})).toEqual({ persona: null, mic: null, wake: null, voice: null, 'quiet-hours': null });
-  // Unset wake: the profile decides (on at a desk, off on a stream).
-  expect(readToggles({ settings: { profile: 'desktop' } }).wake).toBe(true);
+  // Unset wake: the profile decides (off at a desk and on a stream).
+  expect(readToggles({ settings: { profile: 'desktop' } }).wake).toBe(false);
   expect(readToggles({ settings: { profile: 'streamer' } }).wake).toBe(false);
 });

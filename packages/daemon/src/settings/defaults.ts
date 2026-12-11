@@ -31,7 +31,7 @@ export function defaultSettings(): NakamaSettings {
     conversation: {
       silenceMs: SILENCE_MS.default, // 1500 since 2026-11-22 (settings/silence.ts); was 3000
       fillerAcks: false, // no "Hmm, let me think" unless the streamer turns it on
-      wake: {}, // `on` unset: the profile decides, on at a desk and off on a stream (resolveWakeOn, desktop mode)
+      wake: {}, // `on` unset: the profile decides, off on every profile (resolveWakeOn); a saved choice is kept
     },
     security: {
       chatCliSafeMode: true, // safe by default — chat CLIs get no tools

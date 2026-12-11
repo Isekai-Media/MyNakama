@@ -12,7 +12,7 @@ import type { WakeGateConfig } from './wakeGate.ts';
 export interface WakeConfig { names: string[] }
 interface Persona { id: string; displayName: string }
 
-/** `profile`: an unset switch is the profile's (`resolveWakeOn`: on at a desk, off on a stream). */
+/** `profile`: an unset switch is the profile's (`resolveWakeOn`: off on every profile until it is turned on). */
 export function resolveWakeConfig(wake: WakeSettings | undefined, persona: Persona, profile?: NakamaProfile | null): WakeConfig | null {
   if (!wake || !resolveWakeOn(wake, profile) || !persona.displayName?.trim()) return null;
   return { names: [persona.displayName, ...(wake.heardAs?.[persona.id] ?? [])] };

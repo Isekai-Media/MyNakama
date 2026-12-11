@@ -35,6 +35,17 @@ const MEASURED_SURFACE: Readonly<Record<string, Readonly<Record<string, Kind>>>>
   collaboration: fnTools('followup_task', 'interrupt_agent', 'list_agents', 'send_message', 'spawn_agent', 'wait_agent'),
 };
 /**
+ * The same session's list as Codex 0.177.1 declares it (four records of the conversation launch line): `request_user_input`
+ * is gone, and `list_agent_models` is new. Its own declaration: it lists the models helper agents could be started on,
+ * takes no arguments, and reads nothing else: no file, shell, network or agent. Declared, it is accepted as part of
+ * this list only, exactly; a call to it is still a stop (`toolCallProblem` reads the calls a session may make from
+ * `MEASURED_SURFACE`, where it is not).
+ */
+const MEASURED_SURFACE_0177: Readonly<Record<string, Readonly<Record<string, Kind>>>> = {
+  functions: { exec: 'custom', ...fnTools('wait', 'request_user_input_async', 'list_agent_models') },
+  collaboration: MEASURED_SURFACE.collaboration!,
+};
+/**
  * A tool the model catalog, not Codex's own switches, puts on the list: declared by Codex 0.167.0 when the model's
  * catalog entry names it in `experimental_supported_tools` (`~/.codex/models_cache.json`, fetched 2026-11-18:
  * gpt-6.2-sol and gpt-6.2-astra name it, the gpt-6 and gpt-5.6 families do not). Measured 2026-11-18 on the per-turn
@@ -66,18 +77,41 @@ const helperTool = (name: string): boolean => Object.hasOwn(MEASURED_SURFACE[HEL
 /** What a conversation session declares: the code runner's namespace and the helper agents, exactly. No catalog
  *  tool: a side message there could be spoken off the screen before Nakama reads its call. */
 export const CONVERSATION_SURFACE: MeasuredSurface = { spaces: MEASURED_SURFACE };
+/** Every list a conversation session was measured declaring, oldest first: a declared list must be exactly one of them. */
+export const CONVERSATION_SURFACES: readonly MeasuredSurface[] = [CONVERSATION_SURFACE, { spaces: MEASURED_SURFACE_0177 }];
 /** What a per-turn role declares, measured on Codex 0.167.0: the code runner's
  *  namespace alone. Four tools on the persona's model, three on the small one, plus the catalog tool its line falls
  *  to with the catalog's default model. */
 export const TURN_SURFACE: MeasuredSurface = { spaces: { functions: MEASURED_SURFACE.functions! }, fewerAllowed: true, catalogTools: CATALOG_TOOLS };
 
 /**
- * Why a declared tool list is not the measured one, in plain words; undefined when it is exactly that list.
+ * Why a declared tool list is none of the measured ones, in plain words; undefined when it is exactly one of them.
+ * Against several lists, the reason given is the one against the closest (the fewest tools off).
+ */
+export function surfaceProblem(tools: unknown, surface: MeasuredSurface | readonly MeasuredSurface[] = CONVERSATION_SURFACES): string | undefined {
+  const surfaces: readonly MeasuredSurface[] = Array.isArray(surface) ? surface : [surface as MeasuredSurface];
+  let closest: { text: string; off: number } | undefined;
+  for (const one of surfaces) {
+    const problem = problemAgainst(tools, one);
+    if (!problem) return undefined;
+    if (!closest || problem.off < closest.off) closest = problem;
+  }
+  return closest?.text;
+}
+
+/** The reason against one list, and how many tools it is off by (a switch-off named first counts as the most). */
+function problemAgainst(tools: unknown, surface: MeasuredSurface): { text: string; off: number } | undefined {
+  const text = problemText(tools, surface);
+  return typeof text === 'string' ? { text, off: Number.MAX_SAFE_INTEGER } : text;
+}
+
+/**
+ * Why a declared tool list is not this measured one, in plain words; undefined when it is exactly that list.
  * The three switch-offs the launch line asks for (the clock, goals, web search) are read here, from the record,
  * and named first: a launch flag that stopped working shows up as its tool coming back. So are the helper agents,
  * on a list that was measured without them.
  */
-export function surfaceProblem(tools: unknown, surface: MeasuredSurface = CONVERSATION_SURFACE): string | undefined {
+function problemText(tools: unknown, surface: MeasuredSurface): string | { text: string; off: number } | undefined {
   const measuredSpace = (space: string): boolean => Object.hasOwn(surface.spaces, space);
   if (!Array.isArray(tools) || !tools.length) return 'Codex declared no readable tool list.';
   const declared = new Map<string, string>(); // "namespace.tool" -> kind
@@ -114,7 +148,8 @@ export function surfaceProblem(tools: unknown, surface: MeasuredSurface = CONVER
   if (!extra.length && !missing.length && !otherKind.length && new Set(namespaces).size === namespaces.length && declared.size === toolCount) return undefined;
   const parts = [extra.length ? `not expected: ${listed(extra)}` : '', missing.length ? `missing: ${listed(missing)}` : '',
     otherKind.length ? `of another kind: ${listed(otherKind)}` : ''].filter(Boolean);
-  return `its tool list is not the one Nakama measured (${parts.join('; ') || 'a namespace or a tool is declared twice'}).`;
+  return { text: `its tool list is not the one Nakama measured (${parts.join('; ') || 'a namespace or a tool is declared twice'}).`,
+    off: extra.length + missing.length + otherKind.length };
 }
 
 /**
@@ -161,5 +196,5 @@ export const isHelperCall = (payload: Record<string, unknown>): boolean =>
 /** Nakama's own safety rules as one text: what is measured and what counts as a refusal. A remembered canary
  *  pass is kept under its hash (canaryCache.ts), so a Nakama that measures differently proves again. */
 export function safetyRulesText(): string {
-  return JSON.stringify([EXEC_REFUSAL, MEASURED_SURFACE, CATALOG_TOOLS, MEASURED_NESTED, GOALS, WEB, HELPER_NAMESPACE]);
+  return JSON.stringify([EXEC_REFUSAL, MEASURED_SURFACE, MEASURED_SURFACE_0177, CATALOG_TOOLS, MEASURED_NESTED, GOALS, WEB, HELPER_NAMESPACE]);
 }

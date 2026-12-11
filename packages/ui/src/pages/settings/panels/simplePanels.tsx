@@ -17,6 +17,7 @@ import { BackgroundDaemon } from './BackgroundDaemon.tsx';
 import { LOG_FOLDER_LABEL, logFolder } from './aboutView.ts';
 import { VoiceLibraryNotice } from '../../../components/VoiceLibraryNotice.tsx';
 import { VoiceTierPanel } from '../../../components/VoiceTierPanel.tsx';
+import { TIER_OFFERS_SHOWN } from '../../../lib/tierOffers.ts';
 import { VoiceInstallPanel } from '../../../voice/install/VoiceInstallPanel.tsx';
 import { LogsActions } from './LogsActions.tsx';
 
@@ -127,7 +128,7 @@ export function VoicePanel() {
       <Card icon="mic" title="Voice install" subtitle={VOICE_TEXT_MODE} collapsible={false}>
         <VoiceInstallPanel />
       </Card>
-      <VoiceTierPanel />
+      {TIER_OFFERS_SHOWN && <VoiceTierPanel />}
     </div>
   );
 }

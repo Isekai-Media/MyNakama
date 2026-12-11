@@ -513,9 +513,10 @@ export const WAKE_WORD_PATTERN = /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
 /** The most wake words, the most words in one, and the most "heard as" spellings per persona. */
 export const WAKE_LIMITS = { words: 12, wordsPerPhrase: 3, heardAsPerPersona: 12 } as const;
 /**
- * An unset wake switch: the profile decides, and a toggle overrides it. On at a desk; off on a stream and on an undecided install, as before.
+ * An unset wake switch: the profile decides, and a toggle overrides it. Off on every profile and on an undecided
+ * install: a new companion answers without being named until the user turns the switch on. A saved choice is kept.
  */
-const WAKE_ON_BY_PROFILE: Readonly<Record<NakamaProfile, boolean>> = { streamer: false, desktop: true };
+const WAKE_ON_BY_PROFILE: Readonly<Record<NakamaProfile, boolean>> = { streamer: false, desktop: false };
 /** Wake mode as the page and the switches read it: the stored choice, else the profile's. Only a boolean is a choice. */
 export function resolveWakeOn(wake: Pick<WakeSettings, 'on'> | undefined, profile: NakamaProfile | null | undefined): boolean {
   return typeof wake?.on === 'boolean' ? wake.on : profile ? WAKE_ON_BY_PROFILE[profile] : false;
@@ -530,7 +531,7 @@ export function resolveSaveHeard(saveHeard: unknown, profile: NakamaProfile | nu
   return typeof saveHeard === 'boolean' ? saveHeard : profile ? SAVE_HEARD_BY_PROFILE[profile] : true;
 }
 export interface WakeSettings {
-  /** Absent = the profile decides (`resolveWakeOn`: on at a desk, off on a stream). The chat window's mic row, the
+  /** Absent = the profile decides (`resolveWakeOn`: off on every profile until the user turns it on). The chat window's mic row, the
    *  Streamer section and Settings → Mic and speakers write it. */
   on?: boolean;
   /** RETIRED (wake by name, D6): loaded and validated, never read. Lowercase, trimmed, 1 to `wordsPerPhrase` words each. */

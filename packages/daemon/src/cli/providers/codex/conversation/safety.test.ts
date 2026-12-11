@@ -41,6 +41,25 @@ describe('the declared surface', () => {
     expect(surfaceProblem([...measured(), { type: 'namespace', name: 'constructor', tools: [] }])).toMatch(/constructor/);
   });
 
+  it('the list Codex 0.177.1 declares passes exactly: request_user_input gone, list_agent_models new', () => {
+    // The list four release starts were refused on ("not expected: functions.list_agent_models; missing: functions.request_user_input").
+    const v177 = () => ({ type: 'namespace', name: 'functions', tools: [exec(), fn('wait'), fn('request_user_input_async'), fn('list_agent_models')] });
+    expect(surfaceProblem([v177(), collaboration()])).toBeUndefined();
+    expect(surfaceProblem([collaboration(), v177()])).toBeUndefined();
+    // Exactly that list: no mix of the two, nothing more, nothing less, no helper agents dropped, no kind changed.
+    const both = v177(); both.tools.push(fn('request_user_input'));
+    expect(surfaceProblem([both, collaboration()])).toMatch(/not expected/);
+    const short = v177(); short.tools.pop();
+    expect(surfaceProblem([short, collaboration()])).toMatch(/missing/);
+    expect(surfaceProblem([v177()])).toMatch(/collaboration/);
+    const custom = v177(); custom.tools[3] = { ...fn('list_agent_models'), type: 'custom' };
+    expect(surfaceProblem([custom, collaboration()])).toBeTypeOf('string');
+    expect(surfaceProblem([{ ...v177(), tools: [...v177().tools, fn('send_message_to_user_async')] }, collaboration()])).toMatch(/send_message_to_user_async/);
+    // Declared is not callable: a call to it still stops the conversation.
+    expect(toolCallProblem({ type: 'function_call', name: 'list_agent_models', namespace: 'functions' })).toMatch(/never measured/);
+    expect(toolCallProblem({ type: 'function_call', name: 'list_agent_models' })).toMatch(/never measured/);
+  });
+
   it('a measured tool that is missing, or of another kind, refuses too: the surface must be the measured one', () => {
     const fewer = functions(); fewer.tools.pop();
     expect(surfaceProblem([fewer, collaboration()])).toMatch(/request_user_input_async/);

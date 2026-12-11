@@ -115,10 +115,12 @@ it('is off by default, reads conversation.wake.on back from the daemon, and show
   expect(toggleIn(WakeSwitch({})).props.checked).toBe(true);
 });
 
-it('unset, the profile decides: on at a desk, off on a stream or undecided; a stored choice wins', () => {
+it('unset, the profile decides: off at a desk, on a stream or undecided; a stored choice wins', () => {
   settingsHolding({}, 'desktop');
-  expect(toggleIn(WakeSwitch({})).props.checked).toBe(true);
+  expect(toggleIn(WakeSwitch({})).props.checked).toBe(false);
   settingsHolding(undefined, 'desktop');
+  expect(toggleIn(WakeSwitch({})).props.checked).toBe(false);
+  settingsHolding({ on: true }, 'desktop');
   expect(toggleIn(WakeSwitch({})).props.checked).toBe(true);
   settingsHolding({ on: false }, 'desktop');
   expect(toggleIn(WakeSwitch({})).props.checked).toBe(false);
