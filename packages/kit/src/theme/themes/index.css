@@ -1,0 +1,5 @@
+/* The theme registry: one line per theme. A new theme is one token file in this folder plus one line here
+   (README, Add a theme). The gallery reads this list, in this order, for its theme switch. */
+@import "./dark.css";
+@import "./light.css";
+@import "./purple.css";

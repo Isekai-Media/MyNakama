@@ -1,0 +1,38 @@
+{
+  "name": "nakama",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI co-hosts for your stream — desktop app",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@11.13.0",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "dev:daemon": "pnpm --filter @nakama/daemon dev",
+    "dev:ui": "pnpm --filter @nakama/ui dev",
+    "dev:concurrent": "concurrently -k -n daemon,ui -c blue,magenta \"pnpm dev:daemon\" \"pnpm dev:ui\"",
+    "dev": "tauri dev",
+    "dev:tauri": "tauri dev",
+    "dev:clean": "node scripts/dev/dev-clean.mjs",
+    "build:contracts": "pnpm --filter @nakama/contracts build",
+    "build:daemon": "pnpm build:contracts && pnpm --filter @nakama/daemon build",
+    "build:ui": "pnpm --filter @nakama/ui build",
+    "build": "pnpm build:ui && pnpm build:daemon",
+    "build:verify": "pnpm build",
+    "build:desktop": "node scripts/build/build-installer.mjs --desktop",
+    "build:release": "node scripts/build/build-release.mjs",
+    "build:installer": "node scripts/build/build-installer.mjs",
+    "build:desktop:offline": "pnpm build:desktop --config src-tauri/tauri.offline.conf.json && pnpm artifact:desktop:offline",
+    "artifact:desktop:offline": "node -e \"const fs=require('node:fs'),p=require('node:path'),dir=p.resolve(process.env.CARGO_TARGET_DIR||'src-tauri/target','release/bundle/msi');for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.msi')&&!n.endsWith('_offline.msi')))fs.renameSync(p.join(dir,name),p.join(dir,name.replace(/\\.msi$/,'_offline.msi')))\"",
+    "tauri": "tauri",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && pnpm test:node",
+    "test:node": "node scripts/dev/run-node-tests.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "concurrently": "^9.0.1",
+    "typescript": "^5.6.3"
+  }
+}

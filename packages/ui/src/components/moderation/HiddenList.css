@@ -1,0 +1,7 @@
+.hidden-chat { flex: none; max-height: 40%; overflow: auto; padding: .4em .6em; color: var(--c-text); background: var(--c-panel); border-bottom: 1px solid var(--c-border); font-size: .75rem; text-shadow: none; }
+.hidden-chat summary { cursor: pointer; }
+.hidden-chat p, .hidden-chat li > span { color: var(--c-muted); }
+.hidden-chat p { margin: .4em 0; }
+.hidden-chat ul { list-style: none; padding: 0; margin: 0; }
+.hidden-chat li { display: flex; flex-direction: column; align-items: flex-start; gap: .3em; padding: .5em 0; border-top: 1px solid var(--c-border); overflow-wrap: anywhere; white-space: pre-wrap; }
+.hidden-chat summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }

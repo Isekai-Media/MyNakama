@@ -1,0 +1,62 @@
+{
+ "source": "Claude Code 2.1.322, live probe 2026-11-11: real turns through the real CliPool (conversation role, opus, low effort) in a scratch folder, raw PTY chunks joined byte for byte. Two turns, each answered with one line, and two different turn-end repaints. Turn 1: only the empty prompt row, the bottom rule and the footer are repainted. Turn 2: the prompt row, then the footer row is overwritten in place from the column where \"esc to interrupt\" stood; no rule and no box are painted. In both, the whole box painted at submit, with \"esc to interrupt\" in its footer, is the last whole box in the stream. The record the CLI keeps of the same session held, per turn: one user line, one assistant line with stop_reason end_turn, one system line with subtype turn_duration.",
+ "cols": 120,
+ "buffer": "\u001b[?9001h\u001b[?1004h\u001b[?25l\u001b[2J\u001b[m\u001b[H\u001b]0;claude\u0007\u001b[?25h\u001b[?25l\u001b[?2004h\u001b[?2031h\u001b[?1004h\u001b]0;✳ Claude Code\u0007\u001b[38;2;215;119;87m ▐\u001b[48;2;0;0;0m▛███▛█\u001b[m\u001b[1m\u001b[3CClaude\u001b[1CCode\u001b[38;2;153;153;153m\u001b[22m\u001b[1Cv2.1.322\u001b[38;2;215;119;87m\r\n▝▜\u001b[48;2;0;0;0m█████\u001b[49m█▀\u001b[38;2;153;153;153m\u001b[2COpus\u001b[1C5.5\u001b[1Cwith\u001b[1Clow\u001b[1Ceffort\u001b[1C·\u001b[1CClaude\u001b[1CMax\u001b[38;2;215;119;87m\r\n ▝▝\u001b[3C▝▝\u001b[38;2;153;153;153m\u001b[3C~\\AppData\\Local\\Temp\\demo-probe-b2\\claude-ready\\after\\personas\\probe\u001b[38;2;255;193;7m\u001b[5;1H⚠\u001b[1CDeny\u001b[1Crule\u001b[1CREPL\u001b[1Cmatches\u001b[1Cno\u001b[1Ctool\u001b[1C·\u001b[1Ccheck\u001b[1Cfor\u001b[1Ctypos\u001b[38;2;136;136;136m\u001b[7;1H────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[m\r\n❯ \u001b[2mTry\u001b[1C\"fix\u001b[1Clint\u001b[1Cerrors\"\u001b[38;2;136;136;136m\u001b[22m\r\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[38;2;255;107;128m\u001b[10;3H⏵⏵\u001b[1Cdon't\u001b[1Cask\u001b[1Con \u001b[38;2;153;153;153m(shift+tab\u001b[1Cto\u001b[1Ccycle)\u001b[1C·\u001b[1C←\u001b[1Cfor\u001b[1Cagents\u001b[50C○\u001b[1Clow\u001b[1C·\u001b[1C/effort\u001b[8;3H\u001b[?25h\u001b[m\u001b[>0q\u001b[?u\u001b]7501;?\u0007\u001b[?25lIs water wet?\u001b[K\u001b[10;39H\u001b[15X\u001b[8;16H\u001b[?25h\u001b]0;◐ Claude Code\u0007\u001b[?25l\u001b[38;2;153;153;153m\u001b[48;2;55;55;55m\u001b[7;1H❯ \u001b[38;2;255;255;255mIs water wet?                                                                                                         \u001b[m\r\n\u001b[K\u001b[38;2;215;119;87m\r\n✢ Slithering…\u001b[K\u001b[m\u001b[10;3H\u001b[K\u001b[38;2;136;136;136m\r\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[38;2;153;153;153m\r\n❯ \u001b[38;2;136;136;136m\r\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[38;2;255;107;128m\u001b[14;3H⏵⏵\u001b[1Cdon't\u001b[1Cask\u001b[1Con \u001b[38;2;153;153;153m(shift+tab\u001b[1Cto\u001b[1Ccycle)\u001b[1C·\u001b[1Cesc\u001b[1Cto\u001b[1Cinterrupt\u001b[1C·\u001b[1C←\u001b[1Cfor\u001b[1Cagents\u001b[31C○\u001b[1Clow\u001b[1C·\u001b[1C/effort\u001b[12;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[9;1H*\u001b[12;3H\u001b[?25h\u001b[m\u001b[?25l\u001b[38;2;215;119;87m\u001b[9;1H✶\u001b[12;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[9;1H✻\u001b[12;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[9;1H✽\u001b[12;3H\u001b[?25h\u001b[m\u001b]0;◐ Is water wet\u0007\u001b[?25l\u001b[38;2;215;119;87m\u001b[9;1H✻\u001b[12;3H\u001b[?25h\u001b[m\u001b[?25l\u001b[38;2;215;119;87m\u001b[9;3HMetamo\u001b[1Cphosing… \u001b[12;3H\u001b[?25h\u001b[m\u001b]0;◑ Is water wet\u0007\u001b[?25l\u001b[38;2;153;153;153m\u001b[9;19H(1s · ↓\u001b[1C2 tokens)\u001b[12;3H\u001b[?25h\u001b[m\u001b[?25l\u001b[38;2;215;119;87m\u001b[9;1H✶\u001b[12;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[9;1H*\u001b[12;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[9;1H✢\u001b[12;3H\u001b[?25h\u001b[m\u001b]0;✳ Is water wet\u0007\u001b[?25l\u001b[38;2;255;255;255m\u001b[9;1H●\u001b[m\u001b[1C🎤 Reply: Depends on definition 🎤\u001b[1CEnd\u001b[38;2;153;153;153m\u001b[11;1H✻ Sautéed for 1s · done 2:14 PM\u001b[K\u001b[m\r\n\u001b[K\u001b[14;1H❯ \u001b[K\u001b[38;2;136;136;136m\r\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[38;2;255;107;128m\u001b[16;3H⏵⏵\u001b[1Cdon't\u001b[1Cask\u001b[1Con \u001b[38;2;153;153;153m(shift+tab\u001b[1Cto\u001b[1Ccycle)\u001b[1C·\u001b[1C←\u001b[1Cfor\u001b[1Cagents\u001b[50C○\u001b[1Clow\u001b[1C·\u001b[1C/effort\u001b[14;3H\u001b[?25h\u001b[?2004h\u001b[m\u001b[?25lIs\u001b[1Cfire\u001b[1Ccold?\u001b[16;39H\u001b[15X\u001b[14;16H\u001b[?25h\u001b]0;◑ Is water wet\u0007\u001b[?25l\u001b[38;2;153;153;153m\u001b[48;2;55;55;55m\u001b[13;1H❯ \u001b[38;2;255;255;255mIs fire cold?                                                                                                         \u001b[m\r\n\u001b[K\u001b[38;2;215;119;87m\r\n· Perambulating…\u001b[K\u001b[38;2;153;153;153m\r\n  ⎿  Tip: You can\u001b[1Ccontrol how big a workflow is just by prompting. Ask for a small workflow, cap it with\u001b[38;2;177;185;249m\u001b[1C\"use at most 5 \u001b[17;6Hagents\"\u001b[38;2;153;153;153m,\u001b[1Cor\u001b[1Cset\u001b[1Ca\u001b[1Cdefault\u001b[1Cwith\u001b[38;2;177;185;249m\u001b[1CDynamic\u001b[1Cworkflow\u001b[1Csize \u001b[38;2;153;153;153min\u001b[38;2;177;185;249m\u001b[1C/config\u001b[38;2;153;153;153m.\u001b[38;2;136;136;136m\u001b[19;1H────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[38;2;153;153;153m\r\n❯ \u001b[38;2;136;136;136m\r\n────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\u001b[38;2;255;107;128m\u001b[22;3H⏵⏵\u001b[1Cdon't\u001b[1Cask\u001b[1Con \u001b[38;2;153;153;153m(shift+tab\u001b[1Cto\u001b[1Ccycle)\u001b[1C·\u001b[1Cesc\u001b[1Cto\u001b[1Cinterrupt\u001b[1C·\u001b[1C←\u001b[1Cfor\u001b[1Cagents\u001b[31C○\u001b[1Clow\u001b[1C·\u001b[1C/effort\u001b[20;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[15;1H✢\u001b[20;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[15;1H*\u001b[38;2;153;153;153m\u001b[16C(0s · ↓\u001b[1C2 tokens)\u001b[20;3H\u001b[?25h\u001b[m\u001b[?25l\u001b[38;2;215;119;87m\u001b[15;1H✶\u001b[20;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[38;2;215;119;87m\u001b[15;1H✻\u001b[20;3H\u001b[?25h\u001b[m\u001b]0;✳ Is water wet\u0007\u001b[?25l\u001b[38;2;255;255;255m\u001b[15;1H●\u001b[m\u001b[1C🎤 Reply: No, hot 🎤 End\u001b[K\r\n\u001b[K\u001b[38;2;153;153;153m\r\n✻\u001b[1CSautéed for\u001b[1C0s\u001b[1C· done 2:14 PM\u001b[K\u001b[m\u001b[20;1H❯ \u001b[38;2;153;153;153m\u001b[22;42H← for agents\u001b[19X\u001b[20;3H\u001b[?25h\u001b[?25l\u001b[m\u001b[22;39H\u001b[K\u001b[20;3H\u001b[?25h",
+ "chunkEnds": [
+  16,
+  49,
+  55,
+  79,
+  97,
+  1044,
+  1047,
+  1052,
+  1065,
+  1113,
+  1131,
+  1875,
+  1922,
+  1925,
+  1969,
+  2016,
+  2063,
+  2085,
+  2129,
+  2132,
+  2194,
+  2197,
+  2216,
+  2281,
+  2284,
+  2328,
+  2375,
+  2422,
+  2425,
+  2444,
+  2910,
+  2921,
+  2973,
+  2992,
+  4091,
+  4139,
+  4231,
+  4234,
+  4279,
+  4327,
+  4349,
+  4554,
+  4587
+ ],
+ "turns": [
+  {
+   "runningPaintEnd": 1875,
+   "replyPaintAt": 2444,
+   "turnEnd": 2910
+  },
+  {
+   "runningPaintEnd": 4091,
+   "replyPaintAt": 4349,
+   "turnEnd": 4554
+  }
+ ]
+}

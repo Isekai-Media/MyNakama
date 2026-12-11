@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../src/theme/tokens.css";
+
+/* The gallery's own pages and mocks are scanned too (the kit's components come from tokens.css's @source). */
+@source "./";
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-display);
+  background: var(--c-bg);
+  color: var(--c-text);
+}

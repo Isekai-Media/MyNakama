@@ -1,0 +1,22 @@
+{
+  "name": "Baby dragon (D3)",
+  "category": "companion",
+  "scale": 1,
+  "animated": true,
+  "defaultClip": "stand_idle",
+  "loop": true,
+  "anchors": [],
+  "emissive": false,
+  "tier": "lite",
+  "notes": "D3 lives in this folder: prop.glb is its live model (the v3 rig plus every promoted clip) and the clip studio's Promote and Un-promote are the only things that write it, matched by path (library/props/d3/prop.glb). prop.glb is gitignored and never committed; receipts/ records each promote and demote with its rebuild-from-sources step, and creature.json is the engine-facing creature card Promote and Un-promote keep current. One skinned mesh, about 240k tris, over the LITE budget; decimation is a V1 item. The overlay passes defaultClip to the engine, which plays it (falling back to the first clip matching fly|loop|idle|anim only when defaultClip names no clip); defaultClip is stand_idle, and a demote refuses the clip it names. Placed as a scene prop because the avatar slot held only a humanoid model.",
+  "collision": {
+    "solid": false
+  },
+  "creature": {
+    "id": "d3",
+    "family": "winged-quadruped",
+    "kind": "dragon",
+    "rig": "v3",
+    "card": "creature.json"
+  }
+}

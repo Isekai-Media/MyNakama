@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "basis": "The transitions that exist only in the engine's code (companion/machine.ts), exported by the engine for the chain gate (the authoring tool's library/chain/gate.json `engineCode`, the same shape: joins, file, line, rule, basis), so the gate reads them from the engine instead of a hand-kept list. Each route names the code by `anchors` (strings that occur once in machine.ts); `line` is the first anchor's line, pinned by companion/engineRoutes.test.ts, which fails when the code moves until this file follows. `from`, `clip` and `to` say which loops and clips each joins, in the card's terms. Against D3's card they expand to 5 routes: a place loop per posture that needs a place (edge_sit, perch) for each of the first two, and the fall.",
+  "routes": [
+    {
+      "joins": "base-to-place-loop",
+      "file": "packages/ui/src/avatar/companion/machine.ts",
+      "line": 1540,
+      "anchors": ["a settle is a landing on a top it cannot stand on"],
+      "from": "baseLoop",
+      "clip": null,
+      "to": "the place posture's rest loop (postures.states[p].loop, where needs is set)",
+      "rule": "settle: landed on a top too small to stand on, it gathers from the base loop straight into a place posture's rest loop (perch) with no edge clip: a crossfade of postures.fades.rest only",
+      "basis": "Exists only in engine code (the 'settle' directive the navigator gives on a perch-only top); no data names a clip for it."
+    },
+    {
+      "joins": "place-loop-to-takeoff",
+      "file": "packages/ui/src/avatar/companion/machine.ts",
+      "line": 1681,
+      "anchors": ["Only a flight leaves a top it cannot stand on"],
+      "from": "the place posture's rest loop",
+      "clip": "flight.clips.takeOff",
+      "to": null,
+      "rule": "a perch-only top is left only by air: on the rest loop's seam, straight from the place posture's rest loop into the take-off clip (a crossfade of flight.fades.takeOff), not from the base loop's seam",
+      "basis": "Exists only in engine code (decideAtRest with a flyTo waiting on a perch-only top)."
+    },
+    {
+      "joins": "fall",
+      "file": "packages/ui/src/avatar/companion/machine.ts",
+      "line": 2401,
+      "anchors": ["  fall(clip: string | null): Play {", "  land(clip: string | null): Play {"],
+      "from": null,
+      "clip": "the caller's fall clip (the navigator: flight.clips.hover), then its landing clip (drop_landing, else flight.clips.land)",
+      "to": "baseLoop",
+      "rule": "fall and touchdown: at once (not on a seam, a FALL_FADE crossfade), the fall clip looping (the base loop when none), then the touchdown clip once, whose end returns to the base loop (with no landing clip, the base loop at once); the caller names the clips and no data does",
+      "basis": "Exists only in engine code (a drop off an edge, a ledge that vanished underfoot)."
+    }
+  ]
+}

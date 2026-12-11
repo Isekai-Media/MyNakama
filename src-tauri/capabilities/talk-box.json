@@ -1,0 +1,18 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "talk-box",
+  "description": "The talk box above the desktop companion: it reads the daemon's open answers and asks the shell for its few fixed writes. It never holds the panel token.",
+  "windows": [
+    "nakama-talk"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-daemon-url",
+    "allow-talk-send",
+    "allow-talk-toggle",
+    "allow-talk-open",
+    "allow-talk-close",
+    "allow-talk-can-send"
+  ]
+}

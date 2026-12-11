@@ -1,0 +1,15 @@
+/* One spoken reply, wherever it is read: the desk's strip, the Streamer section's AI panel. Theme tokens only. */
+.spoken-reply { font-size: 13px; color: var(--c-muted); overflow-wrap: anywhere; }
+.spoken-reply[data-latest="true"] { font-size: 16px; color: var(--c-text); }
+.spoken-reply-who { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+.spoken-reply-name { font-weight: 600; color: var(--c-accent); }
+.spoken-reply-ai {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid var(--c-border);
+  color: var(--c-muted);
+}
+.spoken-reply-source { font-size: 11px; color: var(--c-muted); }
+.spoken-reply-phrases { list-style: none; margin: 0; padding: 0; white-space: pre-wrap; }

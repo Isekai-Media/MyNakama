@@ -1,0 +1,51 @@
+{
+ "manifest": 2,
+ "note": "Test fixture for energyMoves.test.ts: the smallest unlabelled companion with mood pools (no clip carries a `set`), so the fallback is read by moods. It flies, so the range test has an air side to ignore. Not a shipped companion; no files behind its paths.",
+ "id": "fixture-moods",
+ "name": "Moods fixture",
+ "kind": "companion",
+ "family": "winged-quadruped",
+ "base": "stand",
+ "skeleton": { "family": "../family.json", "root": "Root", "joints": 1 },
+ "model": { "file": "model/fixture.glb" },
+ "scale": { "unit": "metre", "height": 0.5, "length": 0.5, "width": 0.3 },
+ "locomotion": {
+  "flight": { "hover": "hover", "forward": "fly_forward", "takeOff": "take_off", "land": "land", "speed": 2 },
+  "walk": { "clip": "walk", "speed": 0.5 },
+  "run": { "clip": "run", "speed": 1.3 }
+ },
+ "cycle": {
+  "idle": "stand",
+  "fidgets": ["look"],
+  "rest": ["sit"],
+  "sleep": { "loop": "sleep", "enter": [], "leave": [] },
+  "tour": [["stand", 1.5], ["look", 0], ["walk", 2, 30], ["run", 2, 60], ["hover", 2]]
+ },
+ "transitions": { "fade": { "default": 0.15 }, "blend": [["stand", "walk"]] },
+ "alerts": { "entry": { "mode": "immediate", "fade": 0.2 }, "return": { "fade": 0.4, "resume": ["stand"] }, "queue": 3, "reactions": {} },
+ "moods": {
+  "default": "calm",
+  "noRepeat": 1,
+  "sticky": 3,
+  "energy": { "Idle": "sleepy", "Calm": "calm", "Lively": "lively", "Hyper": "hyper" },
+  "pools": {
+   "sleepy": { "pause": [3, 7], "picks": [["sleep", 6, [10, 18]], ["sit", 3, [5, 8]], ["look", 1]] },
+   "calm": { "pause": [2, 5], "picks": [["look", 3], ["sit", 2, [5, 9]], ["walk", 3, [3, 5], 25], ["hover", 1.5, [3, 5]]] },
+   "lively": { "pause": [0.6, 1.8], "picks": [["jump", 3], ["walk", 1.5, [2, 3], 40], ["run", 2.5, [2, 3.5], 70]] },
+   "hyper": { "pause": [0.3, 1], "picks": [["jump", 2], ["run", 3, [2, 3], 90], ["fly_forward", 3, [3, 5], 20]] }
+  }
+ },
+ "clips": [
+  { "name": "stand", "frames": 96, "fps": 30, "loop": true, "kind": "posture", "travel": 0, "file": "clips/stand.glb" },
+  { "name": "sit", "frames": 96, "fps": 30, "loop": true, "kind": "posture", "travel": 0, "file": "clips/sit.glb" },
+  { "name": "sleep", "frames": 96, "fps": 30, "loop": true, "kind": "posture", "travel": 0, "file": "clips/sleep.glb" },
+  { "name": "walk", "frames": 32, "fps": 30, "loop": true, "kind": "gait", "travel": 0.5, "file": "clips/walk.glb" },
+  { "name": "run", "frames": 20, "fps": 30, "loop": true, "kind": "gait", "travel": 0.9, "file": "clips/run.glb" },
+  { "name": "hover", "frames": 48, "fps": 30, "loop": true, "kind": "gait", "travel": 0, "lift": 1, "file": "clips/hover.glb" },
+  { "name": "fly_forward", "frames": 48, "fps": 30, "loop": true, "kind": "gait", "travel": 2, "lift": 1, "file": "clips/fly_forward.glb" },
+  { "name": "take_off", "frames": 30, "fps": 30, "loop": false, "kind": "transition", "travel": 0, "from": "stand", "to": "hover", "file": "clips/take_off.glb" },
+  { "name": "land", "frames": 30, "fps": 30, "loop": false, "kind": "transition", "travel": 0, "from": "hover", "to": "stand", "file": "clips/land.glb" },
+  { "name": "look", "frames": 60, "fps": 30, "loop": false, "kind": "move", "travel": 0, "to": "stand", "file": "clips/look.glb" },
+  { "name": "jump", "frames": 30, "fps": 30, "loop": false, "kind": "move", "travel": 0, "to": "stand", "file": "clips/jump.glb" }
+ ]
+}

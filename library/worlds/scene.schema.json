@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nakama/world/scene.schema.json",
+  "title": "Nakama scene manifest (library/worlds/<id>/scene.json)",
+  "description": "The world format the engine reads. manifestVersion 2 is a companion stage; a scene.json without manifestVersion is version 1, an avatar world. Space is the engine's (docs/engine/contracts/README.md § Space): metres, +Y up, +Z toward the camera, +X right, origin on the ground line at the stage centre on the stage plane, facing = degrees about +Y with 0 facing +Z and positive counter-clockwise from above. Shape lives here; the relational laws (inside the frame, ids unique, per-stage rules) live in validate.mjs. Doc: docs/world/SCENE_MANIFEST.md.",
+  "type": "object",
+  "properties": {
+    "manifestVersion": { "enum": [1, 2] }
+  },
+  "if": { "required": ["manifestVersion"], "properties": { "manifestVersion": { "const": 2 } } },
+  "then": { "$ref": "#/$defs/v2" },
+  "else": { "$ref": "#/$defs/v1" },
+  "$defs": {
+    "vec2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "range": { "description": "[min, max], metres.", "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "facing": { "description": "Degrees about +Y: 0 faces +Z (the viewer), positive counter-clockwise from above.", "type": "number", "minimum": -360, "maximum": 360 },
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+
+    "v1": {
+      "description": "An avatar world (no manifestVersion). Lenient: unknown fields pass. The engine's reading rule is WORLD_REQUIREMENTS.md row 1.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tier": { "enum": ["lite", "ultra"] },
+        "sky": { "enum": ["transparent", "skybox", "color"] },
+        "skyColor": { "$ref": "#/$defs/hex" },
+        "atmosphere": { "type": "string" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "spawn": { "type": "object", "properties": { "pos": { "$ref": "#/$defs/vec3" }, "facing": { "$ref": "#/$defs/facing" } } },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "mode": { "enum": ["portrait", "full", "orbit", "birdseye"] },
+            "target": { "$ref": "#/$defs/vec3" },
+            "radius": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "navBounds": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": { "min": { "$ref": "#/$defs/vec2" }, "max": { "$ref": "#/$defs/vec2" } }
+        },
+        "pointsOfInterest": { "type": "array", "items": { "type": "object", "required": ["id", "anchor"] } },
+        "propSlots": { "type": "array", "items": { "type": "object", "required": ["id", "pos"] } }
+      }
+    },
+
+    "v2": {
+      "description": "A companion stage.",
+      "type": "object",
+      "required": ["manifestVersion", "stage", "extent", "ground", "depthBand", "spawn", "camera", "lighting", "contactShadow", "sky"],
+      "additionalProperties": false,
+      "properties": {
+        "manifestVersion": { "const": 2 },
+        "name": { "description": "Display label (the daemon falls back to the folder id).", "type": "string", "minLength": 1 },
+        "tier": { "enum": ["lite", "ultra"] },
+        "atmosphere": { "description": "Optional default atmosphere id: a built-in preset name in the engine's code. Nothing reads it from a world today; the world itself is baked flat.", "type": "string" },
+        "notes": { "type": "string" },
+
+        "stage": { "description": "The presenter this world is built for (STAGE.md).", "enum": ["obs", "desktop"] },
+        "extent": {
+          "description": "The authored frame: the world's width on the stage plane and its height above the ground line. The visible area at run time depends on the user's stage size; outside it is off stage, never an error.",
+          "type": "object",
+          "required": ["x", "yMax"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "$ref": "#/$defs/range" },
+            "yMax": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "ground": {
+          "description": "The ground line. It is y = 0 by definition; this block says how it looks and where it sits on screen.",
+          "type": "object",
+          "required": ["style", "screenFraction"],
+          "additionalProperties": false,
+          "properties": {
+            "style": { "enum": ["grass", "stone", "cloud", "snow", "wood", "autumn", "none"] },
+            "screenFraction": { "description": "The ground line's height on screen, as a fraction of the stage height from the bottom (0.1 = the test world's strip). Ignored on desktop: the taskbar sets it.", "type": "number", "minimum": 0, "maximum": 0.5 }
+          }
+        },
+        "depthBand": {
+          "description": "The Z band the companion lives in. near > far (+Z is toward the camera), both within ±2 m of the stage plane.",
+          "type": "object",
+          "required": ["near", "far"],
+          "additionalProperties": false,
+          "properties": {
+            "near": { "type": "number", "minimum": -2, "maximum": 2 },
+            "far": { "type": "number", "minimum": -2, "maximum": 2 },
+            "lanes": { "description": "Named preferred depths inside the band, e.g. { \"front\": 0.25, \"back\": -0.4 }.", "type": "object", "additionalProperties": { "type": "number" } }
+          }
+        },
+        "spawn": {
+          "description": "Where the companion starts: on the ground (y = 0) or on a perch's top.",
+          "type": "object",
+          "required": ["pos", "facing"],
+          "additionalProperties": false,
+          "properties": {
+            "pos": { "$ref": "#/$defs/vec3" },
+            "facing": { "$ref": "#/$defs/facing" },
+            "posture": { "description": "Optional (approved additive field, 2026-10-28, the face cam): how the companion starts there. Its surface must allow it (the ground allows stand, sit, lie and sleep).", "enum": ["stand", "sit", "lie", "sleep", "perch"] }
+          }
+        },
+        "perches": { "type": "array", "items": { "$ref": "#/$defs/perch" } },
+        "props": { "type": "array", "items": { "$ref": "#/$defs/prop" } },
+        "airObjects": { "type": "array", "items": { "$ref": "#/$defs/airObject" } },
+        "obstacles": {
+          "description": "Optional (WORLD_REQUIREMENTS.md row 10a): the solid volumes the companion never shares space with. A perch may sit on an obstacle's top.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/obstacle" }
+        },
+        "spots": {
+          "description": "Optional (approved additive field, 2026-10-16): the companion's named places, for its director. Each stands on the ground or a perch top.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/spot" }
+        },
+        "camera": {
+          "description": "The camera rig. No distance: the engine derives it from the companion's size setting.",
+          "type": "object",
+          "required": ["fovDeg", "pitchDeg"],
+          "additionalProperties": false,
+          "properties": {
+            "fovDeg": { "description": "Vertical field of view.", "type": "number", "exclusiveMinimum": 10, "exclusiveMaximum": 90 },
+            "pitchDeg": { "description": "Positive looks down.", "type": "number", "minimum": -30, "maximum": 30 },
+            "parallax": {
+              "description": "Slight camera drift for depth: at most maxOffsetM toward what it follows.",
+              "type": "object",
+              "required": ["maxOffsetM", "follows"],
+              "additionalProperties": false,
+              "properties": {
+                "maxOffsetM": { "type": "number", "minimum": 0, "maximum": 0.5 },
+                "maxAngleDeg": { "description": "Optional (approved additive field, 2026-10-16): the parallax orbit as an angle, degrees. The engine prefers it when present: the slide then looks the same relative to the companion at any companion size. maxOffsetM stays for older readers.", "type": "number", "minimum": 0, "maximum": 5 },
+                "follows": { "enum": ["mouse", "companion"] }
+              }
+            }
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "description": "Baked flat is the only V1 kind: the world's baked colours are final, multiplied by the tint uniform.", "const": "baked-flat" },
+            "tintKeys": {
+              "description": "The time-of-day tint: at least two keys, hours rising; the engine interpolates them by local time into one tint uniform. Absent = white.",
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["hour", "color"],
+                "additionalProperties": false,
+                "properties": { "hour": { "type": "number", "minimum": 0, "maximum": 24 }, "color": { "$ref": "#/$defs/hex" } }
+              }
+            },
+            "glow": {
+              "description": "The glow mark (approved additive field, 2026-10-16): how many triangles of world.glb carry each _GLOW mark (1 lamp: lit at every hour; 0.5 night: stars and fireflies, up as the tint darkens). Absent = the world has no glow faces. SCENE_MANIFEST.md § The glow mark.",
+              "type": "object",
+              "required": ["lamp", "night"],
+              "additionalProperties": false,
+              "properties": { "lamp": { "type": "integer", "minimum": 0 }, "night": { "type": "integer", "minimum": 0 } }
+            }
+          }
+        },
+        "contactShadow": {
+          "description": "The disc under the companion's feet, on every stage. The engine sizes it from the companion; the world sets its look.",
+          "type": "object",
+          "required": ["opacity", "softness"],
+          "additionalProperties": false,
+          "properties": { "opacity": { "$ref": "#/$defs/unit" }, "softness": { "$ref": "#/$defs/unit" } }
+        },
+        "sky": { "description": "Every companion stage composites over the game or desktop in V1.", "const": "transparent" }
+      }
+    },
+
+    "perch": {
+      "description": "A raised surface in SURFACE.md's shape: a flat top face at height y spanning x and z. The ground is never listed here.",
+      "type": "object",
+      "required": ["id", "kind", "y", "x", "z", "edges", "allows"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["ledge", "perch"] },
+        "follows": { "description": "Optional (approved additive field, 2026-11-02, the adjustable face cam): the id of an adjustable obstacle whose whole top this perch is. The authored y, x and z are its default; the engine moves it with the obstacle. SCENE_MANIFEST.md § The adjustable face-cam.", "$ref": "#/$defs/id" },
+        "y": { "type": "number", "exclusiveMinimum": 0 },
+        "x": { "$ref": "#/$defs/range" },
+        "z": { "$ref": "#/$defs/range" },
+        "edges": {
+          "description": "Per side: drop (open air below) or wall (blocked). exit is the ground's alone.",
+          "type": "object",
+          "required": ["xMin", "xMax", "zNear", "zFar"],
+          "additionalProperties": false,
+          "properties": {
+            "xMin": { "$ref": "#/$defs/perchEdge" },
+            "xMax": { "$ref": "#/$defs/perchEdge" },
+            "zNear": { "$ref": "#/$defs/perchEdge" },
+            "zFar": { "$ref": "#/$defs/perchEdge" }
+          }
+        },
+        "allows": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["stand", "walk", "sit", "lie", "sleep", "perch", "edge-sit", "takeoff", "land"] }
+        }
+      }
+    },
+    "perchEdge": { "enum": ["drop", "wall"] },
+
+    "prop": {
+      "description": "A prop instance. ref names the prop folder (library/props/<ref>/).",
+      "type": "object",
+      "required": ["id", "ref", "pos", "affordances"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ref": { "$ref": "#/$defs/id" },
+        "pos": { "description": "Where the prop's origin sits (as its prop.json defines the origin), world metres.", "$ref": "#/$defs/vec3" },
+        "facing": { "$ref": "#/$defs/facing" },
+        "affordances": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["kind", "contact"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["sit", "perch", "carry", "push"] },
+              "contact": { "description": "Where the companion meets the prop, prop-local metres before facing: seat, landing spot, jaw grip, push face.", "$ref": "#/$defs/vec3" }
+            }
+          }
+        },
+        "physics": {
+          "description": "A sphere against the ground and the perches (the V1 engine's whole physics). Required for carry and push.",
+          "type": "object",
+          "required": ["massKg", "radiusM", "bounce", "friction"],
+          "additionalProperties": false,
+          "properties": {
+            "massKg": { "type": "number", "exclusiveMinimum": 0 },
+            "radiusM": { "type": "number", "exclusiveMinimum": 0 },
+            "bounce": { "$ref": "#/$defs/unit" },
+            "friction": { "$ref": "#/$defs/unit" },
+            "rollingResistance": { "description": "Optional (approved additive field, 2026-10-16): a dimensionless coefficient; while rolling the ball slows by this times g, constant, until it stops.", "$ref": "#/$defs/unit" }
+          }
+        }
+      }
+    },
+
+    "spot": {
+      "description": "A named place: peek (where it peeks in from when it returns on stage), lookout (where it looks out from), nap (where it sleeps), play (where it plays).",
+      "type": "object",
+      "required": ["id", "kind", "pos"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["peek", "lookout", "nap", "play"] },
+        "pos": { "$ref": "#/$defs/vec3" },
+        "facing": { "$ref": "#/$defs/facing" }
+      }
+    },
+
+    "obstacle": {
+      "description": "A solid volume in metres. A box: center, size [width x, height y, depth z] before yawDeg (about +Y, like facing). An upright cylinder: base (the centre of its bottom), radiusM, heightM.",
+      "type": "object",
+      "required": ["id", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["box", "cylinder"] },
+        "center": { "$ref": "#/$defs/vec3" },
+        "size": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3 },
+        "yawDeg": { "$ref": "#/$defs/facing" },
+        "base": { "$ref": "#/$defs/vec3" },
+        "radiusM": { "type": "number", "exclusiveMinimum": 0 },
+        "heightM": { "type": "number", "exclusiveMinimum": 0 },
+        "adjustable": { "description": "Optional, a box only (approved additive field, 2026-11-02, the adjustable face cam): the streamer's setting this box follows. facecamRect is streamerSetup.facecamRect, { x, y, w, h } in canvas pixels at the streamer's OBS canvas, or null for the default: this box's screen.rectPx scaled from canvasPx to that canvas. The authored center and size are the default. SCENE_MANIFEST.md § The adjustable face-cam.", "enum": ["facecamRect"] },
+        "screen": {
+          "description": "Optional, a box only (approved additive field, 2026-10-28, the face cam): the stage-pixel rectangle the box's stage plane (z = 0) covers on canvasPx at companionPx, measured by placesProbe.mjs --rects. A film or review harness may draw it when debugOutline is true; nothing draws it on a live source. On an adjustable box it is the default rectangle, scaled to the streamer's canvas.",
+          "type": "object",
+          "required": ["canvasPx", "companionPx", "rectPx", "debugOutline"],
+          "additionalProperties": false,
+          "properties": {
+            "canvasPx": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+            "companionPx": { "type": "integer", "minimum": 1 },
+            "rectPx": {
+              "description": "Stage pixels from the top-left: x [left, right], y [top, bottom].",
+              "type": "object",
+              "required": ["x", "y"],
+              "additionalProperties": false,
+              "properties": { "x": { "$ref": "#/$defs/range" }, "y": { "$ref": "#/$defs/range" } }
+            },
+            "debugOutline": { "type": "boolean" }
+          }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "box" } } },
+      "then": { "required": ["center", "size"], "properties": { "base": false, "radiusM": false, "heightM": false } },
+      "else": { "required": ["base", "radiusM", "heightM"], "properties": { "center": false, "size": false, "yawDeg": false, "screen": false, "adjustable": false } }
+    },
+
+    "airObject": {
+      "description": "A sphere the flight path avoids (a cloud, a lantern). One the companion can land on is a perch instead.",
+      "type": "object",
+      "required": ["id", "center", "radiusM"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "center": { "$ref": "#/$defs/vec3" },
+        "radiusM": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

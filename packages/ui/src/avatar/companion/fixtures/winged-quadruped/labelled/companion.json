@@ -1,0 +1,48 @@
+{
+ "manifest": 2,
+ "note": "Test fixture (swap part 1): the shape part 2's dragon arrives in. Every clip carries the base set's two labels (set, role), the top level says canFly (and agrees with locomotion.flight), and springs is an exaggerated spring profile inside the engine's bounds. No model ships with it: the import test lays one tiny real glTF in for every file the manifest names, at the stated size.",
+ "id": "labelled",
+ "name": "Labelled flier (fixture)",
+ "kind": "dragon",
+ "family": "winged-quadruped",
+ "skeleton": { "family": "../family.json", "root": "Root", "joints": 7 },
+ "model": { "file": "model/labelled-lean.glb", "bytes": 5784 },
+ "scale": { "unit": "metre", "height": 0.5, "length": 1, "width": 0.4 },
+ "base": "stand",
+ "canFly": true,
+ "locomotion": {
+  "flight": { "hover": "hover", "forward": "fly_forward", "takeOff": "take_off", "land": "land", "speed": 1.5 },
+  "walk": { "clip": "walk", "speed": 0.4 },
+  "run": null
+ },
+ "cycle": { "idle": "stand", "fidgets": ["look_around"], "rest": ["stand"], "tour": [["walk", 3], ["stand", 2]] },
+ "transitions": { "fade": { "default": 0.25 }, "blend": [] },
+ "alerts": {
+  "entry": { "mode": "immediate", "fade": 0.15 },
+  "return": { "fade": 0.3, "resume": ["stand"] },
+  "queue": 3,
+  "reactions": { "follow": "dance_bounce" }
+ },
+ "sockets": {},
+ "springs": {
+  "floor": 0,
+  "follow": 0.9,
+  "chains": [
+   { "name": "tail", "joints": ["Tail1", "Tail2", "Tail3"], "stiffness": [2.6, 1.8, 1.2], "drag": 0.22, "gravity": 0.12, "radius": 0.03, "limit": [12, 20, 30], "floor": true },
+   { "name": "ear_L", "joints": ["Ear_L"], "stiffness": 3.2, "drag": 0.3, "limit": 25 }
+  ]
+ },
+ "clips": [
+  { "name": "stand", "frames": 48, "fps": 24, "loop": true, "kind": "posture", "file": "clips/stand.glb", "travel": 0, "set": "idle", "role": "idle" },
+  { "name": "look_around", "frames": 72, "fps": 24, "loop": false, "kind": "move", "file": "clips/look_around.glb", "travel": 0, "from": "stand", "to": "stand", "set": "idle", "role": "idle" },
+  { "name": "walk", "frames": 32, "fps": 24, "loop": true, "kind": "gait", "file": "clips/walk.glb", "travel": 0.4, "set": "calm", "role": "locomotion" },
+  { "name": "dance_bounce", "frames": 48, "fps": 24, "loop": false, "kind": "move", "file": "clips/dance_bounce.glb", "travel": 0, "from": "stand", "to": "stand", "set": "hyper", "role": "dance" },
+  { "name": "spin", "frames": 60, "fps": 60, "loop": false, "kind": "move", "file": "clips/spin.glb", "travel": 0, "from": "stand", "to": "stand", "set": "lively", "role": "one-shot", "baseRow": "tail_chase" },
+  { "name": "take_off", "frames": 24, "fps": 24, "loop": false, "kind": "transition", "file": "clips/take_off.glb", "travel": 0, "from": "stand", "to": "hover", "set": "flying", "role": "transition" },
+  { "name": "hover", "frames": 32, "fps": 24, "loop": true, "kind": "posture", "file": "clips/hover.glb", "travel": 0, "air": true, "set": "flying", "role": "idle" },
+  { "name": "fly_forward", "frames": 32, "fps": 24, "loop": true, "kind": "gait", "file": "clips/fly_forward.glb", "travel": 1.5, "air": true, "set": "flying", "role": "locomotion" },
+  { "name": "land", "frames": 24, "fps": 24, "loop": false, "kind": "transition", "file": "clips/land.glb", "travel": 0, "from": "hover", "to": "stand", "set": "flying", "role": "transition" },
+  { "name": "sway_30", "frames": 60, "fps": 30, "loop": true, "kind": "posture", "file": "clips/sway_30.glb", "travel": 0, "set": "idle", "role": "idle" },
+  { "name": "sway_60", "frames": 120, "fps": 60, "loop": true, "kind": "posture", "file": "clips/sway_60.glb", "travel": 0, "set": "idle", "role": "idle" }
+ ]
+}

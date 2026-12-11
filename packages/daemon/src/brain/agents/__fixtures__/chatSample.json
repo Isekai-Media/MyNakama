@@ -1,0 +1,14 @@
+[
+  { "username": "sam", "text": "hey everyone", "expect": "wake", "rule": "first-time" },
+  { "username": "sam", "text": "this boss is brutal lol", "expect": "ignore", "rule": null },
+  { "username": "sam", "text": "how many deaths so far?", "expect": "wake", "rule": "question" },
+  { "username": "kit", "text": "@Nova what's your favourite snack", "expect": "wake", "rule": "mention" },
+  { "username": "kit", "text": "nova you're so cute", "expect": "wake", "rule": "mention" },
+  { "username": "kit", "text": "gg", "expect": "ignore", "rule": null },
+  { "username": "spammy", "text": "FREE FOLLOWERS http://bad.example", "expect": "drop", "rule": "spam" },
+  { "username": "kit", "text": "LETS GOOOOOOOO WE WON THIS IS HUGE", "expect": "drop", "rule": "spam" },
+  { "username": "mo", "text": "first time here!", "expect": "wake", "rule": "first-time" },
+  { "username": "mo", "text": "first time here!", "expect": "drop", "rule": "spam" },
+  { "username": "mo", "text": "ok", "expect": "ignore", "rule": null },
+  { "username": "mo", "text": "?", "expect": "ignore", "rule": null }
+]

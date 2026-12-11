@@ -1,0 +1,41 @@
+{
+  "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+  "event": {
+    "source": "Kick",
+    "type": "ChatMessage"
+  },
+  "data": {
+    "isAnonymous": false,
+    "user": {
+      "badges": [
+        {
+          "id": "broadcaster",
+          "name": "Broadcaster",
+          "info": "",
+          "imageUrl": "https://example.invalid/badge.png"
+        }
+      ],
+      "color": "#000000",
+      "monthsSubscribed": 0,
+      "isVerified": false,
+      "id": "000000001",
+      "login": "Placeholder_Viewer",
+      "name": "Placeholder_Viewer",
+      "type": "kick",
+      "profilePicture": "https://example.invalid/avatar.webp",
+      "role": 4,
+      "isSubscribed": true
+    },
+    "messageId": "00000000-0000-4000-8000-000000000003",
+    "parts": [
+      {
+        "type": "text",
+        "text": "placeholder chat line"
+      }
+    ],
+    "text": "placeholder chat line",
+    "isReply": false,
+    "isInternal": false,
+    "isTest": false
+  }
+}

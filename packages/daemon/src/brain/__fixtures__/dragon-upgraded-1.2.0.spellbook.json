@@ -1,0 +1,1348 @@
+{
+ "_fixture": "Trimmed from the dragon-upgraded-1.2.0.companion.zip package (companion.json sha256 8c455b04c0b16d5ba806f6ce1aaf01fe041bfcfdf27f6d4cf8d6daa8c389ec05) to the fields the Spellbook builder reads. Never installed: swap part 2 is held.",
+ "manifest": 2,
+ "id": "dragon",
+ "name": "Dragon",
+ "kind": "dragon",
+ "family": "winged-quadruped",
+ "version": "1.2.0",
+ "canFly": true,
+ "locomotion": {
+  "flight": {
+   "hover": "hover",
+   "forward": "fly_forward",
+   "takeOff": "stand_to_fly",
+   "land": "fly_to_stand",
+   "speed": 0.9
+  }
+ },
+ "energy": {
+  "idle": "Resting: it sleeps curled up, lies or sits, or rests its head on a perch with its tail hanging, and stretches now and then.",
+  "calm": "Calm: slow flight, glides and hovering; on the ground it walks, follows a scent, sits, looks around and grooms, or swings its tail from a perch.",
+  "lively": "Playful: it climbs, dives, weaves and loops in the air; on the ground it trots, prances, runs, pounces, jumps, plays and dances.",
+  "hyper": "Wild: bullet flight, sharp banks at speed, corkscrew rolls and power dives; on the ground it sprints, hunts, leaps and tears round. Mostly in the air."
+ },
+ "brain": {
+  "clips": [
+   {
+    "clip": "stand",
+    "does": "lands if it is flying and stands still: stand, land, stop"
+   },
+   {
+    "clip": "sit",
+    "does": "sits down and stays sitting: sit, sit down"
+   },
+   {
+    "clip": "lie",
+    "does": "lies down like a sphinx, head up: lie down, down"
+   },
+   {
+    "clip": "sleep",
+    "does": "curls up and sleeps until woken: sleep, nap, bedtime"
+   },
+   {
+    "clip": "dance",
+    "does": "dances on the spot until told to stop: dance, party"
+   },
+   {
+    "clip": "walk",
+    "does": "walks about on the ground: walk, wander"
+   },
+   {
+    "clip": "run",
+    "does": "runs about in bounds: run, zoomies on foot"
+   },
+   {
+    "clip": "hover",
+    "does": "takes off and holds the air in one place: hover, stay up"
+   },
+   {
+    "clip": "fly_forward",
+    "does": "takes off and flies about at an easy pace: fly, take off"
+   },
+   {
+    "clip": "glide",
+    "does": "glides with its wings held out: glide, soar"
+   },
+   {
+    "clip": "fly_fast",
+    "does": "flies fast with its wings swept back: fast, speed up, faster"
+   },
+   {
+    "clip": "fly_bullet",
+    "does": "tucks its wings and shoots along like a bullet: bullet, rocket, zoom"
+   },
+   {
+    "clip": "fly_bullet_roll",
+    "does": "a corkscrew at full speed, two turns: drill, corkscrew"
+   },
+   {
+    "clip": "fly_dive",
+    "does": "dives with its wings folded and sweeps back up: dive, swoop"
+   },
+   {
+    "clip": "fly_flip",
+    "does": "a loop the loop in the air: loop, loop the loop"
+   },
+   {
+    "clip": "fly_roll_left",
+    "does": "a barrel roll in the air: barrel roll, do a roll"
+   },
+   {
+    "clip": "fly_inverted",
+    "does": "rolls over and flies upside down for a moment: upside down"
+   },
+   {
+    "clip": "fly_wingover",
+    "does": "pulls up, tips over one wing and comes back: wingover, turn around"
+   },
+   {
+    "clip": "backflip",
+    "does": "a back flip on the spot off one wingbeat: backflip, flip"
+   },
+   {
+    "clip": "spin",
+    "does": "chases its own tail once round: spin, chase your tail"
+   },
+   {
+    "clip": "jump",
+    "does": "a high jump on the spot: jump, hop"
+   },
+   {
+    "clip": "pounce",
+    "does": "wiggles, then pounces forward: pounce, attack"
+   },
+   {
+    "clip": "roar",
+    "does": "roars with its wings half spread: roar, rawr"
+   },
+   {
+    "clip": "wing_flap",
+    "does": "stands tall and beats its wings three times: flap, show your wings"
+   },
+   {
+    "clip": "play_bow",
+    "does": "a play bow with its tail wagging: play, wanna play"
+   },
+   {
+    "clip": "stretch",
+    "does": "a long stretch and a yawn, then shakes its wings out: stretch, yawn"
+   },
+   {
+    "clip": "look",
+    "does": "looks round, left, right and up: look around, what is that"
+   }
+  ]
+ },
+ "alerts": {
+  "reactions": {
+   "follow": "event_follow",
+   "mention": "event_mention",
+   "sub": [
+    "event_sub",
+    "dance_wing_clap",
+    "dance_tail_sway",
+    "dance_hop_twirl",
+    "dance_head_bang"
+   ],
+   "raid": [
+    "event_raid",
+    "dance_wing_wave",
+    "dance_stomp_march",
+    "dance_rear_roar",
+    "dance_spin_flare"
+   ],
+   "cheer": [
+    "event_cheer",
+    "dance_bounce_pop",
+    "dance_paw_drum",
+    "dance_shimmy",
+    "dance_tail_whip"
+   ]
+  },
+  "air": {
+   "follow": "air_event_follow",
+   "mention": "air_event_mention",
+   "sub": [
+    "air_event_sub",
+    "air_dance_bob"
+   ],
+   "raid": [
+    "air_event_raid",
+    "air_dance_swing"
+   ],
+   "cheer": [
+    "air_event_cheer",
+    "air_dance_twist"
+   ]
+  }
+ },
+ "clips": [
+  {
+   "name": "stand",
+   "kind": "posture",
+   "role": "idle",
+   "set": "idle",
+   "note": "standing, wings folded: the ground hub; every ground one-shot starts and ends on its frame 0"
+  },
+  {
+   "name": "sit",
+   "kind": "posture",
+   "role": "idle",
+   "set": "idle",
+   "note": "sitting like a dog, hind feet laid flat, the tail curled round"
+  },
+  {
+   "name": "lie",
+   "kind": "posture",
+   "role": "idle",
+   "set": "idle",
+   "note": "lying like a sphinx, fore paws out ahead"
+  },
+  {
+   "name": "sleep",
+   "kind": "posture",
+   "role": "idle",
+   "set": "idle",
+   "note": "asleep, curled, chin by the fore paws; eyes: closed tells the face to hold the closed-eye frame"
+  },
+  {
+   "name": "walk",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "calm",
+   "note": "a brisk four-beat walk"
+  },
+  {
+   "name": "run",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "lively",
+   "note": "a bounding run, the wings tucked and bouncing once a bound"
+  },
+  {
+   "name": "dance",
+   "kind": "posture",
+   "role": "dance",
+   "set": "hyper",
+   "note": "a dance on the spot, four beats to the loop; it crossfades with the stand"
+  },
+  {
+   "name": "stand_to_sit",
+   "kind": "transition",
+   "role": "transition",
+   "set": "idle"
+  },
+  {
+   "name": "sit_to_stand",
+   "kind": "transition",
+   "role": "transition",
+   "set": "idle"
+  },
+  {
+   "name": "sit_to_lie",
+   "kind": "transition",
+   "role": "transition",
+   "set": "idle"
+  },
+  {
+   "name": "lie_to_sit",
+   "kind": "transition",
+   "role": "transition",
+   "set": "idle"
+  },
+  {
+   "name": "lie_to_sleep",
+   "kind": "transition",
+   "role": "transition",
+   "set": "idle",
+   "note": "two slow nods, then the head goes down"
+  },
+  {
+   "name": "wake",
+   "kind": "transition",
+   "role": "transition",
+   "set": "idle",
+   "note": "the head comes up, a wide yawn, a shake of the horns"
+  },
+  {
+   "name": "turn_left",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "calm",
+   "note": "a quarter turn on the spot; turn is degrees a second, one value a frame"
+  },
+  {
+   "name": "turn_right",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "calm"
+  },
+  {
+   "name": "about_left",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "lively",
+   "note": "about face in one hop; the wings throw it round, the turn is made in the air"
+  },
+  {
+   "name": "look",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "a look round: left, right, then up"
+  },
+  {
+   "name": "stretch",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "a long stretch with a yawn, then the wings unfurled wide and shaken out"
+  },
+  {
+   "name": "wing_flap",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "special",
+   "note": "stands tall and beats its wings three times on the spot"
+  },
+  {
+   "name": "play_bow",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "chest down, rump up, the tail going, a bounce: asks for a game"
+  },
+  {
+   "name": "jump",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "a high jump on the spot off one wingbeat; the clip carries the height"
+  },
+  {
+   "name": "pounce",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "a rump wiggle, then a leap forward that lands fore paws first; travel is units a second, one value a frame"
+  },
+  {
+   "name": "spin",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "chases its own tail once round"
+  },
+  {
+   "name": "roar",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "special",
+   "note": "a roar with the wings half spread and the tail lashing"
+  },
+  {
+   "name": "backflip",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "hyper",
+   "note": "a back flip on the spot, thrown by one wingbeat"
+  },
+  {
+   "name": "event_follow",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "lively"
+  },
+  {
+   "name": "event_sub",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "special"
+  },
+  {
+   "name": "event_raid",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "special"
+  },
+  {
+   "name": "event_cheer",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "special"
+  },
+  {
+   "name": "event_mention",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "its name said in chat: head up, horns flared, a chirp, a tilt"
+  },
+  {
+   "name": "hover",
+   "kind": "posture",
+   "role": "idle",
+   "set": "flying",
+   "note": "holding the air: the air hub for reactions and the vertical take-off and landing"
+  },
+  {
+   "name": "fly_forward",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "cruise: the air hub every air move starts and ends on"
+  },
+  {
+   "name": "fly_bank_left",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying"
+  },
+  {
+   "name": "fly_bank_right",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying"
+  },
+  {
+   "name": "glide",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "wings held out, no beat"
+  },
+  {
+   "name": "stand_to_fly",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "take-off and fly-out"
+  },
+  {
+   "name": "fly_to_stand",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "fly-in to a landing"
+  },
+  {
+   "name": "stand_to_hover",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "straight up into the hover"
+  },
+  {
+   "name": "hover_to_stand",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "straight down out of the hover"
+  },
+  {
+   "name": "fly_roll_left",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "barrel roll to the left"
+  },
+  {
+   "name": "fly_roll_right",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "barrel roll to the right"
+  },
+  {
+   "name": "fly_flip",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "a back loop; the clip carries the height, the travel list is the forward speed the engine carries"
+  },
+  {
+   "name": "fly_inverted",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "half a roll, a glide upside down, the other half"
+  },
+  {
+   "name": "fly_dive",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "a stoop and a pull-out; the clip carries the drop, the travel list the speed it gathers"
+  },
+  {
+   "name": "air_event_follow",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "flying"
+  },
+  {
+   "name": "air_event_sub",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "flying"
+  },
+  {
+   "name": "air_event_raid",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "flying"
+  },
+  {
+   "name": "air_event_cheer",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "flying"
+  },
+  {
+   "name": "air_event_mention",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "flying"
+  },
+  {
+   "name": "ball_grab",
+   "kind": "prop",
+   "role": "one-shot",
+   "set": "special",
+   "note": "takes the ball in its mouth from the ground just ahead; prop.at is where the mouth is on that frame (body axes, from the standing spot)"
+  },
+  {
+   "name": "ball_drop",
+   "kind": "prop",
+   "role": "one-shot",
+   "set": "special",
+   "note": "lets the ball fall from its mouth"
+  },
+  {
+   "name": "ball_toss",
+   "kind": "prop",
+   "role": "one-shot",
+   "set": "special",
+   "note": "tosses the ball up and ahead from its mouth"
+  },
+  {
+   "name": "ball_bat",
+   "kind": "prop",
+   "role": "one-shot",
+   "set": "special",
+   "note": "bats the ball away with a fore paw"
+  },
+  {
+   "name": "tail_bat",
+   "kind": "prop",
+   "role": "one-shot",
+   "set": "special",
+   "note": "bats a ball behind it with the end of its tail"
+  },
+  {
+   "name": "hurdle",
+   "kind": "obstacle",
+   "role": "one-shot",
+   "set": "special",
+   "note": "over an obstacle in stride on one great wingbeat; air: the frames it is off the ground"
+  },
+  {
+   "name": "box_up",
+   "kind": "obstacle",
+   "role": "one-shot",
+   "set": "special",
+   "note": "out of the run up on to an obstacle; the page adds the height"
+  },
+  {
+   "name": "box_down",
+   "kind": "obstacle",
+   "role": "one-shot",
+   "set": "special",
+   "note": "off an edge on spread wings and away at a run; the page takes the height off"
+  },
+  {
+   "name": "skid",
+   "kind": "obstacle",
+   "role": "transition",
+   "set": "hyper",
+   "note": "brakes, wings thrown open: from the run to a stand"
+  },
+  {
+   "name": "dance_wing_clap",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Wing clap: rears up, opens its wings and claps them together in front of its chest three times, the fore paws clapping with them"
+  },
+  {
+   "name": "dance_tail_sway",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Tail sway: hips and tail swing wide from side to side, the wing on the low side pops open, a bounce on every beat"
+  },
+  {
+   "name": "dance_hop_twirl",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Hop twirl: two little hops, then a big one the wings throw all the way round (a full turn in the air)"
+  },
+  {
+   "name": "dance_head_bang",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Head bang: bangs its head down on every beat, horns flicking, the fore paws stamping in turn"
+  },
+  {
+   "name": "dance_wing_wave",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Wing wave: wings spread to the room and a wave rolls through them from one tip to the other, the head following it"
+  },
+  {
+   "name": "dance_stomp_march",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Stomp march: marches on the spot, chest out, a high fore paw slammed down on every beat, wings pumping, a roar on the last"
+  },
+  {
+   "name": "dance_rear_roar",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Rear and roar: rears tall, beats its spread wings twice and sweeps a roar across the room, the tail lashing"
+  },
+  {
+   "name": "dance_spin_flare",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Spin flare: spins once round on the spot like a top, wings flared out and shivering, in four quick hops"
+  },
+  {
+   "name": "dance_bounce_pop",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Bounce pop: three quick bounces off all four feet, the wings popping open on each, the head rocking side to side"
+  },
+  {
+   "name": "dance_paw_drum",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Paw drum: chest down, rump up, the fore paws drum the ground fast in turn, the tail going like a flag"
+  },
+  {
+   "name": "dance_shimmy",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Shimmy: sinks low and comes up shaking its shoulders and half-open wings, the tail shivering behind"
+  },
+  {
+   "name": "dance_tail_whip",
+   "kind": "event",
+   "role": "dance",
+   "set": "special",
+   "note": "Tail whip: looks back at its own tail as it whips it round in circles over its back, with a hop"
+  },
+  {
+   "name": "air_dance_bob",
+   "kind": "event",
+   "role": "dance",
+   "set": "flying",
+   "note": "In the air: two big bobs up, the fore paws clapping under its chin, the tail wagging"
+  },
+  {
+   "name": "air_dance_swing",
+   "kind": "event",
+   "role": "dance",
+   "set": "flying",
+   "note": "In the air: swings wide to the left and to the right like a pendulum, wings at their widest, roaring"
+  },
+  {
+   "name": "air_dance_twist",
+   "kind": "event",
+   "role": "dance",
+   "set": "flying",
+   "note": "In the air: twists its hips left and right on every wingbeat, kicking a hind leg out each way, with two little jumps"
+  },
+  {
+   "name": "fly_climb",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Climb: nose 26 degrees up, deep slow beats (50 degrees each way), hind legs and tail trailing. climb is units a second up, for the engine to carry"
+  },
+  {
+   "name": "fly_descend",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Descent: a glide with the nose 15 degrees down and the wings swept back, no beat, the tail up as a rudder. climb is units a second (negative: down)"
+  },
+  {
+   "name": "fly_turn_left",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Quick turn left: rolls 45 degrees into it, pulls round a quarter turn in a second, levels out"
+  },
+  {
+   "name": "fly_turn_right",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Quick turn right"
+  },
+  {
+   "name": "fly_weave",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "Weave: an S through the air, a bank to the left then to the right, back on its line after two seconds"
+  },
+  {
+   "name": "fly_wingover",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "Wingover: pulls up until it almost hangs, tips over on its left wing and comes back down the way it came (a half turn)"
+  },
+  {
+   "name": "hover_turn_left",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Yaw left in the hover: the head looks round first, the right wing rows it round a quarter turn, the tail comes last"
+  },
+  {
+   "name": "hover_turn_right",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Yaw right in the hover"
+  },
+  {
+   "name": "fly_fast",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Fast flight: three shallow beats a second, wings swept back, body flat, neck stretched out, legs tight; 2.0 units a second"
+  },
+  {
+   "name": "fly_bullet",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Bullet: wings tucked to the flanks, no beat, the body an arrow rocking 5 degrees about its line; 2.8 units a second"
+  },
+  {
+   "name": "fly_fast_bank_left",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Sharp bank left at speed: rolled 86 degrees, the outside wing working harder; 140 degrees a second"
+  },
+  {
+   "name": "fly_fast_bank_right",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "flying",
+   "note": "Sharp bank right at speed"
+  },
+  {
+   "name": "fly_boost",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "Boost: rears up on two great beats, throws itself forward and sweeps its wings back; 0.9 to 2.0 units a second"
+  },
+  {
+   "name": "fly_brake",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "Air brake: nose up, wings thrown wide against the air, legs out, then it settles into the cruise; 2.0 to 0.9 units a second"
+  },
+  {
+   "name": "fly_bullet_roll",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "Corkscrew: two full turns about its line of flight with the wings tucked, in 1.2 seconds"
+  },
+  {
+   "name": "fly_power_dive",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "Power dive: over the nose with the wings shut, 68 degrees down at 3.6 units a second, then the wings bang open and throw it back up; the clip carries the drop"
+  },
+  {
+   "name": "perch",
+   "kind": "posture",
+   "role": "idle",
+   "set": "flying",
+   "note": "Perch: gathered on a small top like a gargoyle, paws close together, back rounded, wings tucked, the tail hanging down behind and swaying"
+  },
+  {
+   "name": "perch_rest",
+   "kind": "posture",
+   "role": "idle",
+   "set": "flying",
+   "note": "Perch rest: on the perch with its head laid down on the ledge between the fore paws, breathing slowly, the tail hanging"
+  },
+  {
+   "name": "edge_sit",
+   "kind": "posture",
+   "role": "idle",
+   "set": "flying",
+   "note": "Edge sit: sitting at an edge like a dog, the tail hanging straight down over it and swaying"
+  },
+  {
+   "name": "stand_to_perch",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "The fore paws are walked back, the hind paws hopped forward, and it settles on to the small top"
+  },
+  {
+   "name": "perch_to_stand",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying"
+  },
+  {
+   "name": "hover_to_perch",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "Straight down out of the hover on to a perch, the paws landing close together"
+  },
+  {
+   "name": "perch_to_hover",
+   "kind": "transition",
+   "role": "transition",
+   "set": "flying",
+   "note": "Off the perch straight up into the hover"
+  },
+  {
+   "name": "perch_look_down",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "Leans out and looks down over the edge, sweeping its head from side to side, the tail lifting as a counterweight"
+  },
+  {
+   "name": "perch_settle",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "Settling in: a wiggle from paw to paw, the wings rustled half open and tucked again, and it sinks a little lower"
+  },
+  {
+   "name": "edge_sit_tail_swing",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "flying",
+   "note": "On the edge the hanging tail swings like a pendulum, and it looks back over its shoulder at it"
+  },
+  {
+   "name": "trot",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "lively",
+   "note": "Trot: the dragon settles into a ground-covering trot, diagonal pairs of paws striking together, the long neck carried level and the folded wings jogging on its back a beat behind each footfall"
+  },
+  {
+   "name": "sniff",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Sniff: something has passed this way. The long neck reaches down until the nostrils are a finger above the ground, and the head quarters left and right along the scent in quick shallow sniffs before it lifts again"
+  },
+  {
+   "name": "scratch",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Scratch: sitting, the dragon rolls on to its right haunch, lifts its folded left wing clear and brings the left hind foot up and forward to rake the ribs behind the wing root, ten strokes a second, the head swung back to watch and the whole body shaking with it; then the foot goes down and it shakes its head"
+  },
+  {
+   "name": "idle_ear_radar",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Horn radar: the body holds still and listens. The head cants to a sound on its left, the left horn tipping out toward it, then to one on its right; then both horns rise together and the tail tip flicks"
+  },
+  {
+   "name": "dance_side_step",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Side step: a step-touch. The left paws step out and the right paws close to them, then back, then the same to the right; the head leans the way it goes, the tail swings out the other way, the folded wings bounce on the beat"
+  },
+  {
+   "name": "sprint",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "hyper",
+   "note": "Sprint: flat out. The hind pair drives and the fore pair catches, the long back bending and opening with every bound, the neck stretched low and level, the folded wings pressed down and bouncing once a bound, the tail streaming straight behind"
+  },
+  {
+   "name": "hunt_sprint",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "hyper",
+   "note": "Hunt sprint: the chase. The same flat-out gallop carried lower still, the head down level with the back and fixed on what it is after, the tail low and straight as a rudder, the paws skimming the ground"
+  },
+  {
+   "name": "dash",
+   "kind": "move",
+   "role": "transition",
+   "set": "hyper",
+   "note": "Dash: the launch. It drops on to its haunches and coils, the horns go back, and the hind legs throw it forward off the mark into the sprint, the folded wings left a beat behind"
+  },
+  {
+   "name": "run_leap",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "hyper",
+   "note": "Run leap: a bound over nothing, without breaking the run. The hind pair throws it, it hangs stretched out flat with all four paws off the ground and the folded wings floating up off its back, and the fore pair catches the run again"
+  },
+  {
+   "name": "sprint_drift",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "hyper",
+   "note": "Sprint drift: a power slide that turns the sprint round. It throws itself sideways and low, all four paws sliding, the tail swung out as a rudder and the outside wing lifting off its back; the turn comes round, the hind legs bite and it is away the other way"
+  },
+  {
+   "name": "hop",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Hop: a quick dip of the haunches and all four paws leave the ground together, a hand high, on the spot. The horns and the tail are left behind on the way up, the folded wings float off the back at the top, and everything rings once on the landing"
+  },
+  {
+   "name": "walk_sniff",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "calm",
+   "note": "Scent walk: it has found a trail. A slow four-beat walk with the long neck reached down and the nostrils carried just above the ground, the head swinging from one side of the trail to the other, the tail low and quiet behind"
+  },
+  {
+   "name": "proud",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Proud: the dragon draws itself up. The chest comes out, the chin and the tail go high, and it holds the pose with one slow look to the side to see who is watching; then a toss of the horns, and it stands down"
+  },
+  {
+   "name": "idle_ear_flick",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Horn flick: something tickles behind its left horn. The head twitches that way twice, the eyes slide after it, a quick shake of the whole head, and one last twitch to the right"
+  },
+  {
+   "name": "idle_curious_perk",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Curious perk: a sound to its left. The eyes go first, then the head turns on the long neck and tilts; three sniffs of the air; the tail holds still and only its tip flicks twice"
+  },
+  {
+   "name": "event_mention_perk",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Mention, the double take: it glances off to its right as if at something else, then the head whips back to you on the long neck, wide-eyed, horns up, and tilts the other way: you called?"
+  },
+  {
+   "name": "yawn",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Yawn: a big one. The jaw opens all the way with the head thrown back on the long neck, the eyes squeeze, it shivers at the top and the folded wings shiver with it; the mouth closes and it smacks its lips twice"
+  },
+  {
+   "name": "rear_up",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Rear up: it stands up on its hind legs to see further, front paws hanging at its chest, the tail pressed down behind as a third leg, and looks slowly to its left and then to its right; then it drops back on to all fours and the wings settle"
+  },
+  {
+   "name": "lie_chin_rest",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Lie, chin rest: lying, it lowers its chin on to the ground between its front paws and lets out a long sigh; only its eyes move, up to you, to one side, to the other; then it lifts its head again"
+  },
+  {
+   "name": "lie_knead",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Lie, knead: lying, eyes half shut, it kneads the ground with its front paws: one lifts and reaches, then presses down with the toes spread while the other lifts; the shoulders roll with it and the tail tip curls and uncurls"
+  },
+  {
+   "name": "groom",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Groom: sitting, it lifts its left front paw and brings its head down the long neck to lick it, then washes its face with the paw: two passes up over the cheek, the head leaning into each"
+  },
+  {
+   "name": "give_paw",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Give paw: sitting, it lifts its right front paw high and holds it out to you, pad forward, and shakes hands, up and down twice, with its head tilted; then it puts the paw down"
+  },
+  {
+   "name": "paw_wave",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Paw wave: hello. It shifts its weight to the right, lifts its left front paw high and waves it side to side four times, head tilted, the left wing lifting a little with the shoulder"
+  },
+  {
+   "name": "beg",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Beg: sitting, it rocks back and rises on to its haunches with its chest upright, the front paws hung limp in front of it, paddling in turn; it wobbles, tilts its head, and comes down"
+  },
+  {
+   "name": "dig",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Dig: neck down, it digs at the ground with both front paws, left, right, left, right, four strokes a second, the tail wagging and the folded wings jolting with each stroke; then it pushes its nose into the hole and sniffs"
+  },
+  {
+   "name": "roll_over",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Roll over: from lying, it rolls on to its back to its left, all four paws in the air, and wriggles its spine on the ground with its paws paddling and its jaw open; then it rolls back on to its belly and the wings refold"
+  },
+  {
+   "name": "dance_rear_clap",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Rear clap: it rocks back and stands up on its hind legs with its chest high, claps its front paws together four times on the half beat, bouncing with each, the folded wings bouncing a beat behind, and comes down"
+  },
+  {
+   "name": "idle_lazy_sway",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Lazy sway: it lets go a little. The tail sweeps slow and wide, the ears relax outward, one long sigh, one ear flicks"
+  },
+  {
+   "name": "idle_tail_curl",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Tail curl: the tail swings slowly round to its left side and lies in a curl; it looks back over its shoulder at it, the tip taps the floor three times, and the tail swings home"
+  },
+  {
+   "name": "idle_weight_shift",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Weight shift: it settles its weight on to its left legs and rests the right hind paw on the tip of its toes, hip dropped, like a horse at ease; a long sigh; it looks off to its right; then it stands square again"
+  },
+  {
+   "name": "idle_doze_nod",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Doze nod: it nods off on its feet. The head sinks in three slow stages with the ears sliding out and the tail drooping; then it jerks awake, ears bolt up, shakes its head once, and looks left and right to see if anyone noticed"
+  },
+  {
+   "name": "idle_paw_check",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Paw check: something is stuck to its right front paw. It lifts the paw and turns the pad up, lowers its head to look, gives it two licks, shakes the paw hard, and sets it down"
+  },
+  {
+   "name": "idle_look_up",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Look up: something drifts by overhead. The eyes find it to its right, the head comes up and follows it in a high arc all the way over to its left, mouth a little open; it loses it, and the tail tip flicks"
+  },
+  {
+   "name": "idle_air_sniff",
+   "kind": "move",
+   "role": "idle",
+   "set": "idle",
+   "note": "Air sniff: something is on the breeze. The nose goes up and works, five slow sniffs with the chest filling on each, while the head follows the scent across from one side to the other; then it lets it go"
+  },
+  {
+   "name": "sit_look_back",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Sit, look back: sitting, it turns its head right round over its left shoulder to look at its own tail lying beside it; the tail tip lifts and waves at it; a small sound; and it faces front again"
+  },
+  {
+   "name": "sleep_dream",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "idle",
+   "note": "Sleep, dream: asleep, it is running in a dream. All four paws twitch in a gallop, six times a second, the tail tip jerks, the ears flick, and it gives two small muffled woofs without waking; then it goes still again"
+  },
+  {
+   "name": "head_tilt",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Head tilt: what was that? A glance, the head rolls over to one side, then a little further, one ear pricked and the other fallen out; and back"
+  },
+  {
+   "name": "shake",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Shake: a full dry-off. It braces its paws wide and the shake starts at the head and travels down the back to the hips and out along the tail; ears and cheeks flap; the ears ring after"
+  },
+  {
+   "name": "sneeze",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Sneeze: the nose wrinkles and the head draws back, two sharp sniffs in, then the whole head snaps down with it; the ears fly forward, the tail jumps; a quick shake of the head after"
+  },
+  {
+   "name": "sit_wag",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Sit, wag: sitting, it looks up at you with a smile and its tail sweeps the floor behind it, side to side, twice a second; the front paws knead in turn and the ears bounce"
+  },
+  {
+   "name": "mood_sad",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "calm",
+   "note": "Sad: the head sinks and turns away, the ears fall back and out, the tail drops to the floor; one long sigh; the eyes come up to you for a moment and fall again"
+  },
+  {
+   "name": "prance",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "lively",
+   "note": "Prance: a show trot, two strides. The front paws are picked up high and curled, the chest is up, the head is carried high and rocks, the tail is up"
+  },
+  {
+   "name": "stalk",
+   "kind": "gait",
+   "role": "locomotion",
+   "set": "lively",
+   "note": "Stalk: a hunting creep, two slow strides. The belly is 50 mm lower than in a walk, the head is held low and dead level with the eyes fixed ahead, each paw is lifted high and set down softly, and the tail trails low and straight with only its tip twitching"
+  },
+  {
+   "name": "about_right",
+   "kind": "move",
+   "role": "locomotion",
+   "set": "lively",
+   "note": "About turn to its right: a hop that lands facing the other way. The head and the chest wind into the turn, it springs, turns half round in the air with the tail swung wide, and lands in a crouch"
+  },
+  {
+   "name": "yip",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Yip: two sharp barks. It draws back, snaps the jaw open with its chin up, and both front paws hop off the floor with each one"
+  },
+  {
+   "name": "bark",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Bark: two sharp barks. It draws back and snaps each one out with its whole chest, the front paws leaving the floor both times and the ears kicking back, tail up and wagging"
+  },
+  {
+   "name": "idle_happy_swish",
+   "kind": "move",
+   "role": "idle",
+   "set": "lively",
+   "note": "Happy swish: the tail comes up and swishes fast and wide, the hips answer it, the ears bounce, a small smile and a pant, the front paws knead"
+  },
+  {
+   "name": "idle_tippy_paws",
+   "kind": "move",
+   "role": "idle",
+   "set": "lively",
+   "note": "Tippy paws: it is waiting for you. Chin up, eyes on you, the front paws patter on the spot, left, right, left, right, and the tail wags along"
+  },
+  {
+   "name": "stalk_crouch",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Stalk crouch: it has seen something. It drops flat, belly 62 mm down, and freezes with one front paw held off the floor and its eyes locked; the paw goes down, the hips wind up with a wiggle, the tail tip twitching; then it lets it go and stands"
+  },
+  {
+   "name": "pounce_high",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Pounce high: the mousing dive. It crouches, springs almost straight up, 0.20 m, tips over at the top and comes down nose first with both front paws together on the spot, 0.28 m ahead, tail in the air; it pins it and noses under its paws"
+  },
+  {
+   "name": "pounce_double",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Pounce double: got it, no, got it. A quick short pounce, 0.26 m; it pins, looks up to its left: missed; and at once a second, bigger pounce, 0.32 m, and this time it holds the pin with its nose down over its paws"
+  },
+  {
+   "name": "play_feint",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Play feint: come on, chase me. Chest down and rump up in a play bow, it jumps its front paws to its left, back, to its right, back, and a half feint left, the hind paws planted and the tail wagging high: a dog daring you to move"
+  },
+  {
+   "name": "mood_angry",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Angry: the head comes down and forward, the hackles go up, the ears pin flat, the lips curl back off the teeth and tremble; the tail lashes; the right front paw stamps twice; one snap; and it lets go"
+  },
+  {
+   "name": "mood_surprised",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Surprised: a startle. It jumps back off all four paws with its ears bolt upright, eyes wide and jaw dropped, lands with its legs braced wide and its tail bristled straight up, freezes, then tilts its head"
+  },
+  {
+   "name": "event_follow_bow",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Follow, the bow: thank you kindly. The ears shoot up, then it dips its head and chest in a quick bow with the left front paw curled up under it and the tail wagging, and comes up with a tilt and a smile"
+  },
+  {
+   "name": "event_follow_twirl",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Follow, the twirl: the ears shoot up, it crouches and jumps a whole turn round on the spot with its tail flung out, lands facing you, yips once and wags"
+  },
+  {
+   "name": "event_mention_yip",
+   "kind": "event",
+   "role": "one-shot",
+   "set": "lively",
+   "note": "Mention, the yip: yes? Both ears snap up, it draws back and answers with one sharp bark, the front paws hopping off the floor with it, then tilts its head and wags"
+  },
+  {
+   "name": "zoomies",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "hyper",
+   "note": "Zoomies: it bolts into a gallop, tears round a tight circle to its left, flips over into a circle to its right, and brakes on the spot it started from"
+  },
+  {
+   "name": "pounce_long",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "hyper",
+   "note": "Pounce long: the kill leap. A deep crouch and a wiggle, then it launches flat and long, 0.85 m, stretched out like an arrow with the front paws reaching and the hind legs trailing straight, ears pinned; it lands front paws first and pins"
+  },
+  {
+   "name": "happy_hops",
+   "kind": "move",
+   "role": "one-shot",
+   "set": "hyper",
+   "note": "Happy hops: it cannot keep its paws on the floor. Three hops straight up on the spot, each higher than the last, 50, 75 and 110 mm, all four paws tucked, ears flying and the tail wagging the whole time"
+  },
+  {
+   "name": "dance_paw_shuffle",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Paw shuffle: the left front paw steps out to the side, taps and comes back, then the right; then two beats of double-time shuffle on all four paws, the head ticking side to side like a metronome"
+  },
+  {
+   "name": "dance_tail_whirl",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Tail whirl: six beats. The hind paws stand wide and the hips go round like a hoop, once every two beats; the tail turns a full circle every beat; the head rolls the other way with puffed cheeks and rolling eyes"
+  },
+  {
+   "name": "dance_pop",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Pop: one hop with everything spiked (paws splayed, ears up, tail straight up, nose flicked high), and a ta-da on the landing. The short bar that ends a dance with the voice"
+  },
+  {
+   "name": "dance_bow_flourish",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Bow and flourish: a showman's thank-you. The left front paw sweeps out long in front, the chest and the head go down over it in a deep bow with the tail fanned high and wagging, and it comes up with a toss of the head"
+  },
+  {
+   "name": "dance_wiggle_wag",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Wiggle wag: the front paws hop out, the chest dips, and the whole back half goes: the hips swing side to side four times a second with the hind paws tapping in turn and the tail wagging flat out over the back, chin up and panting; then it pops up"
+  },
+  {
+   "name": "dance_body_wave",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Body wave: a wave runs through it from the nose to the tail tip, two and a half times. The head dips, then the chest, then the back, then the hips, and the tail cracks it out behind like a whip"
+  },
+  {
+   "name": "dance_can_can",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Can-can: chest up, it kicks a front paw out high in front on each beat, left, right, left, the head rocking away from each kick; on the fourth beat both front paws go up together"
+  },
+  {
+   "name": "dance_howl_sway",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Howl sway: it sits back a little, throws its head right up and sings: two long howls with the jaw wide and the lips pushed out, the ears flat back, swaying side to side under it with the tail sweeping the other way"
+  },
+  {
+   "name": "dance_spin_hop",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Spin hop: four hops on the beat, a quarter turn to its left in each, so it goes once round and lands facing the way it began; the head and the chest lead each turn and the tail is thrown out behind it"
+  },
+  {
+   "name": "dance_side_hops",
+   "kind": "event",
+   "role": "dance",
+   "set": "hyper",
+   "note": "Side hops: four hops on the beat, side to side like a skier: to its left, right across to its right, back across to its left, and home; the body tips over the way it goes and the tail and the ears swing out the other way"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "companion": "d3",
+  "clips": {
+    "hover": { "kind": "loop", "speed": [0.85, 1.2], "amplitude": [0.85, 1] }
+  }
+}

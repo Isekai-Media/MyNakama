@@ -1,0 +1,201 @@
+/* The first run. Every colour is a kit theme variable (--c-*), mixed for glows; motion respects prefers-reduced-motion. */
+
+.nakama-onboarding {
+  --onboarding-glow-cyan: color-mix(in srgb, var(--c-info) 35%, transparent);
+  --onboarding-glow-violet: color-mix(in srgb, var(--c-accent) 35%, transparent);
+  --onboarding-warm: color-mix(in srgb, var(--c-warn) 90%, transparent);
+  --onboarding-sheen: color-mix(in srgb, var(--c-text) 8%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  background:
+    radial-gradient(60% 50% at 50% 35%, var(--onboarding-glow-violet), transparent 70%),
+    radial-gradient(40% 40% at 70% 70%, var(--onboarding-glow-cyan), transparent 70%),
+    var(--c-bg);
+  color: var(--c-text);
+}
+
+.nakama-onboarding__centre {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+@keyframes nakama-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── The whisper logo ─────────────────────────────────────────────── */
+.nakama-whisper {
+  position: relative;
+}
+.nakama-whisper > * {
+  position: absolute;
+  inset: 0;
+}
+.nakama-whisper__glow {
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--onboarding-glow-cyan), var(--onboarding-glow-violet) 45%, transparent 70%);
+  filter: blur(18px);
+  animation-name: nakama-whisper-glow;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+.nakama-whisper__big,
+.nakama-whisper__small {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+.nakama-whisper__big { animation-name: nakama-whisper-big; }
+.nakama-whisper__small { animation-name: nakama-whisper-small; }
+
+/* ── The stage the egg sits on ────────────────────────────────────── */
+.nakama-stage {
+  position: relative;
+}
+.nakama-stage--stream {
+  background: radial-gradient(45% 30% at 50% 62%, var(--onboarding-sheen), transparent 70%);
+}
+.nakama-stage--desktop {
+  background: linear-gradient(to bottom, transparent 60%, color-mix(in srgb, var(--c-text) 4%, transparent) 60%, transparent 100%);
+}
+
+/* ── The placeholder egg (the companion package's egg replaces it) ── */
+@keyframes nakama-egg-breathe {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+@keyframes nakama-egg-tremble {
+  0%, 100% { transform: rotate(calc(var(--tremble) * -7deg)) translateX(calc(var(--tremble) * -3px)); }
+  50% { transform: rotate(calc(var(--tremble) * 7deg)) translateX(calc(var(--tremble) * 3px)); }
+}
+@keyframes nakama-egg-hatch {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+@keyframes nakama-egg-burst {
+  0% { opacity: 0.2; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+.nakama-egg {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  transform-origin: 50% 90%;
+  animation: nakama-egg-breathe 3.2s ease-in-out infinite;
+}
+.nakama-egg > .nakama-egg__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 320ms ease-out;
+  animation: nakama-egg-tremble 120ms linear infinite;
+}
+.nakama-egg__light {
+  position: absolute;
+  inset: 20% 15% 15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--onboarding-warm), transparent 70%);
+  opacity: calc(var(--tremble) * 0.8);
+  filter: blur(24px);
+}
+.nakama-egg--hatching {
+  animation: none;
+}
+.nakama-egg--hatching > .nakama-egg__still {
+  animation: nakama-egg-hatch 1.8s ease-in both;
+}
+.nakama-egg--hatching > .nakama-egg__light {
+  opacity: 1;
+  animation: nakama-egg-burst 1.8s ease-out both;
+}
+
+/* ── The placeholder newborn: a warm light with eyes ──────────────── */
+.nakama-newborn {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  animation: nakama-fade-in 600ms ease-out both;
+}
+.nakama-newborn__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-on-accent), var(--onboarding-warm) 35%, var(--onboarding-glow-violet) 65%, transparent 72%);
+  animation: nakama-egg-breathe 3.2s ease-in-out infinite;
+}
+.nakama-newborn__eyes {
+  position: relative;
+  display: flex;
+  gap: 22px;
+}
+.nakama-newborn__eye {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-on-accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-accent) 25%, transparent);
+}
+.nakama-newborn__pupil {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  transition: transform 90ms ease-out;
+}
+
+/* ── The mode cards' small art (no species) ───────────────────────── */
+.nakama-home-card__art {
+  width: 120px;
+  height: 80px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--onboarding-glow-violet), var(--onboarding-glow-cyan));
+}
+.nakama-home-card__art--streamer {
+  border-radius: 12px 12px 4px 4px;
+  box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--c-text) 15%, transparent);
+}
+
+/* The Arrive moment (design § 11): the newborn turns and walks out of the main window's frame before the card. */
+.nakama-walk-out {
+  animation: nakama-walk-out 1.2s ease-in both;
+}
+@keyframes nakama-walk-out {
+  0% { transform: translateX(0) scaleX(1); opacity: 1; }
+  12% { transform: translateX(0) scaleX(-1); opacity: 1; }
+  100% { transform: translateX(70vw) scaleX(-1); opacity: 0; }
+}
+.nakama-arrive {
+  animation: nakama-fade-in 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nakama-walk-out {
+    animation: nakama-fade-in 0.3s reverse both;
+  }
+  .nakama-egg,
+  .nakama-egg > .nakama-egg__still,
+  .nakama-newborn__glow,
+  .nakama-newborn {
+    animation: none;
+  }
+  .nakama-egg--hatching > .nakama-egg__still {
+    animation: nakama-fade-in 1ms reverse both;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@nakama/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Every type and constant that crosses the daemon's sockets or HTTP, declared once.",
+  "license": "AGPL-3.0-only",
+  "exports": {
+    "./*": {
+      "nakama-source": "./src/*.ts",
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build/clean-dist.mjs && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

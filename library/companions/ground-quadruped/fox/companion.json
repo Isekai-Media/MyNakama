@@ -1,0 +1,9031 @@
+{
+  "manifest": 2,
+  "note": "The one file that loads this companion: the model, its skeleton family, every clip with its loop, speed and seam, which clip leads to which and with what fade, the alert reactions by event name, the idle cycle, the size, what it can and cannot do, where it holds things (sockets), its face (jaw, blink and mouth frames), how its head follows a target, and how it plays with the ball. Paths are relative to this folder. Written by tools/rig/new_companion.py; `clips` by the author script; `model` and `models` by tools/blender/lighten.py.",
+  "id": "fox",
+  "name": "Fox",
+  "kind": "fox",
+  "class": "ground animal",
+  "family": "ground-quadruped",
+  "skeleton": {
+    "family": "../family.json",
+    "root": "Root",
+    "joints": 33
+  },
+  "model": {
+    "file": "model/fox-16k-q-colour.glb",
+    "triangles": 15996,
+    "vertices": 7981,
+    "bytes": 843188,
+    "textures": "1024 colour only (JPEG)",
+    "lean": "normals and skin weights as 8-bit integers (KHR_mesh_quantization), colour map only, roughness 0.85",
+    "facing": "+z, y up (glTF)",
+    "fullDetail": {
+      "triangles": 60000,
+      "vertices": 29983,
+      "bytes": 13279756
+    }
+  },
+  "models": [
+    {
+      "label": "16k lean",
+      "file": "model/fox-16k-q-colour.glb",
+      "triangles": 15996,
+      "vertices": 7981,
+      "bytes": 843188,
+      "texture": 1024,
+      "note": "the default: tools/lean-model.mjs --quant --colour (normals and skin weights as 8-bit, the colour map only)"
+    }
+  ],
+  "scale": {
+    "unit": "metre",
+    "height": 0.5,
+    "length": 0.539,
+    "width": 0.298
+  },
+  "base": "stand",
+  "locomotion": {
+    "flight": false,
+    "walk": {
+      "clip": "walk",
+      "speed": 0.461
+    },
+    "run": {
+      "clip": "run",
+      "speed": 1.3445
+    },
+    "turn": {
+      "left": "turn_left",
+      "right": "turn_right",
+      "degrees": 90
+    },
+    "jump": {
+      "clip": "jump",
+      "height": 0.396
+    },
+    "pounce": {
+      "clip": "pounce",
+      "distance": 0.447,
+      "height": 0.073
+    },
+    "sprint": {
+      "clip": "sprint",
+      "speed": 2.4934
+    },
+    "trot": {
+      "clip": "trot",
+      "speed": 0.77
+    },
+    "prance": {
+      "clip": "prance",
+      "speed": 0.45
+    },
+    "stalk": {
+      "clip": "stalk",
+      "speed": 0.19
+    },
+    "hunt": {
+      "clip": "hunt_sprint",
+      "speed": 2.24
+    }
+  },
+  "cycle": {
+    "idle": "stand",
+    "fidgets": [
+      "look",
+      "head_tilt",
+      "tail_wag",
+      "shake",
+      "play_bow",
+      "spin"
+    ],
+    "rest": [
+      "sit",
+      "lie"
+    ],
+    "sleep": {
+      "loop": "sleep",
+      "enter": [
+        "stand_to_sit",
+        "sit_to_lie",
+        "lie_to_sleep"
+      ],
+      "leave": [
+        "wake",
+        "lie_to_sit",
+        "sit_to_stand"
+      ]
+    },
+    "tour": [
+      [
+        "stand",
+        1.5
+      ],
+      [
+        "look",
+        0
+      ],
+      [
+        "walk",
+        2,
+        35
+      ],
+      [
+        "run",
+        2.5,
+        55
+      ],
+      [
+        "sprint",
+        3,
+        115
+      ],
+      [
+        "skid",
+        0
+      ],
+      [
+        "about_left",
+        0
+      ],
+      [
+        "dash",
+        0
+      ],
+      [
+        "sprint",
+        1.6,
+        -115
+      ],
+      [
+        "hurdle",
+        0
+      ],
+      [
+        "stand",
+        0.6
+      ],
+      [
+        "jump",
+        0
+      ],
+      [
+        "backflip",
+        0
+      ],
+      [
+        "spin",
+        0
+      ],
+      [
+        "pounce",
+        0
+      ],
+      [
+        "play_bow",
+        0
+      ],
+      [
+        "zoomies",
+        0
+      ],
+      [
+        "shake",
+        0
+      ],
+      [
+        "roll",
+        0
+      ],
+      [
+        "leap",
+        0
+      ],
+      [
+        "jump_twist",
+        0
+      ],
+      [
+        "about_right",
+        0
+      ],
+      [
+        "turn_left",
+        0
+      ],
+      [
+        "head_tilt",
+        0
+      ],
+      [
+        "turn_right",
+        0
+      ],
+      [
+        "tail_wag",
+        0
+      ],
+      [
+        "dance",
+        3.2
+      ],
+      [
+        "stretch",
+        0
+      ],
+      [
+        "@course",
+        0
+      ],
+      [
+        "@ball",
+        0
+      ],
+      [
+        "sit",
+        2.5
+      ],
+      [
+        "lie",
+        2.5
+      ],
+      [
+        "sleep",
+        4
+      ],
+      [
+        "stand",
+        1
+      ]
+    ],
+    "tour_note": "a step is [clip, seconds to stay (0 for a one-shot), optional turn in degrees a second]; @course runs the obstacle course, @ball a round of ball play",
+    "idles": [
+      "idle_lazy_sway",
+      "idle_curious_perk",
+      "idle_happy_swish",
+      "idle_ear_flick",
+      "idle_tail_curl",
+      "idle_ear_radar",
+      "idle_air_sniff",
+      "idle_weight_shift",
+      "idle_doze_nod",
+      "idle_paw_check",
+      "idle_look_up",
+      "idle_tippy_paws"
+    ],
+    "think": [
+      "head_tilt",
+      "look"
+    ],
+    "idleEvery": [
+      2.5,
+      5
+    ]
+  },
+  "transitions": {
+    "note": "A `transition` clip is the road between its `from` and `to` loops and is cut in on the seam. `blend` pairs crossfade straight into each other. `fade` is seconds: the default, or by the clip being started.",
+    "fade": {
+      "default": 0.15,
+      "stand": 0.25,
+      "walk": 0.2,
+      "run": 0.2,
+      "sprint": 0.18,
+      "dance": 0.25,
+      "hurdle": 0.1,
+      "box_up": 0.1,
+      "skid": 0.1,
+      "duck": 0.1,
+      "trot": 0.2,
+      "prance": 0.2,
+      "hunt_sprint": 0.16,
+      "stalk": 0.3,
+      "dash": 0.1
+    },
+    "blend": [
+      [
+        "stand",
+        "walk"
+      ],
+      [
+        "walk",
+        "run"
+      ],
+      [
+        "stand",
+        "run"
+      ],
+      [
+        "run",
+        "sprint"
+      ],
+      [
+        "stand",
+        "sprint"
+      ],
+      [
+        "walk",
+        "sprint"
+      ],
+      [
+        "stand",
+        "dance"
+      ],
+      [
+        "stand",
+        "trot"
+      ],
+      [
+        "stand",
+        "prance"
+      ],
+      [
+        "walk",
+        "trot"
+      ],
+      [
+        "walk",
+        "prance"
+      ],
+      [
+        "trot",
+        "prance"
+      ],
+      [
+        "trot",
+        "run"
+      ],
+      [
+        "stand",
+        "stalk"
+      ],
+      [
+        "walk",
+        "stalk"
+      ],
+      [
+        "stand",
+        "hunt_sprint"
+      ],
+      [
+        "run",
+        "hunt_sprint"
+      ],
+      [
+        "sprint",
+        "hunt_sprint"
+      ]
+    ],
+    "seamCut": true,
+    "easedFade": true,
+    "gaitsInStep": true
+  },
+  "alerts": {
+    "entry": {
+      "mode": "immediate",
+      "fade": 0.2,
+      "note": "an alert cuts into whatever is playing, at once; every reaction starts from the base pose and shows its first clear beat inside its first third of a second"
+    },
+    "return": {
+      "fade": 0.4,
+      "resume": [
+        "stand",
+        "walk",
+        "run",
+        "trot",
+        "prance",
+        "stalk",
+        "hunt_sprint",
+        "dance"
+      ],
+      "note": "after a reaction the body goes back to the loop it left if that was a standing one; from a resting posture the alert has roused it and it stays standing"
+    },
+    "queue": 5,
+    "reactions": {
+      "follow": [
+        "event_follow",
+        "dance_bow_flourish",
+        "event_follow_twirl",
+        "dance_wiggle_wag",
+        "event_follow_flip",
+        "event_follow_bow"
+      ],
+      "mention": [
+        "event_mention",
+        "event_mention_perk",
+        "event_mention_yip"
+      ],
+      "sub": [
+        "dance_thunder_bounce",
+        "event_sub",
+        "dance_rear_clap",
+        "event_sub_flip",
+        "dance_paw_drum",
+        "event_sub_corkscrew"
+      ],
+      "resub": [
+        "dance_head_bop",
+        "dance_body_wave",
+        "dance_side_step"
+      ],
+      "giftsub": [
+        "dance_gift_catch",
+        "dance_gift_toss",
+        "dance_rear_clap"
+      ],
+      "raid": [
+        "dance_tail_whirl",
+        "event_raid",
+        "dance_can_can",
+        "event_raid_flip",
+        "dance_howl_sway",
+        "event_raid_rolls"
+      ],
+      "cheer": [
+        "dance_paw_shuffle",
+        "event_cheer",
+        "dance_spin_hop",
+        "event_cheer_pronks",
+        "dance_side_hops",
+        "event_cheer_flip"
+      ],
+      "superchat": [
+        "dance_spotlight_strut",
+        "event_donation",
+        "dance_jackpot_spin",
+        "dance_spark_shimmy"
+      ]
+    },
+    "reactions_note": "event -> a list of clips taken in turn from one alert to the next (companions/alert-map.json). Every kind but mention lists 2 or 3 dances; the short event_* reactions sit alongside. While the voice reads the alert the clip's variants (clip card) are played in turn."
+  },
+  "lookAt": {
+    "joints": [
+      [
+        "Neck1",
+        0.25
+      ],
+      [
+        "Neck2",
+        0.3
+      ],
+      [
+        "Head",
+        0.45
+      ]
+    ],
+    "limits": {
+      "yaw": 55,
+      "up": 25,
+      "down": 30
+    },
+    "speed": 7,
+    "off": [
+      "sleep",
+      "lie_to_sleep",
+      "wake",
+      "pounce",
+      "ball_grab",
+      "ball_drop",
+      "ball_bat",
+      "ball_toss",
+      "stretch",
+      "roll",
+      "backflip",
+      "spin",
+      "shake",
+      "zoomies",
+      "event_sub",
+      "event_raid",
+      "hurdle",
+      "box_up",
+      "box_down",
+      "duck",
+      "leap",
+      "roll_over",
+      "tail_chase",
+      "groom",
+      "sniff",
+      "sneeze",
+      "yawn",
+      "play_bow",
+      "sprint_drift",
+      "mood_sad",
+      "mood_angry",
+      "head_tilt",
+      "look",
+      "about_left",
+      "about_right",
+      "dance_tail_whirl",
+      "dance_paw_shuffle",
+      "event_mention",
+      "beg",
+      "dance_rear_clap",
+      "dance_bow_flourish",
+      "dance_head_bop",
+      "dance_body_wave",
+      "dance_howl_sway",
+      "dance_spin_hop",
+      "dance_paw_drum",
+      "dance_spark_shimmy",
+      "event_follow_bow",
+      "event_follow_twirl",
+      "event_mention_perk",
+      "event_mention_yip",
+      "idle_tail_curl",
+      "idle_air_sniff",
+      "idle_doze_nod",
+      "idle_paw_check",
+      "idle_look_up",
+      "scratch",
+      "sit_look_back",
+      "lie_chin_rest",
+      "sleep_dream",
+      "dig",
+      "stalk",
+      "hunt_sprint",
+      "stalk_crouch",
+      "pounce_high",
+      "pounce_long",
+      "pounce_double",
+      "rear_up",
+      "bark",
+      "dance_gift_catch",
+      "dance_gift_toss",
+      "dance_jackpot_spin",
+      "dance_spotlight_strut"
+    ],
+    "note": "the head and neck turn toward a target on top of the clip; each joint takes its share of the turn; degrees; speed is how fast it catches up (per second); off: clips during which the head is left alone"
+  },
+  "face": {
+    "note": "the face is driven by two inputs: `loudness` 0..1 once a frame (speech: from TTS audio, or from the page's text bubble) and a blink timer. The jaw joint opens by jaw.open degrees at loudness 1; the mouth patch shows its `half` frame above speech.half and `open` above speech.open; the eye patches show `half` then `closed` in a blink. A patch is a copy of the model's own skin around `centre` (body axes, metres), `size` wide and high, drawn on top with one frame of the atlas.",
+    "blink": {
+      "every": [
+        2.2,
+        6
+      ],
+      "close": 0.06,
+      "hold": 0.05,
+      "open": 0.1,
+      "double": 0.15,
+      "note": "seconds; a blink comes at a random moment in `every`; `double` is the chance of a second one straight after"
+    },
+    "speech": {
+      "charsPerSecond": 14,
+      "pause": {
+        ",": 0.22,
+        ";": 0.3,
+        ":": 0.3,
+        ".": 0.42,
+        "!": 0.42,
+        "?": 0.42
+      },
+      "half": 0.14,
+      "open": 0.5,
+      "attack": 0.05,
+      "release": 0.11,
+      "note": "the text bubble: words appear at charsPerSecond; a vowel is loud, a consonant half, a space quiet, punctuation a pause (seconds) with the mouth shut"
+    },
+    "jaw": {
+      "joint": "Jaw",
+      "open": 18
+    },
+    "patches": {
+      "eye_L": {
+        "centre": [
+          0.05,
+          0.31,
+          0.205
+        ],
+        "size": [
+          0.072,
+          0.058
+        ],
+        "frames": {
+          "half": "eye_half",
+          "closed": "eye_closed"
+        }
+      },
+      "eye_R": {
+        "centre": [
+          -0.05,
+          0.31,
+          0.205
+        ],
+        "size": [
+          0.072,
+          0.058
+        ],
+        "mirror": true,
+        "frames": {
+          "half": "eye_half",
+          "closed": "eye_closed"
+        }
+      },
+      "mouth": {
+        "centre": [
+          0,
+          0.259,
+          0.262
+        ],
+        "size": [
+          0.04,
+          0.026
+        ],
+        "frames": {
+          "half": "mouth_half",
+          "open": "mouth_open",
+          "o": "mouth_o"
+        }
+      }
+    },
+    "atlas": {
+      "file": "face/face.png",
+      "cell": 128,
+      "frames": [
+        "eye_half",
+        "eye_closed",
+        "mouth_half",
+        "mouth_open",
+        "mouth_o"
+      ],
+      "made": "tools/rig/face_atlas.py",
+      "lid": [
+        149,
+        155,
+        196
+      ],
+      "lash": [
+        32,
+        34,
+        43
+      ]
+    }
+  },
+  "ball": {
+    "play": "fetch",
+    "dropAt": [
+      0.15,
+      0.9,
+      0.85
+    ],
+    "hurry": 1.15,
+    "approach": "sprint",
+    "pounce": "pounce",
+    "grab": "ball_grab",
+    "carry": "run",
+    "drop": "ball_drop",
+    "after": "tail_wag",
+    "note": "gallops the ball down, pounces on it, takes it in its mouth, trots it back. solo: with nobody to throw for it, it keeps the game going itself for `rounds` rounds: it tosses the ball instead of dropping it, and bats it once with a paw before it takes it",
+    "bat": "ball_bat",
+    "toss": "ball_toss",
+    "solo": true,
+    "rounds": 3
+  },
+  "bendTest": [
+    [
+      "rest",
+      []
+    ],
+    [
+      "head yaw 45",
+      [
+        [
+          "Head",
+          "y",
+          45
+        ]
+      ]
+    ],
+    [
+      "head down 35",
+      [
+        [
+          "Head",
+          "x",
+          35
+        ]
+      ]
+    ],
+    [
+      "neck yaw 40",
+      [
+        [
+          "Neck1",
+          "y",
+          20
+        ],
+        [
+          "Neck2",
+          "y",
+          20
+        ]
+      ]
+    ],
+    [
+      "spine yaw 30",
+      [
+        [
+          "Spine1",
+          "y",
+          15
+        ],
+        [
+          "Spine2",
+          "y",
+          15
+        ]
+      ]
+    ],
+    [
+      "spine arch 24",
+      [
+        [
+          "Spine1",
+          "x",
+          -12
+        ],
+        [
+          "Spine2",
+          "x",
+          -12
+        ]
+      ]
+    ],
+    [
+      "tail side 60",
+      [
+        [
+          "Tail1",
+          "y",
+          15
+        ],
+        [
+          "Tail2",
+          "y",
+          15
+        ],
+        [
+          "Tail3",
+          "y",
+          15
+        ],
+        [
+          "Tail4",
+          "y",
+          15
+        ]
+      ]
+    ],
+    [
+      "tail down 40",
+      [
+        [
+          "Tail1",
+          "x",
+          -20
+        ],
+        [
+          "Tail2",
+          "x",
+          -20
+        ]
+      ]
+    ],
+    [
+      "fore leg fwd 40",
+      [
+        [
+          "UpperArm_L",
+          "x",
+          -40
+        ]
+      ]
+    ],
+    [
+      "fore leg fold",
+      [
+        [
+          "UpperArm_L",
+          "x",
+          30
+        ],
+        [
+          "Forearm_L",
+          "x",
+          -70
+        ],
+        [
+          "FrontPaw_L",
+          "x",
+          40
+        ]
+      ]
+    ],
+    [
+      "hind leg back 35",
+      [
+        [
+          "Thigh_L",
+          "x",
+          35
+        ]
+      ]
+    ],
+    [
+      "hind leg fold",
+      [
+        [
+          "Thigh_L",
+          "x",
+          -35
+        ],
+        [
+          "Shin_L",
+          "x",
+          60
+        ],
+        [
+          "Hock_L",
+          "x",
+          -50
+        ]
+      ]
+    ],
+    [
+      "ears fwd 30 / out 25",
+      [
+        [
+          "Ear_L",
+          "x",
+          30
+        ],
+        [
+          "Ear_R",
+          "z",
+          25
+        ]
+      ]
+    ],
+    [
+      "jaw open 20",
+      [
+        [
+          "Jaw",
+          "x",
+          20
+        ]
+      ]
+    ]
+  ],
+  "version": "1.1.0",
+  "animationSet": {
+    "class": "ground-quadruped",
+    "id": "darkfox",
+    "version": "1.1.0",
+    "hash": "b0287271cdba08d1c358c91c563a9d1fd54f42ddf03fc014ec5f046d6f7e33cb"
+  },
+  "sockets": {
+    "mouth": {
+      "joint": "Head",
+      "at": [
+        0,
+        0.256,
+        0.283
+      ],
+      "holdJaw": 16,
+      "note": "the ball's centre when it is carried in the mouth; holdJaw is how far the jaw stays open round it (degrees)"
+    },
+    "paw_L": {
+      "joint": "FrontPaw_L",
+      "at": [
+        0.06,
+        0,
+        0.172
+      ]
+    },
+    "paw_R": {
+      "joint": "FrontPaw_R",
+      "at": [
+        -0.06,
+        0,
+        0.172
+      ]
+    }
+  },
+  "brain": {
+    "note": "What the conversation brain is offered by name. `does` is one line the self brief reads to the brain, in plain words. Only what a streamer would ask for: reactions to stream events are not here (they are alerts.reactions and play by themselves), nor are transitions (the engine finds its own way). A clip that loops is held until the brain asks for something else; a one-shot plays once and the body returns to the place it came from. `rest` is the posture it takes when it is told to stay somewhere.",
+    "max": 30,
+    "rest": "sit",
+    "clips": [
+      {
+        "clip": "dance",
+        "does": "dances on the spot, bouncing and tapping its paws, tail whirling, until told to stop"
+      },
+      {
+        "clip": "backflip",
+        "does": "a quick back flip on the spot"
+      },
+      {
+        "clip": "roll",
+        "does": "a barrel roll in the air"
+      },
+      {
+        "clip": "jump_twist",
+        "does": "a high jump with a full turn in the air"
+      },
+      {
+        "clip": "jump",
+        "does": "a high jump on the spot"
+      },
+      {
+        "clip": "spin",
+        "does": "chases its own tail once round"
+      },
+      {
+        "clip": "zoomies",
+        "does": "tears round in a tight circle at a gallop and skids to a stop"
+      },
+      {
+        "clip": "leap",
+        "does": "a long flat leap forward"
+      },
+      {
+        "clip": "pounce",
+        "does": "wiggles, then pounces forward"
+      },
+      {
+        "clip": "play_bow",
+        "does": "a play bow with two barks: asks for a game"
+      },
+      {
+        "clip": "shake",
+        "does": "shakes itself out from head to tail"
+      },
+      {
+        "clip": "tail_wag",
+        "does": "wags its tail hard"
+      },
+      {
+        "clip": "head_tilt",
+        "does": "tilts its head: a question"
+      },
+      {
+        "clip": "stretch",
+        "does": "a long stretch"
+      },
+      {
+        "clip": "look",
+        "does": "looks round"
+      },
+      {
+        "clip": "stand",
+        "does": "stands still"
+      },
+      {
+        "clip": "sit",
+        "does": "sits down and stays sitting"
+      },
+      {
+        "clip": "lie",
+        "does": "lies down and stays"
+      },
+      {
+        "clip": "sleep",
+        "does": "curls up and sleeps until woken"
+      },
+      {
+        "clip": "walk",
+        "does": "walks about"
+      },
+      {
+        "clip": "run",
+        "does": "trots about"
+      },
+      {
+        "clip": "sprint",
+        "does": "gallops about"
+      },
+      {
+        "clip": "sniff",
+        "does": "puts its nose to the floor and sniffs about: sniff, smell, search"
+      },
+      {
+        "clip": "groom",
+        "does": "sits and washes its face with a paw: groom, clean, wash, lick"
+      },
+      {
+        "clip": "beg",
+        "does": "sits up on its haunches, paws hung: beg, please, do a trick"
+      },
+      {
+        "clip": "roll_over",
+        "does": "rolls on to its back and wriggles: roll over, belly, do a trick"
+      },
+      {
+        "clip": "paw_wave",
+        "does": "lifts a front paw and waves it: wave, hello, hi, bye"
+      },
+      {
+        "clip": "tail_chase",
+        "does": "spins once round after its own tail: chase your tail, spin, silly"
+      },
+      {
+        "clip": "yip",
+        "does": "two sharp happy barks: bark, speak, yip, woof"
+      },
+      {
+        "clip": "mood_sad",
+        "does": "head down, ears and tail drooped, a sigh: sad, sorry, aww"
+      }
+    ]
+  },
+  "obstacles": {
+    "actions": {
+      "run": "sprint",
+      "start": "dash",
+      "stop": "skid",
+      "about": "about_left",
+      "over": "hurdle",
+      "up": "box_up",
+      "down": "box_down",
+      "under": "duck",
+      "flourish": "backflip"
+    },
+    "clears": 0.75,
+    "note": "which of its clips does what on the shared obstacle stage (stage/obstacles.json, sizes in companion heights). `clears` is the tallest thing it jumps, in its own heights. The page lifts the body between take-off and landing ground over each clip's `air` frames."
+  },
+  "authored": "Blender 5.2.3 LTS, tools/blender/author_ground.py",
+  "clips": [
+    {
+      "name": "stand",
+      "frames": 77,
+      "loop": true,
+      "kind": "posture",
+      "travel": 0,
+      "note": "standing idle: the pose every move and alert starts and ends on",
+      "file": "clips/stand.glb",
+      "fps": 30,
+      "set": "idle",
+      "role": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "posture",
+      "loop": true,
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "idle",
+      "ask": "sit, sit down, stay",
+      "byName": true,
+      "name": "sit",
+      "frames": 360,
+      "note": "Sit: the haunches are on the floor with the hocks flat, the short front legs stand straight under the chest and the back slopes; it breathes, looks about, and the curled tail lies out behind with its tip working",
+      "file": "clips/sit.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sit",
+        "frames": 360,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          30.2,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "posture",
+      "loop": true,
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "idle",
+      "ask": "lie down, down, rest",
+      "byName": true,
+      "name": "lie",
+      "frames": 360,
+      "note": "Lie: the sphinx. The belly and the elbows are on the floor, the forearms lie out in front with the paws flat, the hind legs are folded at its sides, the head is up and the tail lies along the floor",
+      "file": "clips/lie.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "lie",
+        "frames": 360,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          34.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -4,
+          44,
+          73,
+          67
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "posture",
+      "loop": true,
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "idle",
+      "ask": "go to sleep, nap, bedtime",
+      "byName": true,
+      "name": "sleep",
+      "frames": 480,
+      "eyes": "closed",
+      "note": "Sleep: curled to its left with the big head down on its front paws, the left foreleg tucked under its chest and the tall ears laid back and out. Two slow deep breaths; halfway through a dream runs down its hind paws; an ear flicks; the nose twitches",
+      "file": "clips/sleep.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sleep",
+        "frames": 480,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          31,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -3,
+          34,
+          53,
+          41
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "name": "walk",
+      "frames": 12,
+      "loop": true,
+      "kind": "gait",
+      "beats": 2,
+      "travel": 0.461,
+      "note": "a quick four-beat walk",
+      "file": "clips/walk.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "locomotion"
+    },
+    {
+      "name": "run",
+      "frames": 8,
+      "loop": true,
+      "kind": "gait",
+      "beats": 2,
+      "travel": 1.3445,
+      "note": "a trot",
+      "file": "clips/run.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "locomotion"
+    },
+    {
+      "name": "sprint",
+      "frames": 8,
+      "loop": true,
+      "kind": "gait",
+      "beats": 2,
+      "travel": 2.4934,
+      "note": "a gallop: two flights a stride",
+      "file": "clips/sprint.glb",
+      "fps": 30,
+      "set": "hyper",
+      "role": "locomotion"
+    },
+    {
+      "travel": 0,
+      "kind": "transition",
+      "loop": false,
+      "from": "stand",
+      "to": "sit",
+      "energy": [
+        "any"
+      ],
+      "category": "locomotion",
+      "role": "transition",
+      "ask": "(the engine, on the way to sit)",
+      "byName": false,
+      "name": "stand_to_sit",
+      "frames": 54,
+      "note": "Stand to sit: the hind paws shuffle out, the haunches fold down and back on to the floor, the front paws walk back under the chest one after the other, the tail lifts for balance and lays itself round",
+      "file": "clips/stand_to_sit.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "stand_to_sit",
+        "frames": 54,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.71,
+        "fade_paw_low_mm": -0.12
+      },
+      "tail": {
+        "lift_deg": [
+          29.6,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "transition",
+      "loop": false,
+      "from": "sit",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "locomotion",
+      "role": "transition",
+      "ask": "(the engine)",
+      "byName": false,
+      "name": "sit_to_stand",
+      "frames": 48,
+      "note": "Sit to stand: it leans its chest forward over its front paws, walks them out, and the hind legs push the hips up and forward under it",
+      "file": "clips/sit_to_stand.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sit_to_stand",
+        "frames": 48,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.62,
+        "fade_paw_low_mm": -0.01
+      },
+      "tail": {
+        "lift_deg": [
+          29.6,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "transition",
+      "loop": false,
+      "from": "sit",
+      "to": "lie",
+      "energy": [
+        "any"
+      ],
+      "category": "locomotion",
+      "role": "transition",
+      "ask": "(the engine)",
+      "byName": false,
+      "name": "sit_to_lie",
+      "frames": 60,
+      "note": "Sit to lie: it walks its front paws out ahead, left then right, and lowers its chest between them until the elbows and the belly are down",
+      "file": "clips/sit_to_lie.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sit_to_lie",
+        "frames": 60,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          34.1,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "transition",
+      "loop": false,
+      "from": "lie",
+      "to": "sit",
+      "energy": [
+        "any"
+      ],
+      "category": "locomotion",
+      "role": "transition",
+      "ask": "(the engine)",
+      "byName": false,
+      "name": "lie_to_sit",
+      "frames": 54,
+      "note": "Lie to sit: the head and the chest come up first, the front legs push the chest off the floor and walk back under it one at a time",
+      "file": "clips/lie_to_sit.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "lie_to_sit",
+        "frames": 54,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          33.9,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -4,
+          44,
+          73,
+          67
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "transition",
+      "loop": false,
+      "from": "lie",
+      "to": "sleep",
+      "energy": [
+        "Calm"
+      ],
+      "category": "locomotion",
+      "role": "transition",
+      "ask": "(the engine: a yawn, then the curl-up)",
+      "byName": false,
+      "name": "lie_to_sleep",
+      "frames": 150,
+      "note": "Lie to sleep: a long yawn that folds the tall ears back, two slow heavy blinks, then the big head sinks on to the front paws, the back curls round to its left and the foreleg tucks under the chest",
+      "file": "clips/lie_to_sleep.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "lie_to_sleep",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          33.9,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -4,
+          44,
+          73,
+          67
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "transition",
+      "loop": false,
+      "from": "sleep",
+      "to": "lie",
+      "energy": [
+        "any"
+      ],
+      "category": "locomotion",
+      "role": "transition",
+      "ask": "(the engine: wake up)",
+      "byName": false,
+      "name": "wake",
+      "frames": 120,
+      "note": "Wake: one tall ear turns, then the other; the eyes open; the head comes up off the paws and looks left, then right; the curled tail gives a slow wag; it is lying awake",
+      "file": "clips/wake.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "wake",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          34,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -3,
+          34,
+          53,
+          41
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "name": "turn_left",
+      "frames": 22,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "turn": [
+        0,
+        0,
+        18.9752,
+        64.8876,
+        106.238,
+        141.6992,
+        171.1207,
+        194.4893,
+        211.9769,
+        223.5785,
+        229.3074,
+        229.1455,
+        222.762,
+        210.5058,
+        192.3669,
+        168.3438,
+        138.4298,
+        102.4793,
+        60.4744,
+        14.5719,
+        0,
+        0,
+        0
+      ],
+      "turns": 90,
+      "note": "a quarter turn on the spot; turn is degrees a second, one value a frame",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/turn_left.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "locomotion"
+    },
+    {
+      "name": "turn_right",
+      "frames": 22,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "turn": [
+        0,
+        0,
+        -18.9752,
+        -64.8876,
+        -106.238,
+        -141.6992,
+        -171.1207,
+        -194.4893,
+        -211.9769,
+        -223.5785,
+        -229.3074,
+        -229.1455,
+        -222.762,
+        -210.5058,
+        -192.3669,
+        -168.3438,
+        -138.4298,
+        -102.4793,
+        -60.4744,
+        -14.5719,
+        0,
+        0,
+        0
+      ],
+      "turns": -90,
+      "mirrorOf": "turn_left",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/turn_right.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "locomotion"
+    },
+    {
+      "name": "jump",
+      "frames": 40,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "apex": 0.396,
+      "note": "a high jump on the spot; the clip carries the height",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/jump.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "one-shot"
+    },
+    {
+      "name": "jump_twist",
+      "frames": 40,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "apex": 0.396,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        114.2,
+        323.37,
+        503.68,
+        655.15,
+        777.76,
+        871.53,
+        936.44,
+        972.5,
+        979.71,
+        958.08,
+        907.59,
+        828.25,
+        720.06,
+        583.02,
+        417.13,
+        222.39,
+        29.15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "the high jump with a full turn in the air",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/jump_twist.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "backflip",
+      "frames": 30,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "apex": 0.31,
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/backflip.glb",
+      "fps": 30,
+      "set": "hyper",
+      "role": "one-shot"
+    },
+    {
+      "name": "pounce",
+      "frames": 44,
+      "loop": false,
+      "kind": "move",
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.2781,
+        0.9876,
+        1.5436,
+        1.908,
+        2.1189,
+        2.1381,
+        2.0038,
+        1.6779,
+        1.1985,
+        0.5274,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "apex": 0.073,
+      "note": "a leap forward of about 0.45 units; travel is units a second, one value a frame",
+      "from": "stand",
+      "to": "stand",
+      "distance": 0.447,
+      "file": "clips/pounce.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "one-shot"
+    },
+    {
+      "name": "leap",
+      "frames": 30,
+      "loop": false,
+      "kind": "move",
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.1338,
+        2.0615,
+        2.7831,
+        3.2984,
+        3.6077,
+        3.7108,
+        3.6077,
+        3.2984,
+        2.7831,
+        2.0615,
+        1.1338,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "apex": 0.146,
+      "distance": 0.99,
+      "note": "a long flat leap",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/leap.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "roll",
+      "frames": 30,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "apex": 0.293,
+      "note": "a barrel roll in the air: right round its own long axis",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/roll.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "play_bow",
+      "frames": 36,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "note": "a playful crouch: chest down, rump up, two barks",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/play_bow.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "one-shot"
+    },
+    {
+      "name": "shake",
+      "frames": 30,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/shake.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "one-shot"
+    },
+    {
+      "name": "dance",
+      "frames": 32,
+      "loop": true,
+      "kind": "posture",
+      "travel": 0,
+      "beats": 4,
+      "note": "a dance on the spot, four beats to the loop; it crossfades with the stand",
+      "file": "clips/dance.glb",
+      "fps": 30,
+      "set": "hyper",
+      "role": "dance"
+    },
+    {
+      "name": "stretch",
+      "frames": 69,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "note": "a play bow and a yawn",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/stretch.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "one-shot"
+    },
+    {
+      "name": "tail_wag",
+      "frames": 46,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/tail_wag.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special",
+      "note": "Tail wag: the tail going hard, the rump wiggling with it, the fore paws dancing"
+    },
+    {
+      "name": "head_tilt",
+      "frames": 50,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/head_tilt.glb",
+      "fps": 30,
+      "set": "calm",
+      "role": "one-shot"
+    },
+    {
+      "name": "look",
+      "frames": 64,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "note": "looks left, then right",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/look.glb",
+      "fps": 30,
+      "set": "idle",
+      "role": "one-shot"
+    },
+    {
+      "name": "dash",
+      "frames": 10,
+      "loop": false,
+      "kind": "move",
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0.042,
+        0.3371,
+        0.8228,
+        1.3903,
+        1.9305,
+        2.3345,
+        2.4934
+      ],
+      "note": "off the mark: from a stand into the gallop",
+      "from": "stand",
+      "to": "sprint",
+      "file": "clips/dash.glb",
+      "fps": 30,
+      "set": "hyper",
+      "role": "transition"
+    },
+    {
+      "name": "skid",
+      "frames": 18,
+      "loop": false,
+      "kind": "move",
+      "travel": [
+        2.4934,
+        2.4332,
+        2.2685,
+        2.0231,
+        1.7207,
+        1.385,
+        1.0398,
+        0.7088,
+        0.4159,
+        0.1847,
+        0.039,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "all four brakes on: from the gallop to a stand",
+      "from": "sprint",
+      "to": "stand",
+      "file": "clips/skid.glb",
+      "fps": 30,
+      "set": "hyper",
+      "role": "transition"
+    },
+    {
+      "name": "about_left",
+      "frames": 20,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60.64,
+        437.7,
+        754.1,
+        943.95,
+        1007.23,
+        943.95,
+        754.1,
+        437.7,
+        60.64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 180,
+      "apex": 0.086,
+      "note": "about face in one hop; the turn is made in the air",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/about_left.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "locomotion"
+    },
+    {
+      "name": "about_right",
+      "frames": 20,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -60.64,
+        -437.7,
+        -754.1,
+        -943.95,
+        -1007.23,
+        -943.95,
+        -754.1,
+        -437.7,
+        -60.64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": -180,
+      "apex": 0.086,
+      "mirrorOf": "about_left",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/about_right.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "locomotion"
+    },
+    {
+      "name": "spin",
+      "frames": 34,
+      "loop": false,
+      "kind": "move",
+      "travel": 0,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        78.72,
+        558.89,
+        936.73,
+        1125.66,
+        1125.66,
+        936.73,
+        558.89,
+        78.72,
+        0,
+        0,
+        0,
+        78.72,
+        558.89,
+        936.73,
+        1125.66,
+        1125.66,
+        936.73,
+        558.89,
+        78.72,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "chases its tail: a full turn in two hops",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/spin.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "zoomies",
+      "frames": 56,
+      "loop": false,
+      "kind": "move",
+      "travel": [
+        0,
+        0,
+        0,
+        0.0108,
+        0.3371,
+        0.9613,
+        1.6706,
+        2.2522,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4179,
+        2.2138,
+        1.9151,
+        1.5555,
+        1.1688,
+        0.7889,
+        0.4496,
+        0.1847,
+        0.028,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turn": [
+        0,
+        0,
+        0,
+        4.35,
+        34.16,
+        66.76,
+        97.73,
+        127.08,
+        154.79,
+        180.87,
+        205.32,
+        228.14,
+        249.33,
+        268.89,
+        286.82,
+        303.12,
+        317.79,
+        330.83,
+        342.24,
+        352.02,
+        360.17,
+        366.69,
+        371.58,
+        374.84,
+        376.47,
+        376.47,
+        374.84,
+        371.58,
+        366.69,
+        360.17,
+        352.02,
+        342.24,
+        330.83,
+        317.79,
+        303.12,
+        286.82,
+        268.89,
+        249.33,
+        228.14,
+        205.32,
+        180.87,
+        154.79,
+        127.08,
+        97.73,
+        66.76,
+        34.16,
+        4.35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "a full tight circle at a gallop and a skid",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/zoomies.glb",
+      "fps": 30,
+      "set": "hyper",
+      "role": "one-shot"
+    },
+    {
+      "name": "event_follow",
+      "frames": 44,
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "apex": 0.146,
+      "from": "stand",
+      "to": "stand",
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        251.54,
+        689.71,
+        1030.5,
+        1273.93,
+        1419.98,
+        1468.67,
+        1419.98,
+        1273.93,
+        1030.5,
+        689.71,
+        251.54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "a yip, a twirl in the air, a play bow",
+      "file": "clips/event_follow.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "one-shot",
+      "event": "follow"
+    },
+    {
+      "name": "event_sub",
+      "frames": 64,
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "from": "stand",
+      "to": "stand",
+      "apex": 0.293,
+      "note": "a barrel roll in the air, two bounces",
+      "file": "clips/event_sub.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special",
+      "event": "sub"
+    },
+    {
+      "name": "event_raid",
+      "frames": 84,
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "apex": 0.31,
+      "from": "stand",
+      "to": "stand",
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        275.2,
+        774.4,
+        1196.8,
+        1542.4,
+        1811.2,
+        2003.2,
+        2118.4,
+        2156.8,
+        2118.4,
+        2003.2,
+        1811.2,
+        1542.4,
+        1196.8,
+        774.4,
+        275.2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 720,
+      "note": "a war dance, a leap spinning twice round, a howl",
+      "file": "clips/event_raid.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special",
+      "event": "raid"
+    },
+    {
+      "name": "event_cheer",
+      "frames": 50,
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "apex": 0.103,
+      "from": "stand",
+      "to": "stand",
+      "note": "happy feet and two pronks",
+      "file": "clips/event_cheer.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special",
+      "event": "cheer"
+    },
+    {
+      "name": "event_mention",
+      "frames": 28,
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "note": "its name was said in chat: the head whips round, a yip, a paw comes up",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_mention.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "one-shot",
+      "event": "mention"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_donation",
+      "frames": 96,
+      "event": "superchat",
+      "apex": 0.327,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        251.54,
+        689.71,
+        1030.5,
+        1273.93,
+        1419.98,
+        1468.67,
+        1419.98,
+        1273.93,
+        1030.5,
+        689.71,
+        251.54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "the big one: a yip, a back flip, a twirl in the air, a barrel roll, a play bow with two barks",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_donation.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_follow_flip",
+      "frames": 72,
+      "event": "follow",
+      "apex": 0.31,
+      "note": "two quick pronks, a back flip, a head tilt with the tail going",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_follow_flip.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_follow_twirl",
+      "frames": 80,
+      "event": "follow",
+      "apex": 0.129,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        251.54,
+        689.71,
+        1030.5,
+        1273.93,
+        1419.98,
+        1468.67,
+        1419.98,
+        1273.93,
+        1030.5,
+        689.71,
+        251.54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -251.54,
+        -689.71,
+        -1030.5,
+        -1273.93,
+        -1419.98,
+        -1468.67,
+        -1419.98,
+        -1273.93,
+        -1030.5,
+        -689.71,
+        -251.54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 0,
+      "note": "a twirl in the air to the left, one back to the right, a play bow with two barks",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_follow_twirl.glb",
+      "fps": 30,
+      "set": "lively",
+      "role": "one-shot"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_sub_flip",
+      "frames": 84,
+      "event": "sub",
+      "apex": 0.31,
+      "note": "a back flip, a barrel roll, two bounces with a bark each",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_sub_flip.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_sub_corkscrew",
+      "frames": 78,
+      "event": "sub",
+      "apex": 0.361,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        86.6,
+        247.21,
+        388.92,
+        511.74,
+        615.66,
+        700.69,
+        766.82,
+        814.05,
+        842.4,
+        851.84,
+        842.4,
+        814.05,
+        766.82,
+        700.69,
+        615.66,
+        511.74,
+        388.92,
+        247.21,
+        86.6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "a corkscrew: one high leap rolling over and spinning round at once, then a shake",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_sub_corkscrew.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_raid_flip",
+      "frames": 96,
+      "event": "raid",
+      "apex": 0.379,
+      "note": "a war dance of three side bounds, a high back flip, a long howl",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_raid_flip.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_raid_rolls",
+      "frames": 96,
+      "event": "raid",
+      "apex": 0.293,
+      "note": "a barrel roll one way, a barrel roll back the other, a long howl",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_raid_rolls.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_cheer_pronks",
+      "frames": 84,
+      "event": "cheer",
+      "apex": 0.095,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74.07,
+        198.52,
+        287.41,
+        340.74,
+        358.52,
+        340.74,
+        287.41,
+        198.52,
+        74.07,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74.07,
+        198.52,
+        287.41,
+        340.74,
+        358.52,
+        340.74,
+        287.41,
+        198.52,
+        74.07,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74.07,
+        198.52,
+        287.41,
+        340.74,
+        358.52,
+        340.74,
+        287.41,
+        198.52,
+        74.07,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74.07,
+        198.52,
+        287.41,
+        340.74,
+        358.52,
+        340.74,
+        287.41,
+        198.52,
+        74.07,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74.07,
+        198.52,
+        287.41,
+        340.74,
+        358.52,
+        340.74,
+        287.41,
+        198.52,
+        74.07,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "note": "five stiff-legged pronks turning a full circle, a bark on each, the tail whirling",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_cheer_pronks.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "loop": false,
+      "kind": "event",
+      "travel": 0,
+      "name": "event_cheer_flip",
+      "frames": 84,
+      "event": "cheer",
+      "apex": 0.327,
+      "note": "happy feet, a front flip, two side hops left and right",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/event_cheer_flip.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "ball_grab",
+      "frames": 35,
+      "loop": false,
+      "kind": "prop",
+      "travel": 0,
+      "prop": {
+        "frame": 13,
+        "do": "grab",
+        "socket": "mouth",
+        "at": [
+          0.0102,
+          0.0374,
+          0.2393
+        ]
+      },
+      "note": "takes the ball in its mouth from the ground just ahead; prop.at is where the mouth is on that frame (body axes, from the standing spot)",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/ball_grab.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "ball_drop",
+      "frames": 34,
+      "loop": false,
+      "kind": "prop",
+      "travel": 0,
+      "prop": {
+        "frame": 12,
+        "do": "release",
+        "socket": "mouth",
+        "at": [
+          0.0096,
+          0.0575,
+          0.2532
+        ]
+      },
+      "note": "lets the ball fall from its mouth",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/ball_drop.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "ball_bat",
+      "frames": 26,
+      "loop": false,
+      "kind": "prop",
+      "travel": 0,
+      "prop": {
+        "frame": 10,
+        "do": "hit",
+        "socket": "paw_R",
+        "speed": 2.2,
+        "elevation": 20,
+        "direction": [
+          0.3,
+          0,
+          1
+        ],
+        "reach": 0.16,
+        "at": [
+          -0.0428,
+          0.0331,
+          0.2503
+        ]
+      },
+      "note": "bats the ball away with a fore paw",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/ball_bat.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "ball_toss",
+      "frames": 30,
+      "loop": false,
+      "kind": "prop",
+      "travel": 0,
+      "prop": {
+        "frame": 13,
+        "do": "release",
+        "socket": "mouth",
+        "speed": 2.6,
+        "elevation": 60,
+        "at": [
+          0.0065,
+          0.4043,
+          0.2331
+        ]
+      },
+      "note": "tosses the ball up and ahead from its mouth",
+      "from": "stand",
+      "to": "stand",
+      "file": "clips/ball_toss.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "hurdle",
+      "frames": 22,
+      "loop": false,
+      "kind": "obstacle",
+      "travel": [
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934
+      ],
+      "air": [
+        3,
+        19
+      ],
+      "apex": 0.404,
+      "note": "over an obstacle in stride; air: the frames it is off the ground",
+      "from": "sprint",
+      "to": "sprint",
+      "file": "clips/hurdle.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "box_up",
+      "frames": 22,
+      "loop": false,
+      "kind": "obstacle",
+      "travel": [
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.2341,
+        1.6157,
+        0.8777,
+        0.2593,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "air": [
+        3,
+        14
+      ],
+      "apex": 0.12,
+      "note": "out of the gallop up on to an obstacle; the page adds the height",
+      "from": "sprint",
+      "to": "stand",
+      "file": "clips/box_up.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "box_down",
+      "frames": 18,
+      "loop": false,
+      "kind": "obstacle",
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0.3896,
+        1.2467,
+        2.1038,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934
+      ],
+      "air": [
+        5,
+        13
+      ],
+      "apex": 0.052,
+      "note": "off an edge and away at a gallop; the page takes the height off",
+      "from": "stand",
+      "to": "sprint",
+      "file": "clips/box_down.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "name": "duck",
+      "frames": 16,
+      "loop": false,
+      "kind": "obstacle",
+      "travel": [
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934,
+        2.4934
+      ],
+      "low": [
+        4,
+        12
+      ],
+      "note": "under an obstacle in stride: two flat strides; low: the frames it is at its lowest",
+      "from": "sprint",
+      "to": "sprint",
+      "file": "clips/duck.glb",
+      "fps": 30,
+      "role": "one-shot",
+      "set": "special"
+    },
+    {
+      "travel": 0.7744,
+      "kind": "gait",
+      "loop": true,
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "locomotion",
+      "role": "locomotion",
+      "ask": "trot, jog",
+      "byName": false,
+      "name": "trot",
+      "frames": 40,
+      "beats": 4,
+      "note": "Trot: the Dark Fox breaks into a brisk two-beat trot, diagonal pairs of short legs striking together with a moment in the air between, the big head carried level, the tall ears laid back and bouncing, the curled tail riding behind a beat late",
+      "slide_mm": 0,
+      "file": "clips/trot.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "trot",
+        "frames": 40,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          23.4,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "sniff, smell that",
+      "byName": true,
+      "name": "sniff",
+      "frames": 180,
+      "note": "Sniff: something has passed this way. The big head goes down towards the ground, the nose stopping about a hand above it, and works along the scent in quick shallow sniffs, the cheeks puffing with each, the ears swung forward over it; then it lifts and licks its nose",
+      "file": "clips/sniff.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sniff",
+        "frames": 180,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: resub; TTS hold",
+      "name": "dance_side_step",
+      "variants": [
+        "dance_head_bop",
+        "dance_body_wave",
+        "dance_side_step",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Side step: a step-touch. The left paws step out to the left and the right paws close up to them, then back, then the same to the right; the big head leans the way it goes, the curled tail swings out the other way, the ears bounce on the beat",
+      "file": "clips/dance_side_step.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_side_step",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.63,
+        "fade_paw_low_mm": -0.24
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "resub"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_ear_radar",
+      "frames": 240,
+      "note": "Ear radar: the body stays still and the tall ears work. The left ear swivels out to a sound on its left and holds, then the right ear to another on its right; then both come forward together and the tail tip flicks",
+      "file": "clips/idle_ear_radar.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_ear_radar",
+        "frames": 240,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.82,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sit",
+      "to": "sit",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "scratch, itchy",
+      "byName": true,
+      "name": "scratch",
+      "frames": 210,
+      "note": "Scratch: sitting, it leans over, brings its left hind paw up to its neck under the left ear and rakes it ten strokes a second, the head pressed down into the paw, the ear folded flat and the whole body shaking with it; then the paw goes down and it shakes its head",
+      "file": "clips/scratch.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "scratch",
+        "frames": 210,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          29.6,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix; the calm mood)",
+      "byName": false,
+      "name": "idle_lazy_sway",
+      "frames": 420,
+      "note": "Lazy sway: it lets go a little. The tail sweeps slow and wide, the ears relax outward, one long sigh, one ear flicks",
+      "file": "clips/idle_lazy_sway.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_lazy_sway",
+        "frames": 420,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.08
+      },
+      "tail": {
+        "lift_deg": [
+          5.7,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_curious_perk",
+      "frames": 360,
+      "note": "Curious perk: a sound to its left. Eyes first, then one ear, the other, the head; a tilt; three sniffs; the tail holds and its tip flicks twice",
+      "file": "clips/idle_curious_perk.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_curious_perk",
+        "frames": 360,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.08
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix; the happy mood)",
+      "byName": false,
+      "name": "idle_happy_swish",
+      "frames": 360,
+      "note": "Happy swish: the tail comes up and swishes fast and wide, the hips answer it, the ears bounce, a small smile and a pant, the front paws knead",
+      "file": "clips/idle_happy_swish.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_happy_swish",
+        "frames": 360,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.08
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0.4474,
+      "kind": "gait",
+      "loop": true,
+      "energy": [
+        "Lively"
+      ],
+      "category": "locomotion",
+      "role": "locomotion",
+      "ask": "prance, strut",
+      "byName": false,
+      "name": "prance",
+      "frames": 48,
+      "beats": 4,
+      "note": "Prance: a show trot, two strides. The front paws are picked up high and curled, the chest is up, the head is carried high and rocks, the tail is up",
+      "slide_mm": 0,
+      "file": "clips/prance.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "prance",
+        "frames": 48,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "bark, speak, yip",
+      "byName": true,
+      "name": "yip",
+      "frames": 80,
+      "note": "Yip: two sharp barks. It draws back, snaps the jaw open with its chin up, and both front paws hop off the floor with each one",
+      "file": "clips/yip.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "yip",
+        "frames": 80,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.28,
+        "fade_paw_low_mm": -0.05
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: sub; TTS hold",
+      "name": "dance_thunder_bounce",
+      "variants": [
+        "dance_thunder_bounce",
+        "dance_rear_clap",
+        "dance_paw_drum",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Thunder bounce: four hops on the beat. Straight up, a twist to its left, a twist to its right, then a big one with the front paws thrown up and a yip; the tail snaps into a lightning zigzag on every launch",
+      "apex": 0.07,
+      "file": "clips/dance_thunder_bounce.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_thunder_bounce",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 4.27,
+        "fade_paw_low_mm": -0.63
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "baseRow": "dance_bounce",
+      "set": "hyper",
+      "event": "sub"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: cheer; TTS hold",
+      "name": "dance_paw_shuffle",
+      "variants": [
+        "dance_paw_shuffle",
+        "dance_spin_hop",
+        "dance_side_hops",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Paw shuffle: the left front paw steps out to the side, taps and comes back, then the right; then two beats of double-time shuffle on all four paws, the head ticking side to side like a metronome",
+      "file": "clips/dance_paw_shuffle.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_paw_shuffle",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.28,
+        "fade_paw_low_mm": -0.28
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "cheer"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: raid; TTS hold",
+      "name": "dance_tail_whirl",
+      "variants": [
+        "dance_tail_whirl",
+        "dance_can_can",
+        "dance_howl_sway",
+        "dance_pop"
+      ],
+      "frames": 180,
+      "note": "Tail whirl: six beats. The hind paws stand wide and the hips go round like a hoop, once every two beats; the tail turns a full circle every beat; the head rolls the other way with puffed cheeks and rolling eyes",
+      "file": "clips/dance_tail_whirl.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_tail_whirl",
+        "frames": 180,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.44,
+        "fade_paw_low_mm": -0.42
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "raid"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "the short bar that ends a dance with the voice",
+      "name": "dance_pop",
+      "variants": [
+        "dance_thunder_bounce",
+        "dance_paw_shuffle",
+        "dance_tail_whirl",
+        "dance_pop"
+      ],
+      "frames": 60,
+      "note": "Pop: one hop with everything spiked (paws splayed, ears up, tail straight up, nose flicked high), and a ta-da on the landing. The short bar that ends a dance with the voice",
+      "apex": 0.06,
+      "file": "clips/dance_pop.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_pop",
+        "frames": 60,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 4.36,
+        "fade_paw_low_mm": -1.24
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "(life) sneeze",
+      "byName": false,
+      "name": "sneeze",
+      "frames": 120,
+      "note": "Sneeze: the nose wrinkles and the head draws back, two sharp sniffs in, then the whole head snaps down with it; the ears fly forward, the tail jumps; a quick shake of the head after",
+      "file": "clips/sneeze.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sneeze",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.1
+      },
+      "tail": {
+        "lift_deg": [
+          5.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) yawn",
+      "byName": false,
+      "name": "yawn",
+      "frames": 150,
+      "note": "Yawn: a big one. The jaw opens all the way with the head thrown back, the ears go flat, the eyes squeeze, it shivers at the top; the mouth closes and it smacks its lips twice",
+      "file": "clips/yawn.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "yawn",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.1
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "wave, say hi, high five",
+      "byName": true,
+      "name": "paw_wave",
+      "frames": 120,
+      "note": "Paw wave: hello. It shifts its weight to the right, lifts its left front paw high and waves it side to side four times, head tilted and smiling",
+      "file": "clips/paw_wave.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "paw_wave",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.1
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "chase your tail, spin",
+      "byName": true,
+      "name": "tail_chase",
+      "frames": 150,
+      "note": "Tail chase: it catches sight of its own tail, curls round after it and spins a full circle to its left, snapping at the tip three times as it whisks away; it stops dizzy, the head still swimming",
+      "slide_mm": 0.82,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.029,
+        0.223,
+        0.73,
+        1.679,
+        3.181,
+        5.328,
+        8.197,
+        11.85,
+        16.332,
+        21.676,
+        27.899,
+        35.009,
+        42.999,
+        51.852,
+        61.541,
+        72.03,
+        83.273,
+        95.218,
+        107.804,
+        120.965,
+        134.629,
+        148.72,
+        163.156,
+        177.855,
+        192.729,
+        207.692,
+        222.655,
+        237.53,
+        252.229,
+        266.665,
+        280.755,
+        294.42,
+        307.581,
+        320.167,
+        332.112,
+        343.355,
+        353.844,
+        363.533,
+        372.386,
+        380.376,
+        387.485,
+        393.709,
+        399.053,
+        403.535,
+        407.188,
+        410.057,
+        412.204,
+        413.705,
+        414.654,
+        415.162,
+        415.356,
+        415.385,
+        415.356,
+        415.162,
+        414.654,
+        413.705,
+        412.204,
+        410.057,
+        407.188,
+        403.535,
+        399.053,
+        393.709,
+        387.485,
+        380.376,
+        372.386,
+        363.533,
+        353.844,
+        343.355,
+        332.112,
+        320.167,
+        307.581,
+        294.42,
+        280.755,
+        266.665,
+        252.229,
+        237.53,
+        222.655,
+        207.692,
+        192.729,
+        177.855,
+        163.156,
+        148.72,
+        134.629,
+        120.965,
+        107.804,
+        95.218,
+        83.273,
+        72.03,
+        61.541,
+        51.852,
+        42.999,
+        35.009,
+        27.899,
+        21.676,
+        16.332,
+        11.85,
+        8.197,
+        5.328,
+        3.181,
+        1.679,
+        0.73,
+        0.223,
+        0.029,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 360,
+      "file": "clips/tail_chase.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "tail_chase",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.82,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_ear_flick",
+      "frames": 90,
+      "note": "Ear flick: something tickles its left ear. The ear flicks twice, the eyes slide that way, a quick shake of the head, and the right ear answers once",
+      "file": "clips/idle_ear_flick.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_ear_flick",
+        "frames": 90,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.11
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "moods",
+      "role": "one-shot",
+      "ask": "sad, aww",
+      "byName": true,
+      "name": "mood_sad",
+      "frames": 210,
+      "note": "Sad: the head sinks and turns away, the ears fall back and out, the tail drops to the floor; one long sigh; the eyes come up to you for a moment and fall again",
+      "file": "clips/mood_sad.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "mood_sad",
+        "frames": 210,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          22.8,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "moods",
+      "role": "one-shot",
+      "ask": "angry, growl",
+      "byName": true,
+      "name": "mood_angry",
+      "frames": 150,
+      "note": "Angry: the head comes down and forward, the hackles go up, the ears pin flat, the lips curl back off the teeth and tremble; the tail lashes; the right front paw stamps twice; one snap; and it lets go",
+      "file": "clips/mood_angry.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "mood_angry",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.11
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "moods",
+      "role": "one-shot",
+      "ask": "(life and alerts) surprised, whoa",
+      "byName": false,
+      "name": "mood_surprised",
+      "frames": 100,
+      "note": "Surprised: a startle. It jumps back off all four paws with its ears bolt upright, eyes wide and jaw dropped, lands with its legs braced wide and its tail bristled straight up, freezes, then tilts its head",
+      "apex": 0.023,
+      "file": "clips/mood_surprised.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "mood_surprised",
+        "frames": 100,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 4.53,
+        "fade_paw_low_mm": -0.1
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: follow; TTS hold",
+      "name": "dance_bow_flourish",
+      "variants": [
+        "dance_bow_flourish",
+        "dance_wiggle_wag",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Bow and flourish: a showman's thank-you. The left front paw sweeps out long in front, the chest and the head go down over it in a deep bow with the tail fanned high and wagging, and it comes up with a toss of the head",
+      "file": "clips/dance_bow_flourish.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_bow_flourish",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.85,
+        "fade_paw_low_mm": -0.1
+      },
+      "tail": {
+        "lift_deg": [
+          3.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "follow"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: follow; TTS hold",
+      "name": "dance_wiggle_wag",
+      "variants": [
+        "dance_bow_flourish",
+        "dance_wiggle_wag",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Wiggle wag: the front paws hop out, the chest dips, and the whole back half goes: the hips swing side to side four times a second with the hind paws tapping in turn and the tail wagging flat out over the back, chin up and panting; then it pops up",
+      "file": "clips/dance_wiggle_wag.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_wiggle_wag",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.97,
+        "fade_paw_low_mm": -0.05
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "follow"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: resub; TTS hold",
+      "name": "dance_head_bop",
+      "variants": [
+        "dance_head_bop",
+        "dance_body_wave",
+        "dance_side_step",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Head bop: it nods hard on every beat, the chest dipping with it and the ears flopping a third of a beat behind; a front paw stomps on each beat, right then left; the tail beats time up and down",
+      "file": "clips/dance_head_bop.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_head_bop",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2,
+        "fade_paw_low_mm": -0.35
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "resub"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: resub; TTS hold",
+      "name": "dance_body_wave",
+      "variants": [
+        "dance_head_bop",
+        "dance_body_wave",
+        "dance_side_step",
+        "dance_pop"
+      ],
+      "frames": 150,
+      "note": "Body wave: a wave runs through it from the nose to the tail tip, two and a half times. The head dips, then the chest, then the back, then the hips, and the tail cracks it out behind like a whip",
+      "file": "clips/dance_body_wave.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_body_wave",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 6.07,
+        "fade_paw_low_mm": -0.32
+      },
+      "tail": {
+        "lift_deg": [
+          2.2,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "resub"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: raid; TTS hold",
+      "name": "dance_can_can",
+      "variants": [
+        "dance_tail_whirl",
+        "dance_can_can",
+        "dance_howl_sway",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Can-can: chest up, it kicks a front paw out high in front on each beat, left, right, left, the head rocking away from each kick; on the fourth beat both front paws go up together",
+      "file": "clips/dance_can_can.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_can_can",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.97,
+        "fade_paw_low_mm": -0.22
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "raid"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: raid; TTS hold",
+      "name": "dance_howl_sway",
+      "variants": [
+        "dance_tail_whirl",
+        "dance_can_can",
+        "dance_howl_sway",
+        "dance_pop"
+      ],
+      "frames": 150,
+      "note": "Howl sway: it sits back a little, throws its head right up and sings: two long howls with the jaw wide and the lips pushed out, the ears flat back, swaying side to side under it with the tail sweeping the other way",
+      "file": "clips/dance_howl_sway.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_howl_sway",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.38,
+        "fade_paw_low_mm": -0.14
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "raid"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: cheer; TTS hold",
+      "name": "dance_spin_hop",
+      "variants": [
+        "dance_paw_shuffle",
+        "dance_spin_hop",
+        "dance_side_hops",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Spin hop: four hops on the beat, a quarter turn to its left in each, so it goes once round and lands facing the way it began; the head and the chest lead each turn and the tail is thrown out behind it",
+      "apex": 0.052,
+      "file": "clips/dance_spin_hop.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_spin_hop",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 3.94,
+        "fade_paw_low_mm": -0.6
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          56
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "cheer"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: cheer; TTS hold",
+      "name": "dance_side_hops",
+      "variants": [
+        "dance_paw_shuffle",
+        "dance_spin_hop",
+        "dance_side_hops",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Side hops: four hops on the beat, side to side like a skier: to its left, right across to its right, back across to its left, and home; the body tips over the way it goes and the tail and the ears swing out the other way",
+      "apex": 0.053,
+      "file": "clips/dance_side_hops.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_side_hops",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 4.74,
+        "fade_paw_low_mm": -0.5
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          10.7
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "cheer"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: sub; TTS hold",
+      "name": "dance_paw_drum",
+      "variants": [
+        "dance_thunder_bounce",
+        "dance_rear_clap",
+        "dance_paw_drum",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Paw drum: the front paws hop out, the chest goes down, and it drums the floor: left, right, left, right, eight quick beats, the head nodding with every hit, and a last slam with both paws together",
+      "file": "clips/dance_paw_drum.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_paw_drum",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.16,
+        "fade_paw_low_mm": -0.05
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "sub"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: superchat; TTS hold",
+      "name": "dance_spark_shimmy",
+      "variants": [
+        "dance_spotlight_strut",
+        "dance_jackpot_spin",
+        "dance_spark_shimmy",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Spark shimmy: it goes up on its toes and a shiver runs through it from the nose to the tail tip, ten times a second, cheeks and ears flapping; then it drops, and star-jumps with all four paws flung wide and its ears straight up",
+      "apex": 0.074,
+      "file": "clips/dance_spark_shimmy.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_spark_shimmy",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.6,
+        "fade_paw_low_mm": -0.14
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "baseRow": "dance_shimmy",
+      "set": "hyper",
+      "event": "superchat"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "reactions",
+      "role": "one-shot",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: follow; TTS hold",
+      "name": "event_follow_bow",
+      "variants": [
+        "event_follow",
+        "event_follow_bow",
+        "event_follow_twirl",
+        "dance_pop"
+      ],
+      "frames": 84,
+      "note": "Follow, the bow: thank you kindly. The ears shoot up, then it dips its head and chest in a quick bow with the left front paw curled up under it and the tail wagging, and comes up with a tilt and a smile",
+      "file": "clips/event_follow_bow.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "event_follow_bow",
+        "frames": 84,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.14
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively",
+      "event": "follow"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "reactions",
+      "role": "one-shot",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: mention; TTS hold",
+      "name": "event_mention_perk",
+      "variants": [
+        "event_mention",
+        "event_mention_perk",
+        "event_mention_yip"
+      ],
+      "frames": 78,
+      "note": "Mention, the double take: it glances off to its right as if at something else, then its ears snap forward and its head whips back to you, wide-eyed, and tilts the other way: you called?",
+      "file": "clips/event_mention_perk.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "event_mention_perk",
+        "frames": 78,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.88,
+        "fade_paw_low_mm": -0.03
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively",
+      "event": "mention"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "reactions",
+      "role": "one-shot",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: mention; TTS hold",
+      "name": "event_mention_yip",
+      "variants": [
+        "event_mention",
+        "event_mention_perk",
+        "event_mention_yip"
+      ],
+      "frames": 66,
+      "note": "Mention, the yip: yes? Both ears snap up, it draws back and answers with one sharp bark, the front paws hopping off the floor with it, then tilts its head and wags",
+      "file": "clips/event_mention_yip.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "event_mention_yip",
+        "frames": 66,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.2,
+        "fade_paw_low_mm": -0.17
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively",
+      "event": "mention"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_tail_curl",
+      "frames": 300,
+      "note": "Tail curl: the tail swings slowly round to its left side and lies in a curl; it looks back over its shoulder at it, the tip taps the floor three times, and the tail swings home",
+      "file": "clips/idle_tail_curl.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_tail_curl",
+        "frames": 300,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          11.5,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_air_sniff",
+      "frames": 270,
+      "note": "Air sniff: something is on the breeze. The nose goes up and works, five slow sniffs with the chest filling on each, while the head follows the scent across from one side to the other; then it lets it go",
+      "file": "clips/idle_air_sniff.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_air_sniff",
+        "frames": 270,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.82,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_weight_shift",
+      "frames": 300,
+      "note": "Weight shift: it settles its weight on to its left legs and rests the right hind paw on the tip of its toes, hip dropped, like a horse at ease; a long sigh; it looks off to its right; then it stands square again",
+      "file": "clips/idle_weight_shift.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_weight_shift",
+        "frames": 300,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          4.5,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix; the sleepy mood)",
+      "byName": false,
+      "name": "idle_doze_nod",
+      "frames": 330,
+      "note": "Doze nod: it nods off on its feet. The head sinks in three slow stages with the ears sliding out and the tail drooping; then it jerks awake, ears bolt up, shakes its head once, and looks left and right to see if anyone noticed",
+      "file": "clips/idle_doze_nod.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_doze_nod",
+        "frames": 330,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          7.8,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_paw_check",
+      "frames": 210,
+      "note": "Paw check: something is stuck to its right front paw. It lifts the paw and turns the pad up, lowers its head to look, gives it two licks, shakes the paw hard, and sets it down",
+      "file": "clips/idle_paw_check.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_paw_check",
+        "frames": 210,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.83,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix)",
+      "byName": false,
+      "name": "idle_look_up",
+      "frames": 240,
+      "note": "Look up: something drifts by overhead. The eyes find it to its right, the head comes up and follows it in a high arc all the way over to its left, mouth a little open; it loses it, and the tail tip flicks",
+      "file": "clips/idle_look_up.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_look_up",
+        "frames": 240,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.82,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "idle",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively"
+      ],
+      "category": "idle",
+      "role": "idle",
+      "ask": "(idle mix; waiting for you)",
+      "byName": false,
+      "name": "idle_tippy_paws",
+      "frames": 180,
+      "note": "Tippy paws: it is waiting for you. Chin up, eyes on you, the front paws patter on the spot, left, right, left, right, and the tail wags along",
+      "file": "clips/idle_tippy_paws.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "idle_tippy_paws",
+        "frames": 180,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sit",
+      "to": "sit",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) a happy wag, sitting",
+      "byName": false,
+      "name": "sit_wag",
+      "frames": 240,
+      "note": "Sit, wag: sitting, it looks up at you with a smile and its tail sweeps the floor behind it, side to side, twice a second; the front paws knead in turn and the ears bounce",
+      "file": "clips/sit_wag.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sit_wag",
+        "frames": 240,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          30.9,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sit",
+      "to": "sit",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "give paw, shake hands",
+      "byName": true,
+      "name": "give_paw",
+      "frames": 180,
+      "note": "Give paw: sitting, it lifts its right front paw high and holds it out to you, pad forward, and shakes hands, up and down twice, with its head tilted; then it puts the paw down",
+      "file": "clips/give_paw.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "give_paw",
+        "frames": 180,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          29.8,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "lie",
+      "to": "lie",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) kneads the floor",
+      "byName": false,
+      "name": "lie_knead",
+      "frames": 240,
+      "note": "Lie, knead: lying, eyes half shut, it kneads the floor with its front paws: one lifts and reaches, then presses down with the toes spread while the other lifts; the shoulders roll with it and the tail tip curls and uncurls",
+      "file": "clips/lie_knead.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "lie_knead",
+        "frames": 240,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          33.9,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -4,
+          44,
+          73,
+          67
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "dig, bury it",
+      "byName": true,
+      "name": "dig",
+      "frames": 180,
+      "note": "Dig: nose down, it digs at the floor with both front paws, left, right, left, right, four strokes a second, the dirt flying back under it and the tail wagging; then it pushes its nose into the hole and sniffs",
+      "file": "clips/dig.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dig",
+        "frames": 180,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.84,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0.1893,
+      "kind": "gait",
+      "loop": true,
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "locomotion",
+      "role": "locomotion",
+      "ask": "stalk, sneak, creep, hunt",
+      "byName": true,
+      "name": "stalk",
+      "frames": 96,
+      "beats": 4,
+      "note": "Stalk: a hunting creep, two slow strides. The belly is 50 mm lower than in a walk, the head is held low and dead level with the eyes fixed ahead, each paw is lifted high and set down softly, and the tail trails low and straight with only its tip twitching",
+      "slide_mm": 0,
+      "file": "clips/stalk.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "stalk",
+        "frames": 96,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          15.2,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) the hunting crouch",
+      "byName": false,
+      "name": "stalk_crouch",
+      "frames": 210,
+      "note": "Stalk crouch: it has seen something. It drops flat, belly 62 mm down, and freezes with one front paw held off the floor and its eyes locked; the paw goes down, the hips wind up with a wiggle, the tail tip twitching; then it lets it go and stands",
+      "file": "clips/stalk_crouch.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "stalk_crouch",
+        "frames": 210,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.81,
+        "fade_paw_low_mm": -0.09
+      },
+      "tail": {
+        "lift_deg": [
+          14.9,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0026,
+        0.0185,
+        0.0558,
+        0.1174,
+        0.2023,
+        0.3059,
+        0.4218,
+        0.5419,
+        0.6578,
+        0.7615,
+        0.8463,
+        0.9079,
+        0.9452,
+        0.9611,
+        0.9637,
+        0.9611,
+        0.9452,
+        0.9079,
+        0.8463,
+        0.7615,
+        0.6578,
+        0.5419,
+        0.4218,
+        0.3059,
+        0.2023,
+        0.1174,
+        0.0558,
+        0.0185,
+        0.0026,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) the mousing dive",
+      "byName": false,
+      "name": "pounce_high",
+      "frames": 120,
+      "note": "Pounce high: the mousing dive. It crouches, springs almost straight up, 0.20 m, tips over at the top and comes down nose first with both front paws together on the spot, 0.28 m ahead, tail in the air; it pins it and noses under its paws",
+      "distance": 0.241,
+      "apex": 0.186,
+      "file": "clips/pounce_high.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "pounce_high",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.38,
+        "fade_paw_low_mm": -0.22
+      },
+      "tail": {
+        "lift_deg": [
+          30.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0102,
+        0.0729,
+        0.2178,
+        0.4536,
+        0.7722,
+        1.1531,
+        1.5673,
+        1.9814,
+        2.3623,
+        2.681,
+        2.9168,
+        3.0616,
+        3.1243,
+        3.1346,
+        3.1243,
+        3.0616,
+        2.9168,
+        2.681,
+        2.3623,
+        1.9814,
+        1.5673,
+        1.1531,
+        0.7722,
+        0.4536,
+        0.2178,
+        0.0729,
+        0.0102,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Hyper"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(Hyper life: the long leap)",
+      "byName": false,
+      "name": "pounce_long",
+      "frames": 110,
+      "note": "Pounce long: the kill leap. A deep crouch and a wiggle, then it launches flat and long, 0.85 m, stretched out like an arrow with the front paws reaching and the hind legs trailing straight, ears pinned; it lands front paws first and pins",
+      "distance": 0.731,
+      "apex": 0.055,
+      "file": "clips/pounce_long.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "pounce_long",
+        "frames": 110,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 1.55,
+        "fade_paw_low_mm": -0.25
+      },
+      "tail": {
+        "lift_deg": [
+          21.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper"
+    },
+    {
+      "travel": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0172,
+        0.114,
+        0.313,
+        0.5916,
+        0.8998,
+        1.1784,
+        1.3775,
+        1.4743,
+        1.4915,
+        1.4743,
+        1.3775,
+        1.1784,
+        0.8998,
+        0.5916,
+        0.313,
+        0.114,
+        0.0172,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0141,
+        0.0957,
+        0.2694,
+        0.5244,
+        0.826,
+        1.1277,
+        1.3827,
+        1.5564,
+        1.638,
+        1.6521,
+        1.638,
+        1.5564,
+        1.3827,
+        1.1277,
+        0.826,
+        0.5244,
+        0.2694,
+        0.0957,
+        0.0141,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) two quick pounces",
+      "byName": false,
+      "name": "pounce_double",
+      "frames": 120,
+      "note": "Pounce double: got it, no, got it. A quick short pounce, 0.26 m; it pins, looks up to its left: missed; and at once a second, bigger pounce, 0.32 m, and this time it holds the pin with its nose down over its paws",
+      "distance": 0.499,
+      "apex": 0.059,
+      "file": "clips/pounce_double.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "pounce_double",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.32,
+        "fade_paw_low_mm": -0.37
+      },
+      "tail": {
+        "lift_deg": [
+          13.5,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "stand up tall, look around on your hind legs",
+      "byName": true,
+      "name": "rear_up",
+      "frames": 170,
+      "note": "Rear up: it stands up on its hind legs like a meerkat to see further, front paws hanging at its chest, and looks slowly to its left and then to its right with its nose working; then it drops back on to all fours",
+      "file": "clips/rear_up.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "rear_up",
+        "frames": 170,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.97,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 4.11,
+        "fade_paw_low_mm": -2.03
+      },
+      "tail": {
+        "lift_deg": [
+          18.2,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "(life) happy hops",
+      "byName": false,
+      "name": "happy_hops",
+      "frames": 100,
+      "note": "Happy hops: it cannot keep its paws on the floor. Three hops straight up on the spot, each higher than the last, 50, 75 and 110 mm, all four paws tucked, ears flying and the tail wagging the whole time",
+      "apex": 0.087,
+      "file": "clips/happy_hops.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "happy_hops",
+        "frames": 100,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 3.95,
+        "fade_paw_low_mm": -0.6
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "(life) play feints",
+      "byName": false,
+      "name": "play_feint",
+      "frames": 130,
+      "note": "Play feint: come on, chase me. Chest down and rump up in a play bow, it jumps its front paws to its left, back, to its right, back, and a half feint left, the hind paws planted and the tail wagging high: a dog daring you to move",
+      "file": "clips/play_feint.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "play_feint",
+        "frames": 130,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.82,
+        "fade_paw_low_mm": -0.05
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively",
+        "Hyper"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "bark, speak",
+      "byName": true,
+      "name": "bark",
+      "frames": 96,
+      "note": "Bark: two sharp barks. It draws back and snaps each one out with its whole chest, the front paws leaving the floor both times and the ears kicking back, tail up and wagging",
+      "file": "clips/bark.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "bark",
+        "frames": 96,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.82,
+        "fade_paw_low_mm": -0.13
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Calm"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "hop, little hop",
+      "byName": true,
+      "name": "hop",
+      "frames": 66,
+      "note": "Hop: a quick dip, and all four paws leave the floor together, 0.13 m up on the spot; the ears and the tail are left behind on the way up, float on the way down, and ring once on the landing",
+      "apex": 0.106,
+      "file": "clips/hop.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "hop",
+        "frames": 66,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.89,
+        "fade_paw_low_mm": -0.48
+      },
+      "tail": {
+        "lift_deg": [
+          10.4,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0.2581,
+      "kind": "gait",
+      "loop": true,
+      "energy": [
+        "Calm"
+      ],
+      "category": "locomotion",
+      "role": "locomotion",
+      "ask": "follow the scent, sniff around, walk and sniff",
+      "byName": true,
+      "name": "walk_sniff",
+      "frames": 72,
+      "beats": 4,
+      "note": "Scent walk: it has found a trail. A slow four-beat walk with the nose carried just above the floor and working all the way, the head swinging from one side of the trail to the other, the cheeks puffing with every sniff, the tail low and quiet behind",
+      "slide_mm": 0,
+      "file": "clips/walk_sniff.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "walk_sniff",
+        "frames": 72,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          6.2,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "Lively"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "proud, strike a pose, show off",
+      "byName": true,
+      "name": "proud",
+      "frames": 200,
+      "note": "Proud: it draws itself up. The chest comes out, the chin and the tail go high, and it holds the pose with one slow look to the side to see who is watching; then a toss of the head, and it stands down",
+      "file": "clips/proud.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "proud",
+        "frames": 200,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 0.97,
+        "fade_paw_low_mm": -0.13
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "lively"
+    },
+    {
+      "travel": 2.2372,
+      "kind": "gait",
+      "loop": true,
+      "energy": [
+        "Hyper"
+      ],
+      "category": "locomotion",
+      "role": "locomotion",
+      "ask": "(Hyper life: the low hunting sprint)",
+      "byName": false,
+      "name": "hunt_sprint",
+      "frames": 24,
+      "beats": 2,
+      "note": "Hunt sprint: the cheetah. The same flat-out gallop as the sprint with the whole body carried lower, the head tucked down level with the back and stretched at the prey, the ears pinned and the tail tucked low and straight behind as a rudder; the paws skim the floor",
+      "slide_mm": 0,
+      "file": "clips/hunt_sprint.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "hunt_sprint",
+        "frames": 24,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          67.4,
+          38.9,
+          95.7,
+          28.2
+        ],
+        "own_line": [
+          -18,
+          21,
+          39,
+          19
+        ]
+      },
+      "set": "hyper"
+    },
+    {
+      "travel": [
+        1.3445,
+        1.345,
+        1.3478,
+        1.3534,
+        1.3606,
+        1.3679,
+        1.3734,
+        1.3762,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3767,
+        1.3765,
+        1.3749,
+        1.3715,
+        1.3665,
+        1.3606,
+        1.3547,
+        1.3498,
+        1.3464,
+        1.3448,
+        1.3445
+      ],
+      "kind": "move",
+      "loop": false,
+      "from": "run",
+      "to": "run",
+      "energy": [
+        "Hyper"
+      ],
+      "category": "locomotion",
+      "role": "one-shot",
+      "ask": "(Hyper life: a bound mid-run)",
+      "byName": false,
+      "name": "run_leap",
+      "frames": 36,
+      "note": "Run leap: a bound over nothing, without breaking the run. The hind leg throws it out of its trot, it stretches out flat with all four short paws off the floor and the ears laid back, and the front pair catches the trot again",
+      "distance": 0.821,
+      "apex": 0.115,
+      "file": "clips/run_leap.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "run_leap",
+        "frames": 36,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "road": {
+          "from": {
+            "gait": "run",
+            "mixed_frames": 8,
+            "seam_deg": 0,
+            "seam_mm": 0,
+            "inside_deg": 8.05,
+            "gait_turns_deg": 38,
+            "slide_mm": 0,
+            "slip_mm_a_frame": 0,
+            "paw_low_mm": 0
+          },
+          "to": {
+            "gait": "run",
+            "mixed_frames": 10,
+            "seam_deg": 0,
+            "seam_mm": 0,
+            "inside_deg": 3.31,
+            "gait_turns_deg": 25.9,
+            "slide_mm": 0,
+            "slip_mm_a_frame": 0,
+            "paw_low_mm": 0
+          },
+          "floor": {
+            "held": true,
+            "held_far_mm": 37.9,
+            "left_at_the_middle_mm": 0,
+            "lifted_mm": 3.3
+          }
+        }
+      },
+      "tail": {
+        "lift_deg": [
+          76.6,
+          0,
+          0,
+          17
+        ],
+        "own_line": [
+          0,
+          51,
+          83,
+          80
+        ]
+      },
+      "set": "hyper"
+    },
+    {
+      "travel": [
+        2.4934,
+        2.4893,
+        2.4669,
+        2.4211,
+        2.3423,
+        2.2093,
+        2.0133,
+        1.7798,
+        1.5475,
+        1.3161,
+        1.0955,
+        0.9057,
+        0.7622,
+        0.6724,
+        0.6329,
+        0.6264,
+        0.6264,
+        0.6264,
+        0.6264,
+        0.6264,
+        0.6264,
+        0.6264,
+        0.6264,
+        0.629,
+        0.645,
+        0.6836,
+        0.7495,
+        0.8438,
+        0.9645,
+        1.1071,
+        1.2654,
+        1.4318,
+        1.5982,
+        1.7565,
+        1.8991,
+        2.0198,
+        2.1141,
+        2.18,
+        2.2186,
+        2.2369,
+        2.252,
+        2.279,
+        2.3185,
+        2.3653,
+        2.4121,
+        2.4516,
+        2.4786,
+        2.4912,
+        2.4934
+      ],
+      "kind": "move",
+      "loop": false,
+      "from": "sprint",
+      "to": "sprint",
+      "energy": [
+        "Hyper"
+      ],
+      "category": "locomotion",
+      "role": "locomotion",
+      "ask": "(Hyper life: the drift that reverses a sprint)",
+      "byName": false,
+      "name": "sprint_drift",
+      "frames": 48,
+      "note": "Sprint drift: a power slide that turns the sprint round. It throws itself sideways, low, all four paws sliding, the curled tail swung out as a rudder; the turn comes round, the hind legs bite and it is away the other way",
+      "distance": 1.226,
+      "turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.497,
+        10.835,
+        32.919,
+        69.873,
+        121.504,
+        185.765,
+        259.219,
+        337.5,
+        415.781,
+        489.235,
+        553.496,
+        605.127,
+        642.081,
+        664.165,
+        673.503,
+        675,
+        673.503,
+        664.165,
+        642.081,
+        605.127,
+        553.496,
+        489.235,
+        415.781,
+        337.5,
+        259.219,
+        185.765,
+        121.504,
+        69.873,
+        32.919,
+        10.835,
+        1.497,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "turns": 180,
+      "file": "clips/sprint_drift.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sprint_drift",
+        "frames": 48,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "road": {
+          "from": {
+            "gait": "sprint",
+            "mixed_frames": 8,
+            "seam_deg": 0,
+            "seam_mm": 0,
+            "inside_deg": 11.16,
+            "gait_turns_deg": 30.2,
+            "slide_mm": 26.76,
+            "slip_mm_a_frame": 24.38,
+            "paw_low_mm": 0
+          },
+          "to": {
+            "gait": "sprint",
+            "mixed_frames": 10,
+            "seam_deg": 0,
+            "seam_mm": 0,
+            "inside_deg": 0.91,
+            "gait_turns_deg": 30.9,
+            "slide_mm": 24.06,
+            "slip_mm_a_frame": 18.29,
+            "paw_low_mm": 0
+          },
+          "floor": {
+            "held": false,
+            "held_far_mm": 0,
+            "left_at_the_middle_mm": 0,
+            "lifted_mm": 10
+          }
+        }
+      },
+      "tail": {
+        "lift_deg": [
+          68.3,
+          12,
+          38.9,
+          65.8
+        ],
+        "own_line": [
+          -18,
+          21,
+          39,
+          19
+        ]
+      },
+      "set": "hyper"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sit",
+      "to": "sit",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "groom, wash your face",
+      "byName": true,
+      "name": "groom",
+      "frames": 240,
+      "note": "Groom: sitting, it lifts its left front paw to its mouth and licks it, then washes its face with it: two passes up the side of the long muzzle, the big head bowing into each and the tall ear folding back",
+      "file": "clips/groom.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "groom",
+        "frames": 240,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          30,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sit",
+      "to": "sit",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "beg, sit pretty, do a trick",
+      "byName": true,
+      "name": "beg",
+      "frames": 150,
+      "note": "Beg: sitting, it rocks back and rises on to its haunches with its chest upright, the short front paws hung limp under its chin, paddling in turn; it wobbles, tilts its big head, and comes down",
+      "file": "clips/beg.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "beg",
+        "frames": 150,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          74,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "lie",
+      "to": "lie",
+      "energy": [
+        "Calm",
+        "Lively"
+      ],
+      "category": "gestures",
+      "role": "one-shot",
+      "ask": "roll over, do a trick",
+      "byName": true,
+      "name": "roll_over",
+      "frames": 180,
+      "note": "Roll over: from lying, it flops over on to its side with its belly up and all four short paws in the air, and wriggles its spine on the floor with its paws paddling and its jaw open, the big head lifted to look at you; then it rolls back on to its belly",
+      "file": "clips/roll_over.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "roll_over",
+        "frames": 180,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          33.9,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -4,
+          44,
+          73,
+          67
+        ]
+      },
+      "set": "calm"
+    },
+    {
+      "travel": 0,
+      "kind": "event",
+      "loop": false,
+      "from": "stand",
+      "to": "stand",
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: sub, giftsub; TTS hold",
+      "name": "dance_rear_clap",
+      "variants": [
+        "dance_thunder_bounce",
+        "dance_rear_clap",
+        "dance_paw_drum",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "note": "Rear clap: it rocks back and stands up on its short hind legs with its chest high, claps its front paws together four times on the half beat, bouncing with each, the tall ears bouncing too, and comes down",
+      "file": "clips/dance_rear_clap.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_rear_clap",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 4.38,
+        "fade_paw_low_mm": -1.8
+      },
+      "tail": {
+        "lift_deg": [
+          14.6,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      },
+      "set": "hyper",
+      "event": "sub"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sit",
+      "to": "sit",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) looks back at its tail",
+      "byName": false,
+      "name": "sit_look_back",
+      "frames": 210,
+      "note": "Sit, look back: sitting, it turns its big head right round over its left shoulder to look at its own curled tail; the chest dips and turns with it; the tail tip lifts and waves at it; a small sound; and it faces front again",
+      "file": "clips/sit_look_back.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sit_look_back",
+        "frames": 210,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          29.6,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          3,
+          62,
+          78,
+          78
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "lie",
+      "to": "lie",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) chin on its paws",
+      "byName": false,
+      "name": "lie_chin_rest",
+      "frames": 300,
+      "note": "Lie, chin rest: lying, it lowers its long muzzle down between its front paws and lets out a long sigh; only its eyes move, up to you, to one side, to the other; a tall ear flicks; then it lifts its head again",
+      "file": "clips/lie_chin_rest.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "lie_chin_rest",
+        "frames": 300,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          34.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -4,
+          44,
+          73,
+          67
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "kind": "move",
+      "loop": false,
+      "from": "sleep",
+      "to": "sleep",
+      "energy": [
+        "Calm"
+      ],
+      "category": "activities",
+      "role": "one-shot",
+      "ask": "(life) a running dream",
+      "byName": false,
+      "name": "sleep_dream",
+      "eyes": "closed",
+      "frames": 240,
+      "note": "Sleep, dream: asleep, it is running in a dream. All four short paws twitch in a gallop, six times a second, the tail tip jerks, the tall ears flick, and it gives two small muffled woofs without waking; then it goes still again",
+      "file": "clips/sleep_dream.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "sleep_dream",
+        "frames": 240,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "tail": {
+        "lift_deg": [
+          30.7,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -3,
+          34,
+          53,
+          41
+        ]
+      },
+      "set": "idle"
+    },
+    {
+      "travel": 0,
+      "name": "dance_gift_catch",
+      "variants": [
+        "dance_gift_catch",
+        "dance_gift_toss",
+        "dance_rear_clap",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "kind": "event",
+      "loop": false,
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "set": "special",
+      "event": "giftsub",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: giftsub; TTS hold",
+      "from": "stand",
+      "to": "stand",
+      "note": "Gift catch: gifts are raining. It looks up, hops to its left and snaps one out of the air, hops right across and snaps another, then hops home on its short legs and the last one lands on its nose: it holds dead still under it, wobbling, with the curled tail spinning",
+      "apex": 0.053,
+      "file": "clips/dance_gift_catch.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_gift_catch",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 2.42,
+        "fade_paw_low_mm": -0.27
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          8.5
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      }
+    },
+    {
+      "travel": 0,
+      "name": "dance_gift_toss",
+      "variants": [
+        "dance_gift_catch",
+        "dance_gift_toss",
+        "dance_rear_clap",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "kind": "event",
+      "loop": false,
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "set": "special",
+      "event": "giftsub",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: giftsub; TTS hold",
+      "from": "stand",
+      "to": "stand",
+      "note": "Gift toss: a present on the ground. The big head goes down and noses it up, takes it by the ribbon and shakes it by its tall ear, flicks it high over its back, jumps a half turn to watch it fall, and hops the rest of the way round to you",
+      "apex": 0.072,
+      "file": "clips/dance_gift_toss.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_gift_toss",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 7.28,
+        "fade_paw_low_mm": -0.4
+      },
+      "tail": {
+        "lift_deg": [
+          5.3,
+          0,
+          0,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      }
+    },
+    {
+      "travel": 0,
+      "name": "dance_spotlight_strut",
+      "variants": [
+        "dance_spotlight_strut",
+        "dance_jackpot_spin",
+        "dance_spark_shimmy",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "kind": "event",
+      "loop": false,
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "set": "special",
+      "event": "superchat",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: superchat; TTS hold",
+      "from": "stand",
+      "to": "stand",
+      "note": "Spotlight strut: chin up, chest out and the curled tail carried high, it struts once round on its own spot in eight high prancing steps, and stops facing you in a pose: one front paw lifted, the head tilted, the tail tip flicking",
+      "file": "clips/dance_spotlight_strut.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_spotlight_strut",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 6.12,
+        "fade_paw_low_mm": -0.48
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          6.9,
+          0
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      }
+    },
+    {
+      "travel": 0,
+      "name": "dance_jackpot_spin",
+      "variants": [
+        "dance_spotlight_strut",
+        "dance_jackpot_spin",
+        "dance_spark_shimmy",
+        "dance_pop"
+      ],
+      "frames": 120,
+      "kind": "event",
+      "loop": false,
+      "energy": [
+        "any"
+      ],
+      "category": "dances",
+      "role": "dance",
+      "set": "special",
+      "event": "superchat",
+      "ask": "(alert only)",
+      "byName": false,
+      "alert": "alert: superchat; TTS hold",
+      "from": "stand",
+      "to": "stand",
+      "note": "Jackpot spin: three spins in the air on the spot, each faster than the last, the tail flung out; it lands wide with every short paw splayed and the tall ears out sideways, and a shiver runs through it from nose to tail",
+      "apex": 0.072,
+      "file": "clips/dance_jackpot_spin.glb",
+      "fps": 60,
+      "source": {
+        "companion": "fox",
+        "clip": "dance_jackpot_spin",
+        "frames": 120,
+        "fps": 60,
+        "scale": 0.8605,
+        "speed": 0.8605
+      },
+      "seam": {
+        "from": {
+          "hub": "stand",
+          "before_deg": 77.01,
+          "bone": "Tail4",
+          "root_mm": 5.2,
+          "left_deg": 77.01,
+          "after_deg": 0
+        },
+        "to": {
+          "hub": "stand",
+          "before_deg": 18.83,
+          "bone": "Forearm_R",
+          "root_mm": 5.2,
+          "left_deg": 13.86,
+          "after_deg": 0
+        },
+        "fade_paw_mm": 3.94,
+        "fade_paw_low_mm": -0.6
+      },
+      "tail": {
+        "lift_deg": [
+          0,
+          0,
+          0,
+          77.4
+        ],
+        "own_line": [
+          -11,
+          41,
+          78,
+          78
+        ]
+      }
+    }
+  ],
+  "hubs": {
+    "note": "Every one-shot starts on frame 0 of its from loop and ends on frame 0 of its to loop. places lists every loop the body can stay in; a road between two places is a transition clip or a transitions.blend pair.",
+    "ground": "stand",
+    "places": {
+      "ground": [
+        "stand",
+        "sit",
+        "lie",
+        "sleep",
+        "dance"
+      ],
+      "moving": [
+        "walk",
+        "run",
+        "sprint",
+        "trot",
+        "prance",
+        "stalk",
+        "hunt_sprint"
+      ]
+    }
+  },
+  "moods": {
+    "note": "Mood pools. A pick is [clip, weight, seconds to stay (loops only), turn in degrees a second (gaits only, the side at random)]. energy says which pool each of Nakama's energies uses. running (authoring only) is the share of a pool's time the authoring pipeline's mood check holds it to.",
+    "default": "calm",
+    "noRepeat": 3,
+    "sticky": 1,
+    "energy": {
+      "Idle": "sleepy",
+      "Calm": "calm",
+      "Lively": "lively",
+      "Hyper": "hyper"
+    },
+    "pools": {
+      "sleepy": {
+        "pause": [
+          3,
+          7
+        ],
+        "picks": [
+          [
+            "sleep",
+            6,
+            [
+              10,
+              18
+            ]
+          ],
+          [
+            "lie",
+            3,
+            [
+              6,
+              10
+            ]
+          ],
+          [
+            "sit",
+            2,
+            [
+              5,
+              8
+            ]
+          ],
+          [
+            "stand",
+            1,
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "yawn",
+            2
+          ],
+          [
+            "stretch",
+            1.5
+          ],
+          [
+            "idle_lazy_sway",
+            1.5
+          ],
+          [
+            "look",
+            1
+          ],
+          [
+            "walk",
+            0.8,
+            [
+              2,
+              3
+            ],
+            20
+          ],
+          [
+            "sleep_dream",
+            2.5
+          ],
+          [
+            "lie_chin_rest",
+            2
+          ],
+          [
+            "lie_knead",
+            1
+          ],
+          [
+            "idle_doze_nod",
+            1.5
+          ],
+          [
+            "idle_weight_shift",
+            1
+          ],
+          [
+            "idle_tail_curl",
+            0.8
+          ]
+        ]
+      },
+      "calm": {
+        "pause": [
+          2,
+          5
+        ],
+        "picks": [
+          [
+            "sit",
+            3,
+            [
+              5,
+              9
+            ]
+          ],
+          [
+            "lie",
+            2,
+            [
+              6,
+              10
+            ]
+          ],
+          [
+            "stand",
+            2,
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "walk",
+            3,
+            [
+              3,
+              5
+            ],
+            25
+          ],
+          [
+            "trot",
+            1,
+            [
+              1.5,
+              2.5
+            ],
+            30
+          ],
+          [
+            "look",
+            2
+          ],
+          [
+            "sniff",
+            2
+          ],
+          [
+            "head_tilt",
+            1.5
+          ],
+          [
+            "yawn",
+            1
+          ],
+          [
+            "stretch",
+            1.2
+          ],
+          [
+            "groom",
+            1.5
+          ],
+          [
+            "sneeze",
+            0.6
+          ],
+          [
+            "shake",
+            0.8
+          ],
+          [
+            "tail_chase",
+            0.8
+          ],
+          [
+            "play_bow",
+            0.8
+          ],
+          [
+            "pounce",
+            0.8
+          ],
+          [
+            "beg",
+            1
+          ],
+          [
+            "roll_over",
+            0.8
+          ],
+          [
+            "paw_wave",
+            0.8
+          ],
+          [
+            "idle_lazy_sway",
+            1.5
+          ],
+          [
+            "idle_curious_perk",
+            1.5
+          ],
+          [
+            "idle_ear_flick",
+            1.5
+          ],
+          [
+            "idle_tail_curl",
+            1.5
+          ],
+          [
+            "idle_ear_radar",
+            1.5
+          ],
+          [
+            "idle_air_sniff",
+            1.5
+          ],
+          [
+            "idle_weight_shift",
+            1.5
+          ],
+          [
+            "idle_doze_nod",
+            1
+          ],
+          [
+            "idle_paw_check",
+            1.2
+          ],
+          [
+            "idle_look_up",
+            1.5
+          ],
+          [
+            "scratch",
+            1.2
+          ],
+          [
+            "sit_look_back",
+            1.2
+          ],
+          [
+            "sit_wag",
+            1.2
+          ],
+          [
+            "give_paw",
+            0.8
+          ],
+          [
+            "lie_chin_rest",
+            1.5
+          ],
+          [
+            "lie_knead",
+            1
+          ],
+          [
+            "dig",
+            0.8
+          ],
+          [
+            "rear_up",
+            0.8
+          ],
+          [
+            "tail_wag",
+            1.2
+          ],
+          [
+            "spin",
+            0.6
+          ]
+        ]
+      },
+      "lively": {
+        "pause": [
+          0.6,
+          1.8
+        ],
+        "picks": [
+          [
+            "walk",
+            2,
+            [
+              2,
+              3
+            ],
+            40
+          ],
+          [
+            "trot",
+            3,
+            [
+              2,
+              3.5
+            ],
+            55
+          ],
+          [
+            "prance",
+            2.5,
+            [
+              2,
+              3.5
+            ],
+            45
+          ],
+          [
+            "run",
+            2.5,
+            [
+              2,
+              3
+            ],
+            75
+          ],
+          [
+            "jump",
+            2
+          ],
+          [
+            "yip",
+            2
+          ],
+          [
+            "pounce",
+            2
+          ],
+          [
+            "play_bow",
+            2
+          ],
+          [
+            "tail_chase",
+            1.5
+          ],
+          [
+            "paw_wave",
+            1.5
+          ],
+          [
+            "beg",
+            1
+          ],
+          [
+            "roll_over",
+            0.8
+          ],
+          [
+            "backflip",
+            1.5
+          ],
+          [
+            "shake",
+            1
+          ],
+          [
+            "head_tilt",
+            1
+          ],
+          [
+            "about_left",
+            1
+          ],
+          [
+            "about_right",
+            1
+          ],
+          [
+            "dance",
+            2,
+            [
+              3,
+              5
+            ]
+          ],
+          [
+            "idle_happy_swish",
+            1.5
+          ],
+          [
+            "idle_curious_perk",
+            1
+          ],
+          [
+            "bark",
+            1.5
+          ],
+          [
+            "happy_hops",
+            2
+          ],
+          [
+            "play_feint",
+            2
+          ],
+          [
+            "rear_up",
+            1.5
+          ],
+          [
+            "dig",
+            1.2
+          ],
+          [
+            "idle_tippy_paws",
+            1.5
+          ],
+          [
+            "idle_look_up",
+            0.8
+          ],
+          [
+            "idle_air_sniff",
+            0.8
+          ],
+          [
+            "sit_wag",
+            0.8
+          ],
+          [
+            "scratch",
+            0.6
+          ],
+          [
+            "stalk",
+            1.5,
+            [
+              2.5,
+              4
+            ],
+            15
+          ],
+          [
+            "stalk_crouch",
+            1.2
+          ],
+          [
+            "pounce_high",
+            1.5
+          ],
+          [
+            "pounce_double",
+            1.5
+          ],
+          [
+            "tail_wag",
+            1.5
+          ],
+          [
+            "spin",
+            1.5
+          ],
+          [
+            "jump_twist",
+            1.5
+          ],
+          [
+            "leap",
+            1.5
+          ],
+          [
+            "roll",
+            1
+          ]
+        ]
+      },
+      "hyper": {
+        "pause": [
+          0.1,
+          0.5
+        ],
+        "running": {
+          "clips": [
+            "sprint",
+            "hunt_sprint",
+            "run",
+            "zoomies",
+            "run_leap",
+            "sprint_drift"
+          ],
+          "atLeast": 0.7
+        },
+        "picks": [
+          [
+            "sprint",
+            5,
+            [
+              3,
+              5
+            ],
+            115
+          ],
+          [
+            "hunt_sprint",
+            6,
+            [
+              3,
+              5
+            ],
+            100
+          ],
+          [
+            "run",
+            5,
+            [
+              2.5,
+              4
+            ],
+            110
+          ],
+          [
+            "zoomies",
+            3
+          ],
+          [
+            "run_leap",
+            2.5
+          ],
+          [
+            "sprint_drift",
+            2.5
+          ],
+          [
+            "dash",
+            1.5
+          ],
+          [
+            "skid",
+            1
+          ],
+          [
+            "about_left",
+            0.8
+          ],
+          [
+            "about_right",
+            0.8
+          ],
+          [
+            "backflip",
+            1
+          ],
+          [
+            "jump",
+            1
+          ],
+          [
+            "yip",
+            0.8
+          ],
+          [
+            "dance",
+            0.8,
+            [
+              1.6,
+              3.2
+            ]
+          ],
+          [
+            "pounce_long",
+            1.5
+          ],
+          [
+            "pounce_high",
+            0.8
+          ],
+          [
+            "pounce_double",
+            0.8
+          ],
+          [
+            "leap",
+            1
+          ],
+          [
+            "roll",
+            1
+          ],
+          [
+            "jump_twist",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "energy": {
+    "idle": "Resting: it sleeps curled up most of the time, lies or sits, yawns and stretches, and takes a short slow walk now and then.",
+    "calm": "Calm and cute: it sits, lies, walks gently, sniffs, grooms, scratches, wags, kneads, dozes on its feet, and now and then begs, gives a paw, digs or pounces.",
+    "lively": "Playful: it trots, prances and runs, jumps, barks, hops, play bows and feints, rears up, digs, stalks and pounces, chases its tail, backflips and dances.",
+    "hyper": "Wild, on the hunt: it sprints nearly all the time, often low like a cheetah, with leaps, drifts, skids, zoomies, long pounces, flips and barrel rolls."
+  },
+  "moodClips": {
+    "happy": "idle_happy_swish",
+    "calm": "idle_lazy_sway",
+    "sad": "mood_sad",
+    "angry": "mood_angry",
+    "surprised": "mood_surprised",
+    "neutral": "stand",
+    "note": "AUTHORING ONLY: the body clip for each of Nakama's mood genres; the picker's Moods group plays the clip with the face emotion of the same name"
+  },
+  "clipFormat": {
+    "rotations": "mixed",
+    "note": "its own 56 clips keep 32-bit float rotations at 30 fps; the base-set bakes are 16-bit normalised at 60 fps (the authoring pipeline's quantised bake). Both are standard glTF, and a glTF loader reads either."
+  },
+  "canFly": false,
+  "springs": {
+    "note": "The exaggerated spring profile of this body (base set standard, Addendum 4): cartoon follow-through that rides on EVERY clip, with no per-clip authoring. The curled tail (4 joints) swings and settles in about two bounces; each big ear (one joint) flops behind the head; the neck and head carry a soft follow-through that settles inside a beat. A limit is the most degrees a joint may leave the clip's pose, so nothing can swing into the body; the tail also stays above the ground and out of the rump and the back. Gravity is 0 (the clip carries the weight). Proof: tools/verify-springs.mjs --landing=stand:hop, measurements/springs-ground-quadruped-darkfox.json.",
+    "floor": 0,
+    "follow": 0.85,
+    "maxSteps": 4,
+    "colliders": {
+      "rump": {
+        "joint": "Root",
+        "shape": "sphere",
+        "at": [
+          0,
+          0.185,
+          -0.035
+        ],
+        "radius": 0.05
+      },
+      "back": {
+        "joint": "Spine1",
+        "shape": "capsule",
+        "at": [
+          0,
+          0.19,
+          0
+        ],
+        "to": [
+          0,
+          0.19,
+          0.08
+        ],
+        "radius": 0.045
+      }
+    },
+    "chains": [
+      {
+        "name": "tail",
+        "joints": [
+          "Tail1",
+          "Tail2",
+          "Tail3",
+          "Tail4"
+        ],
+        "end": [
+          0,
+          0.345,
+          -0.232
+        ],
+        "stiffness": [
+          2.6,
+          1.4,
+          1,
+          0.5
+        ],
+        "drag": [
+          0.36,
+          0.3,
+          0.28,
+          0.28
+        ],
+        "gravity": 0,
+        "radius": 0.02,
+        "limit": [
+          6,
+          14,
+          22,
+          30
+        ],
+        "floor": true,
+        "colliders": [
+          "rump",
+          "back"
+        ]
+      },
+      {
+        "name": "ear_L",
+        "joints": [
+          "Ear_L"
+        ],
+        "end": [
+          0.116,
+          0.492,
+          0.122
+        ],
+        "stiffness": 2,
+        "drag": 0.4,
+        "gravity": 0,
+        "radius": 0.01,
+        "limit": 14
+      },
+      {
+        "name": "ear_R",
+        "joints": [
+          "Ear_R"
+        ],
+        "end": [
+          -0.116,
+          0.492,
+          0.122
+        ],
+        "stiffness": 2,
+        "drag": 0.4,
+        "gravity": 0,
+        "radius": 0.01,
+        "limit": 14
+      },
+      {
+        "name": "neck",
+        "joints": [
+          "Neck1",
+          "Neck2",
+          "Head"
+        ],
+        "end": [
+          0,
+          0.282,
+          0.25
+        ],
+        "stiffness": [
+          1.8,
+          1.9,
+          3.4
+        ],
+        "drag": 0.5,
+        "gravity": 0,
+        "radius": 0.02,
+        "limit": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  }
+}

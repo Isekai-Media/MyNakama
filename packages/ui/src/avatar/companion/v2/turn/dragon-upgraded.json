@@ -1,0 +1,161 @@
+{
+  "_about": "The dragon's stepped turn on the spot, its foot lock and its turn to the camera, carried as data from the authoring pipeline. contacts and legs: the authoring pipeline's packages.json family winged-quadruped. cast: the authoring pipeline's cast.json defaults with the dragon's own footLock.maxReachMm (75); the set's own cast is laid over it at run time. turn: stage.json body.turn (use, and the set v6 without intoWalk, which is the walk's: card C2); use old = Nakama's turn as it was. slideLimit: body.turn.slideLimit. look and ground: body.look and body.ground. Nothing here is retuned.",
+  "contacts": [
+    "FrontToe_L",
+    "FrontToe_R",
+    "RearToe_L",
+    "RearToe_R"
+  ],
+  "legs": [
+    {
+      "upper": "UpperArm_L",
+      "lower": "Forearm_L",
+      "end": "FrontPaw_L",
+      "contacts": [
+        "FrontToe_L"
+      ]
+    },
+    {
+      "upper": "UpperArm_R",
+      "lower": "Forearm_R",
+      "end": "FrontPaw_R",
+      "contacts": [
+        "FrontToe_R"
+      ]
+    },
+    {
+      "upper": "Thigh_L",
+      "lower": "Shin_L",
+      "end": "Hock_L",
+      "contacts": [
+        "RearToe_L"
+      ]
+    },
+    {
+      "upper": "Thigh_R",
+      "lower": "Shin_R",
+      "end": "Hock_R",
+      "contacts": [
+        "RearToe_R"
+      ]
+    }
+  ],
+  "cast": {
+    "samples": 96,
+    "contact": {
+      "extractMm": 4.5,
+      "meterMm": 4.5
+    },
+    "turnEdge": 0.09,
+    "turnInPlaceDeg": 28,
+    "footLock": {
+      "on": true,
+      "maxReachMm": 75,
+      "releaseSeconds": 0.05,
+      "settle": {
+        "beyondMm": 10,
+        "seconds": 0.16,
+        "liftMm": 14
+      },
+      "turnStep": {
+        "beyondMm": 22,
+        "seconds": 0.14,
+        "liftMm": 20,
+        "leadSeconds": 0.1
+      },
+      "swing": {
+        "lowBelowMm": 9,
+        "liftMm": 18,
+        "holdUntil": 0.12,
+        "shoulder": 0.07
+      }
+    }
+  },
+  "turn": {
+    "use": "v6",
+    "v6": {
+      "clips": {
+        "left": "turn_left_v4",
+        "right": "turn_right_v4"
+      },
+      "intoWalkTidySeconds": 0,
+      "maxReachMm": 110,
+      "lead": {
+        "hips": "Root",
+        "spine": [
+          "Spine1",
+          "Spine2"
+        ],
+        "neck": [
+          "Neck1",
+          "Neck2",
+          "Head"
+        ],
+        "tail": [
+          "Tail1",
+          "Tail2",
+          "Tail3",
+          "Tail4"
+        ],
+        "headGain": 0.6,
+        "headMaxDeg": 38,
+        "headSeconds": 0.07,
+        "chestGain": 0.22,
+        "chestMaxDeg": 12,
+        "chestSeconds": 0.12,
+        "hipsLagSeconds": 0.05,
+        "hipsMaxDeg": 9,
+        "hipsSeconds": 0.1,
+        "tailLagSeconds": 0.12,
+        "tailMaxDeg": 28,
+        "tailSeconds": 0.16
+      },
+      "drop": {
+        "reach": 0.98,
+        "maxMm": 20,
+        "dropMmS": 400,
+        "riseMmS": 80,
+        "aheadSeconds": 0.05,
+        "bendTries": 4,
+        "liftKeepsMm": 45,
+        "liftAtLeastMm": 40
+      },
+      "aimAhead": [
+        0.2,
+        0.4
+      ],
+      "plan": {
+        "stanceHalfSeconds": 0.1
+      },
+      "cast": {
+        "stepTurn": {
+          "clipBelowDeg": 999,
+          "degPerSecond": 150,
+          "easeDeg": 20,
+          "gestureDeg": 90,
+          "tidySeconds": 0.45
+        },
+        "footLock": {
+          "turnStep": {
+            "beyondMm": 40,
+            "seconds": 0.2,
+            "liftMm": 70,
+            "leadSeconds": 0.1
+          }
+        }
+      }
+    }
+  },
+  "slideLimit": {
+    "mmPerSecond": 20,
+    "worstMmOnePlant": 20
+  },
+  "look": {
+    "at": "camera",
+    "refaceDeg": 10
+  },
+  "ground": {
+    "faceWithinDeg": 4,
+    "stop": 0.04
+  }
+}

@@ -1,0 +1,12 @@
+/* Nakama's design tokens: the one stylesheet the kit's gallery imports (and the app, since it adopted the kit).
+   scale.css   the spec's fixed scales (type, spacing, radius, borders, elevation, icon sizes); SPEC.md explains them.
+   roles.css   the colour roles components use (surface, line, ink, accent, ok, attention, action, info...).
+   text.css    the app's seven text rules (type-page-title ... type-code) and the speaker colours; README.md, Text rules.
+   themes/     one file per theme, each setting the same --c-* variables; themes/index.css is the registry. */
+@import "./scale.css";
+@import "./roles.css";
+@import "./text.css";
+@import "./themes/index.css";
+
+/* The kit's components are scanned from here, so whatever imports this file gets their classes. */
+@source "../";

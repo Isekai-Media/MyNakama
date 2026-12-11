@@ -1,0 +1,58 @@
+/* The spec's scales as tokens (SPEC.md is the prose). `static` keeps every variable in the output so the gallery's
+   token pages read them live. Spacing is Tailwind's 4px step (--spacing) plus the named card slots below. */
+@theme static {
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale: size, line height, and the weight where the role fixes one (body, caption and mono are regular
+     400, the inherited weight, so a component may set medium on them). */
+  --text-page-title: 1.75rem;
+  --text-page-title--line-height: 2.25rem;
+  --text-page-title--font-weight: 700;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.625rem;
+  --text-section--font-weight: 600;
+  --text-card-title: 0.9375rem;
+  --text-card-title--line-height: 1.375rem;
+  --text-card-title--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-eyebrow: 0.625rem;
+  --text-eyebrow--line-height: 1.5;
+  --text-eyebrow--font-weight: 600;
+  --text-badge: 0.5625rem;
+  --text-badge--line-height: 1.5;
+  --text-badge--font-weight: 700;
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.25rem;
+
+  /* Spacing: the 4px step, and the card's anatomy (SPEC.md, Card anatomy). */
+  --spacing: 0.25rem;
+  --spacing-card: 1.25rem;       /* card padding */
+  --spacing-card-gap: 1rem;      /* header, body and actions apart */
+  --spacing-row: 0.75rem;        /* a list row's padding */
+  --spacing-gutter: 1.5rem;      /* between cards in a grid */
+
+  /* Radius. */
+  --radius-control: 0.5rem;      /* buttons, inputs, rows */
+  --radius-card: 0.875rem;       /* cards, banners, tiles */
+  --radius-pill: 9999px;         /* pills, chips, toggles, dots */
+
+  /* Border widths: components use `border` (hair) and `border-2` (strong) only. */
+  --border-width-hair: 1px;
+  --border-width-strong: 2px;
+
+  /* Elevation. The shadow colour is the theme's (--c-shadow), so it moves with the theme. */
+  --shadow-control: 0 1px 3px 0 var(--c-shadow), 0 1px 2px -1px var(--c-shadow);
+  --shadow-raised: 0 1px 2px var(--c-shadow), 0 6px 16px -4px var(--c-shadow);
+  --shadow-overlay: 0 12px 32px -8px var(--c-shadow), 0 2px 6px var(--c-shadow);
+  --shadow-glow: 0 0 6px currentColor;
+
+  /* Icon sizes. */
+  --spacing-icon-sm: 0.875rem;
+  --spacing-icon: 1rem;
+  --spacing-icon-lg: 1.25rem;
+  --spacing-icon-xl: 1.5rem;
+}
