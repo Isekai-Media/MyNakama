@@ -117,6 +117,11 @@ module and the page together.
   the checks above you ran. For anything large, open an issue first so we can agree on the shape before you build it.
 - **A security problem:** never a public issue or pull request. Follow [SECURITY.md](./SECURITY.md).
 
+**Your fork is public.** Anything you commit to a fork of this repository can be seen by anyone, and stays in its
+history even after you delete it. Never commit your data folder, logs, bug reports, databases, API keys or tokens.
+Work with `NAKAMA_DATA_DIR` pointed at a scratch folder, and check `git status` before every commit. CI refuses
+databases, logs, test reports and `.nakama` paths, but it can't spot everything.
+
 ## Your contribution and its licence
 
 Nakama's code is under the [GNU Affero General Public License v3.0 only](./LICENSE) (AGPL-3.0-only). Every
