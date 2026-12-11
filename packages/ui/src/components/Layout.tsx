@@ -11,6 +11,7 @@ import { VoicePlayer } from '../voice/VoicePlayer.tsx';
 import { TalkHost } from '../voice/TalkHost.tsx';
 import { FolderConfirmPopup } from '../pages/notebook/FolderConfirmPopup.tsx';
 import { BrainQuestionNotice } from './BrainQuestionNotice.tsx';
+import { UpdateNotice } from './UpdateNotice.tsx';
 
 /**
  * One scroll owner per region (2026-11-20: the Overview scrolled twice). The frame is exactly the window and
@@ -53,6 +54,8 @@ export function Layout() {
         <FolderConfirmPopup />
         {/* A Brain's start-up question, wherever the user is: its words and the way to the CLI to answer it. */}
         <BrainQuestionNotice />
+        {/* A newer Nakama: its version and notes, and the one click that installs it and restarts. */}
+        <UpdateNotice />
       </main>
     </div>
     </StreamerSetupGate>

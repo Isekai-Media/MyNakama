@@ -1,4 +1,5 @@
 mod app_exit;
+mod app_update;
 mod chat_widget;
 mod cursor_watch;
 mod daemon_endpoint;
@@ -25,6 +26,10 @@ mod window;
 #[cfg(test)]
 #[path = "csp_tests.rs"]
 mod csp_tests;
+
+#[cfg(test)]
+#[path = "app_update_tests.rs"]
+mod app_update_tests;
 
 #[cfg(test)]
 #[path = "installer_tests.rs"]
@@ -106,6 +111,7 @@ pub fn run() {
         .manage(talk_box::TalkState::default())
         .manage(talk_box::SendGate::default())
         .manage(splash::StartGate::default())
+        .manage(app_update::PendingUpdate::default())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             window::focus_main(app);
         }))
@@ -113,6 +119,8 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         // The knowledge folder's Browse… (Settings → Knowledge folder): the folder picker only.
         .plugin(tauri_plugin_dialog::init())
+        // In-app updates (app_update.rs): the main window checks after the start and installs on a click.
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             daemon_url,
             daemon_owner,
@@ -134,7 +142,9 @@ pub fn run() {
             talk_box::talk_toggle,
             talk_box::talk_open,
             talk_box::talk_close,
-            talk_box::talk_can_send
+            talk_box::talk_can_send,
+            app_update::update_check,
+            app_update::update_install
         ])
         .on_window_event(|window, event| {
             // Close to tray: the window hides and the companion keeps running; the tray's

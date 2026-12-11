@@ -384,7 +384,8 @@ mod capability_tests {
             (include_str!("../capabilities/default.json"), "main", json!([
                 "core:default", "core:window:allow-hide", "opener:allow-open-url", "opener:allow-default-urls", "dialog:allow-open",
                 "allow-daemon-url", "allow-daemon-owner", "allow-list-monitors", "allow-open-stage-preview", "allow-open-chat-widget",
-                "allow-sign-moderation", "allow-panel-token", "allow-start-with-windows-get", "allow-start-with-windows-set"
+                "allow-sign-moderation", "allow-panel-token", "allow-start-with-windows-get", "allow-start-with-windows-set",
+                "allow-update-check", "allow-update-install"
             ])),
             (include_str!("../capabilities/presenter.json"), "presenter", json!([
                 "core:default", "allow-daemon-url", "allow-presenter-snapshot", "allow-presenter-cursor", "allow-presenter-click-through",
@@ -412,7 +413,7 @@ mod capability_tests {
     }
 
     #[test]
-    fn the_app_manifest_covers_all_twenty_one_registered_handlers() {
+    fn the_app_manifest_covers_all_twenty_three_registered_handlers() {
         let build = include_str!("../build.rs");
         assert!(build.contains(".app_manifest("), "local app commands must enter Tauri's ACL");
         let list = build.split(".commands(&[").nth(1).unwrap().split("])").next().unwrap();
@@ -420,7 +421,7 @@ mod capability_tests {
         assert_eq!(commands, ["daemon_url", "daemon_owner", "sign_moderation", "panel_token", "list_monitors", "presenter_snapshot",
             "presenter_cursor", "presenter_click_through", "presenter_talk", "presenter_talk_anchor", "presenter_menu_send",
             "presenter_menu_can_send", "open_stage_preview", "open_chat_widget", "start_with_windows_get", "start_with_windows_set",
-            "talk_send", "talk_toggle", "talk_open", "talk_close", "talk_can_send"]);
+            "talk_send", "talk_toggle", "talk_open", "talk_close", "talk_can_send", "update_check", "update_install"]);
         let handlers = include_str!("lib.rs").split("tauri::generate_handler![").nth(1).unwrap().split(']').next().unwrap();
         let registered: Vec<_> = handlers.split(',').map(str::trim).filter(|s| !s.is_empty())
             .map(|s| s.rsplit("::").next().unwrap()).collect();
@@ -435,11 +436,11 @@ mod capability_tests {
         assert!(app["default_permission"].is_null());
         assert!(app["permission_sets"].as_object().unwrap().is_empty());
         let permissions = app["permissions"].as_object().unwrap();
-        assert_eq!(permissions.len(), 42); // one allow and deny per command, no wildcard
+        assert_eq!(permissions.len(), 46); // one allow and deny per command, no wildcard
         for command in ["daemon_url", "daemon_owner", "sign_moderation", "panel_token", "list_monitors", "presenter_snapshot",
             "presenter_cursor", "presenter_click_through", "presenter_talk", "presenter_talk_anchor", "presenter_menu_send",
             "presenter_menu_can_send", "open_stage_preview", "open_chat_widget", "start_with_windows_get", "start_with_windows_set",
-            "talk_send", "talk_toggle", "talk_open", "talk_close", "talk_can_send"] {
+            "talk_send", "talk_toggle", "talk_open", "talk_close", "talk_can_send", "update_check", "update_install"] {
             let allow = format!("allow-{}", command.replace('_', "-"));
             assert_eq!(permissions[&allow]["commands"]["allow"], json!([command]));
         }
