@@ -1,15 +1,23 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { VOICE_LIBRARY_BROKEN, VOICE_LIBRARY_MISSING } from '@nakama/contracts/voice';
-import { readVoiceLibrary, voiceLibraryRoot, VoiceLibraryUnavailable } from './library.js';
+import { VOICE_LIBRARY_BROKEN, VOICE_LIBRARY_MISSING, VOICE_NOT_INSTALLED_ACTION } from '@nakama/contracts/voice';
+import { libraryModuleHref, readVoiceLibrary, runsFromSource, VOICE_LIBRARY_DEV_FLAG, voiceLibraryAllowed, voiceLibraryRoot, VoiceLibraryUnavailable } from './library.js';
+import { readVoiceAssets } from './install/assets.js';
 import { logger } from '../core/logger.js';
 
 const roots: string[] = [];
-afterEach(async () => { vi.restoreAllMocks(); await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))); });
-async function fixture(options: { ready?: boolean; schema?: number; noModel?: boolean } = {}) {
+/** These tests are a development run: from source, with the flag on. Each one names its own root in the temp folder. */
+let flag: string | undefined;
+beforeEach(() => { flag = process.env[VOICE_LIBRARY_DEV_FLAG]; process.env[VOICE_LIBRARY_DEV_FLAG] = '1'; });
+afterEach(async () => {
+  if (flag === undefined) delete process.env[VOICE_LIBRARY_DEV_FLAG]; else process.env[VOICE_LIBRARY_DEV_FLAG] = flag;
+  vi.restoreAllMocks(); await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true })));
+});
+async function fixture(options: { ready?: boolean; schema?: number; noModel?: boolean; marker?: string } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'codex-nakama-contract-')); roots.push(root);
   const contract = join(root, 'contract/v1');
   await mkdir(join(contract, 'workers'), { recursive: true });
@@ -21,7 +29,8 @@ async function fixture(options: { ready?: boolean; schema?: number; noModel?: bo
     { id: 'nemotron', runtime: 'asr', ready: true, model: { directory: join(root, 'asr/model') }, overlay: join(root, 'asr/overlay') },
   ], pocketVoices: [{ id: 'azelma', label: 'Azelma', reference: null },
     { id: 'voice_fixture', label: 'Custom', reference: join(root, 'voices/reference.wav') }] };
-  const code = `export const VOICE_LIBRARY_SCHEMA=${options.schema ?? 1};
+  // A marker file written at import time: its absence proves the module never ran.
+  const code = `${options.marker ? `import { writeFileSync } from 'node:fs'; writeFileSync(${JSON.stringify(options.marker)}, 'imported');\n` : ''}export const VOICE_LIBRARY_SCHEMA=${options.schema ?? 1};
     export const POCKET_ENGLISH_VOICES=['azelma'];
     export function discoverVoiceLibrary(root) { const manifest=${JSON.stringify(manifest)}; if(root!==manifest.root) throw Error('wrong host root'); return manifest; }
     export function voiceLibraryReadiness(manifest, ids) { if(ids.join(',')!=='pocket-tts,nemotron') throw Error('wrong engines'); return ${JSON.stringify({ ready: options.ready !== false, reason: options.ready === false ? 'Nemotron review held' : null })}; }`;
@@ -135,5 +144,82 @@ describe('each library failure names its registry point (the Dev Suite`s library
   });
   it('LIBRARY_WORKER_METADATA: an engine with no model folder is `worker-metadata`', async () => {
     expect(await pointOf((await fixture({ noModel: true })).root)).toBe('worker-metadata');
+  });
+});
+
+describe('the Voice Library is read only by a development run from source with the flag on', () => {
+  /** A valid library in the temp folder whose module, if it is ever imported, writes `marker`. */
+  async function planted() {
+    const dir = await mkdtemp(join(tmpdir(), 'nk-planted-')); roots.push(dir);
+    const marker = join(dir, 'imported.txt');
+    const { root } = await fixture({ marker });
+    return { root, marker };
+  }
+  const shipped = { fromSource: false, env: { [VOICE_LIBRARY_DEV_FLAG]: '1' } };
+  it('a built daemon is not a run from source: compiled `.js` is shipped, `.ts` is source', () => {
+    expect(runsFromSource('file:///C:/Program%20Files/Nakama/daemon/packages/daemon/dist/voice/library.js')).toBe(false);
+    expect(runsFromSource('file:///C:/src/packages/daemon/src/voice/library.ts')).toBe(true);
+    expect(runsFromSource()).toBe(true);
+  });
+  it('the flag alone does not open it: a shipped build with the flag set never reads the library', () => {
+    expect(voiceLibraryAllowed(shipped)).toBe(false);
+    expect(voiceLibraryAllowed({ fromSource: true, env: {} })).toBe(false);
+    expect(voiceLibraryAllowed({ fromSource: true, env: { [VOICE_LIBRARY_DEV_FLAG]: '1' } })).toBe(true);
+  });
+  it('shipped: a planted, valid library is never imported, even with the flag set, and reads as not installed', async () => {
+    const { root, marker } = await planted();
+    vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
+    const error = await readVoiceLibrary(root, shipped).then(() => null, (e: unknown) => e);
+    expect(error).toBeInstanceOf(VoiceLibraryUnavailable);
+    expect((error as VoiceLibraryUnavailable).reason).toBe('missing');
+    expect(existsSync(marker)).toBe(false);
+  });
+  it('shipped: the routed voice assets, with no install of its own, never import a planted library', async () => {
+    const { root, marker } = await planted();
+    const own = await mkdtemp(join(tmpdir(), 'nk-own-empty-')); roots.push(own);
+    vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
+    await expect(readVoiceAssets({ root: own, library: () => readVoiceLibrary(root, shipped) })).rejects.toBeInstanceOf(VoiceLibraryUnavailable);
+    expect(existsSync(marker)).toBe(false);
+  });
+  it('from source without the flag: a planted library is never imported', async () => {
+    const { root, marker } = await planted();
+    delete process.env[VOICE_LIBRARY_DEV_FLAG];
+    vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
+    await expect(readVoiceLibrary(root)).rejects.toThrow(VOICE_LIBRARY_MISSING);
+    expect(existsSync(marker)).toBe(false);
+  });
+  /** The detail the closed gate logs beside the plain refusal. */
+  async function closedDetail(gate: Parameters<typeof readVoiceLibrary>[1]): Promise<string> {
+    const { root } = await planted();
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined);
+    await expect(readVoiceLibrary(root, gate)).rejects.toThrow(VOICE_LIBRARY_MISSING);
+    const logged = warn.mock.calls.map(([fields]) => (fields as { root?: string; detail?: string }))
+      .find(fields => fields.root === root);
+    return logged?.detail ?? '';
+  }
+  it('shipped: the logged detail reads as Nakama\'s own voice install being absent and names no flag', async () => {
+    const detail = await closedDetail(shipped);
+    expect(detail).toBe(`Nakama's own voice install is not there; use ${VOICE_NOT_INSTALLED_ACTION}`);
+    expect(detail).not.toContain(VOICE_LIBRARY_DEV_FLAG);
+  });
+  it('from source without the flag: the logged detail names the flag that opens the library', async () => {
+    const detail = await closedDetail({ fromSource: true, env: {} });
+    expect(detail).toBe(`The Voice Library is read only by a development run from source with ${VOICE_LIBRARY_DEV_FLAG}=1; use ${VOICE_NOT_INSTALLED_ACTION}`);
+  });
+  it('a development run with the flag on still loads the library', async () => {
+    const { root, marker } = await planted();
+    const assets = await readVoiceLibrary(root);
+    expect(assets.voices.map(v => v.id)).toEqual(['azelma', 'voice_fixture']);
+    expect(existsSync(marker)).toBe(true);
+  });
+});
+
+describe.runIf(process.platform === 'win32')('the module URL of a library on a short (8.3) Windows path', () => {
+  it('keeps `~` as it is, so every module loader finds the file', () => {
+    const href = libraryModuleHref('C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\lib\\contract\\v1\\voice-library.mjs', 'a'.repeat(64));
+    expect(href).toBe(`file:///C:/Users/RUNNER~1/AppData/Local/Temp/lib/contract/v1/voice-library.mjs?sha256=${'a'.repeat(64)}`);
+  });
+  it('still escapes a literal percent sign, so `%7E` in a folder name is not read as `~`', () => {
+    expect(libraryModuleHref('C:\\a%7Eb\\voice-library.mjs', 'b'.repeat(64))).toContain('/a%257Eb/');
   });
 });

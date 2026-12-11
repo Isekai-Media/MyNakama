@@ -47,8 +47,14 @@ vi.mock('../cli/providers/codex/conversation/rollout.js', () => ({
     async poll() { while (world.rows.length) this.onRecord(world.rows.shift()); }
   },
 }));
+// No Codex runs here: its tool-server list and its `--help` options are what a current Codex prints, and the canary
+// key cannot be made, so every start runs the canary (a key that cannot be made fails closed).
 vi.mock('../cli/providers/codex/conversation/launch.js', async (original) => ({
   ...(await original<typeof import('../cli/providers/codex/conversation/launch.js')>()), configuredMcpNames: async () => [],
+  codexLongOptions: async () => new Set(['--help', '--no-daemon', '--no-alt-screen']),
+}));
+vi.mock('../cli/providers/codex/conversation/canaryCache.js', async (original) => ({
+  ...(await original<typeof import('../cli/providers/codex/conversation/canaryCache.js')>()), canaryKey: async () => undefined,
 }));
 vi.mock('../cli/resolve.js', () => ({ resolveSpawn: async (command: string, args: string[]) => { await world.holdResolve; return { command, args, requested: command }; } }));
 
