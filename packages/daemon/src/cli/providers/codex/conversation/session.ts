@@ -45,7 +45,7 @@ import { CODEX_OPTIONS_UNREAD, codexLongOptions, composerHoldsPaste, composerIdl
 import { ConversationRollout, type ConversationRecord } from './rollout.js';
 import { SpokenStream } from './spokenStream.js';
 import { codexServerWait } from './serverWait.js';
-import { EXEC_REFUSAL, isHelperCall, safetyRulesText, surfaceProblem, toolCallName, toolCallProblem } from './safety.js';
+import { EXEC_REFUSAL, isHelperCall, safetyRulesText, surfaceProblem, toolCallName, toolCallProblem, unmeasuredTools } from './safety.js';
 import { CanaryCache, canaryKey, type CanaryKeyParts } from './canaryCache.js';
 
 /** The private folder, inside the persona folder, that holds one new folder per session. */
@@ -274,10 +274,12 @@ export class CodexConversationSession extends HeldConversationSession<PendingTur
     if (this.failed) return true;
     const p = record.payload, pending = this.pending;
     if (record.type !== 'response_item') return false;
-    // Guard A: whatever the session declares, now or later, must be the measured list.
+    // Guard A: whatever the session declares, now or later, holds no dangerous tool and keeps the startup check's own.
     if (p.type === 'additional_tools') {
       const problem = surfaceProblem(p.tools);
-      if (problem) { this.fail(this.refusal(problem)); return true; }
+      if (problem) { logger.warn({ reason: problem }, 'Codex conversation refused at start: its declared tools'); this.fail(this.refusal(problem)); return true; }
+      const unmeasured = unmeasuredTools(p.tools);
+      if (unmeasured.length) logger.info({ tools: unmeasured }, 'Codex declared tools Nakama never measured: let in, and a call to any of them stops the conversation');
       this.surfaceSeen = true;
       return false;
     }

@@ -92,9 +92,10 @@ describe("the per-turn roles' declared list is an allow-list", () => {
     expect(surfaceProblem(undefined, TURN_SURFACE)).toMatch(/no readable tool list/);
   });
 
-  it("the conversation session's own rule is untouched: its list still needs the helper namespace it measured", () => {
+  it("the conversation session's own rule is its own: a new harmless tool passes there, and its list keeps the startup check's exec", () => {
     expect(surfaceProblem([functions(), collaboration()])).toBeUndefined();
-    expect(surfaceProblem([functions()])).toMatch(/missing/);
+    const noExec = functions(); noExec.tools.shift();
+    expect(surfaceProblem([noExec, collaboration()])).toMatch(/functions\.exec/);
   });
 });
 
