@@ -81,9 +81,10 @@ async function ownFolderUsed(root = voiceInstallRoot()): Promise<boolean> {
 }
 
 /**
- * The voice assets every request reads: Nakama's own folder
- * first. While it holds no install receipt, an existing Voice Library keeps speaking as before. Once it does, Nakama
- * uses its own folder alone and never reads the library again, even when its own install is broken.
+ * The voice assets every request reads (speech, hearing and the conversation terminal): Nakama's own folder first.
+ * While it holds no install receipt, a development run from source may fall back to a Voice Library
+ * (`voiceLibraryAllowed`); a built daemon never does, so there the answer is "not installed". Once the folder holds a
+ * receipt, Nakama uses it alone and never reads the library again, even when its own install is broken.
  */
 export async function readVoiceAssets(opts: { root?: string; runtime?: string; library?: () => Promise<PublishedVoiceLibrary> } = {}): Promise<PublishedVoiceLibrary> {
   const root = opts.root ?? voiceInstallRoot();

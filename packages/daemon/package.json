@@ -6,7 +6,7 @@
   "license": "AGPL-3.0-only",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "tsx watch --conditions=nakama-source src/index.ts",
+    "dev": "tsx watch --import=data:text/javascript,process.env.NAKAMA_DEV_VOICE_LIBRARY=1 --conditions=nakama-source src/index.ts",
     "start": "node dist/index.js",
     "build": "node ../../scripts/build/clean-dist.mjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",

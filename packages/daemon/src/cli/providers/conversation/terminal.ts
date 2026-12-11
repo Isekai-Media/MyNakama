@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IBufferLine, Terminal as XTerm } from '@xterm/xterm';
 import type { PtySpawnOptions } from '../../pty/client.js';
-import { readVoiceLibrary } from '../../../voice/library.js';
+import { readVoiceAssets } from '../../../voice/install/assets.js';
 import { conversationGridFits } from './grid.js';
 export { CONVERSATION_GRID, conversationGridFits } from './grid.js';
 const { Terminal } = createRequire(import.meta.url)('@xterm/xterm') as { Terminal: typeof XTerm };
@@ -87,7 +87,7 @@ export class NativeConversationTerminal implements ConversationTerminal {
   async start(options: PtySpawnOptions): Promise<void> {
     await this.close();
     if (process.platform !== 'win32') throw Error('Native conversation supervision requires Windows.');
-    const library = await readVoiceLibrary();
+    const voice = await readVoiceAssets();
     this.snapshot = ''; this.painted = ''; this.written = '';
     const screen = new Terminal({ ...CONVERSATION_TERMINAL, allowProposedApi: true, scrollback: SCROLLBACK_LINES });
     this.screen = screen; this.synchronized = false;
@@ -101,7 +101,7 @@ export class NativeConversationTerminal implements ConversationTerminal {
     const workerArgs = existsSync(compiled)
       ? [fileURLToPath(compiled)]
       : ['--import', import.meta.resolve('tsx'), fileURLToPath(new URL('./terminalWorker.ts', import.meta.url))];
-    const child = spawn(library.pocket.guardianPython, ['-I', '-B', '-u', join(library.workers, 'guardian.py'),
+    const child = spawn(voice.pocket.guardianPython, ['-I', '-B', '-u', join(voice.workers, 'guardian.py'),
       String(process.pid), process.execPath, ...workerArgs, JSON.stringify({ command: options.command, args: options.args, cwd: options.cwd })],
       { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'], cwd: options.cwd, env: options.env });
     this.child = child; this.exited = false;

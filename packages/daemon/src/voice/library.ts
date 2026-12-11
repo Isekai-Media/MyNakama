@@ -68,6 +68,32 @@ export function voiceLibraryFault(error: unknown, root = voiceLibraryRoot()): Vo
  *  (`installSnapshot().installed` is false), so the error names that button and no person. */
 const damaged = (what: string): string => `The voice engine files are damaged (${what}); use ${VOICE_NOT_INSTALLED_ACTION} to reinstall them`;
 
+/**
+ * The environment flag a development run sets to read a Voice Library. The flag alone is not enough: the library's
+ * code is imported only when this module also runs as TypeScript source (tsx, the test runner). A built daemon runs
+ * compiled `.js`, so no setting, file or environment can make it import code from outside its own install.
+ */
+export const VOICE_LIBRARY_DEV_FLAG = 'NAKAMA_DEV_VOICE_LIBRARY';
+/** Whether `moduleUrl` (this module's own, by default) is TypeScript source rather than compiled output. */
+export function runsFromSource(moduleUrl: string = import.meta.url): boolean {
+  return new URL(moduleUrl).pathname.endsWith('.ts');
+}
+export interface VoiceLibraryGate { fromSource?: boolean; env?: NodeJS.ProcessEnv }
+/** A development run from source with the flag set; anything else never reads the library. */
+export function voiceLibraryAllowed({ fromSource = runsFromSource(), env = process.env }: VoiceLibraryGate = {}): boolean {
+  return fromSource && env[VOICE_LIBRARY_DEV_FLAG] === '1';
+}
+/**
+ * The `import()` URL of the discovery module. `~` stays literal: it is unreserved in a URL, and a module loader that
+ * does not decode `%7E` would miss a file on a short (8.3) path such as `C:\Users\RUNNER~1\…`. A literal `%` in the
+ * path is still escaped as `%25`, so no other character changes meaning.
+ */
+export function libraryModuleHref(path: string, sha256: string): string {
+  const url = pathToFileURL(path);
+  url.searchParams.set('sha256', sha256);
+  return url.href.replaceAll('%7E', '~');
+}
+
 /** Bootstrap rule approved by the publisher contract; discovery itself stays shared. */
 export function voiceLibraryRoot(): string {
   return process.env.VOICE_LIBRARY_ROOT || process.env.VOICEGEN_HOME ||
@@ -81,11 +107,25 @@ async function ordinary(path: string, directory: boolean): Promise<void> {
 }
 
 /**
- * Verify publication before importing executable discovery code. No runtime starts or writes. A failure is the plain
- * `VoiceLibraryUnavailable`; its detail is in the daemon log (`voiceLibraryFault`).
+ * Why the gate stayed shut, for the daemon log. A built daemon cannot open it, so its line speaks of Nakama's own voice
+ * install and names no flag; only a run from source names the flag that would open it.
  */
-export async function readVoiceLibrary(root = voiceLibraryRoot()): Promise<PublishedVoiceLibrary> {
-  try { return await verifyVoiceLibrary(root); } catch (error) { throw voiceLibraryFault(error, root); }
+function closedGateDetail(fromSource: boolean): string {
+  return fromSource
+    ? `The Voice Library is read only by a development run from source with ${VOICE_LIBRARY_DEV_FLAG}=1; use ${VOICE_NOT_INSTALLED_ACTION}`
+    : `Nakama's own voice install is not there; use ${VOICE_NOT_INSTALLED_ACTION}`;
+}
+
+/**
+ * Verify publication before importing executable discovery code. No runtime starts or writes. A failure is the plain
+ * `VoiceLibraryUnavailable`; its detail is in the daemon log (`voiceLibraryFault`). Outside a development run from
+ * source with the flag set (`voiceLibraryAllowed`), nothing in the folder is read and the library is not installed.
+ */
+export async function readVoiceLibrary(root = voiceLibraryRoot(), gate: VoiceLibraryGate = {}): Promise<PublishedVoiceLibrary> {
+  try {
+    if (!voiceLibraryAllowed(gate)) throw new LibraryAbsent(closedGateDetail(gate.fromSource ?? runsFromSource()));
+    return await verifyVoiceLibrary(root);
+  } catch (error) { throw voiceLibraryFault(error, root); }
 }
 async function verifyVoiceLibrary(root: string): Promise<PublishedVoiceLibrary> {
   if (!isAbsolute(root)) throw new LibraryAbsent('Voice Library root must be an absolute host path');
@@ -126,9 +166,7 @@ async function verifyVoiceLibrary(root: string): Promise<PublishedVoiceLibrary> 
       throw new LibraryFault(damaged(`${file} fails its check`), 'integrity');
     }
   }
-  const moduleUrl = pathToFileURL(join(contract, 'voice-library.mjs'));
-  moduleUrl.searchParams.set('sha256', hashes.get('voice-library.mjs')!);
-  const discovery = await import(moduleUrl.href) as Discovery;
+  const discovery = await import(libraryModuleHref(join(contract, 'voice-library.mjs'), hashes.get('voice-library.mjs')!)) as Discovery;
   if (discovery.VOICE_LIBRARY_SCHEMA !== 1 || typeof discovery.discoverVoiceLibrary !== 'function' ||
       typeof discovery.voiceLibraryReadiness !== 'function' || !Array.isArray(discovery.POCKET_ENGLISH_VOICES)) {
     throw new LibraryFault(`The voice engine is a version Nakama cannot read; use ${VOICE_NOT_INSTALLED_ACTION} to reinstall it`, 'contract-version');
