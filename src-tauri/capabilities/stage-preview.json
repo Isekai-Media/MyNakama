@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "stage-preview",
+  "description": "The Companion Studio's popped-out OBS preview reads the daemon address and monitors to size the overlay.",
+  "windows": ["stage-preview"],
+  "permissions": ["core:default", "allow-daemon-url", "allow-list-monitors"]
+}

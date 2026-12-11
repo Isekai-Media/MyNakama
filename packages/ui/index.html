@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The kit dark theme ground, --c-bg (packages/kit/src/theme/themes/dark.css); check-ui holds the two equal. -->
+    <meta name="theme-color" content="#0b0a14" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <title>Nakama</title>
+    <!-- The start-up logo (src/boot): drawn by the page itself before any script, so the window never sits black while
+         the daemon starts. Its ground is the kit's dark --c-bg (the window's colour, so the hand-over has no flash) and
+         its words the kit's dark --c-muted; tokens are not loaded yet here, so the values are written out
+         (src/boot/indexHtml.test.ts holds the ground to the token). -->
+    <style>
+      #nakama-boot { display: none; }
+      html[data-nakama-transparent], html[data-nakama-transparent] body { background: transparent !important; overflow: hidden; }
+      html[data-nakama-boot] #nakama-boot { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; background: #0b0a14; font-family: "Inter", "Segoe UI", system-ui, sans-serif; transition: opacity 240ms ease-out; }
+      #nakama-boot.is-leaving { opacity: 0; pointer-events: none; }
+      #nakama-boot__logo { width: 128px; height: 128px; animation: nakama-boot-breathe 2400ms ease-in-out infinite; }
+      #nakama-boot.is-still #nakama-boot__logo { animation: none; opacity: 0.85; }
+      #nakama-boot__say { margin: 0; max-width: 440px; min-height: 1.5em; text-align: center; color: #9a93b5; font-size: 15px; line-height: 1.5; }
+      #nakama-boot__why { margin: -16px 0 0; max-width: 440px; text-align: center; color: #9a93b5; opacity: 0.7; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+      @keyframes nakama-boot-breathe {
+        0%, 100% { transform: translateY(2px) scale(0.95); opacity: 0.82; filter: drop-shadow(0 0 2px rgba(98, 200, 255, 0.15)); }
+        50% { transform: translateY(-2px) scale(1); opacity: 1; filter: drop-shadow(0 0 18px rgba(98, 200, 255, 0.45)); }
+      }
+      @media (prefers-reduced-motion: reduce) { #nakama-boot__logo { animation: none; } }
+    </style>
+    <script>
+      // The logo shows on the app's own pages only: OBS, the desk window, the presenter and the popped-out preview are
+      // transparent or chrome-less (src/boot/indexHtml.test.ts lists them).
+      if (!/^\/(?:overlay|presenter|companions\/preview)(?:\/|$)/.test(location.pathname)) document.documentElement.setAttribute('data-nakama-boot', '');
+      // Transparent overlay and presenter routes stay transparent before any CSS or JS bundle loads (prevents dark startup flash).
+      if (/^\/(?:presenter\/(?:desktop|talk)|overlay\/(?:avatar|chat))(?:\/|$)/.test(location.pathname) && !/^\/overlay\/chat\/(?:desk|settings)(?:\/|$)/.test(location.pathname)) document.documentElement.setAttribute('data-nakama-transparent', '');
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="nakama-boot" role="status" aria-live="polite">
+      <img id="nakama-boot__logo" src="../../brand/NakamaLogo-small.svg" alt="Nakama" draggable="false" />
+      <p id="nakama-boot__say"></p>
+      <p id="nakama-boot__why"></p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+{
+ "_about": "The fox's turn on the spot and its foot lock, carried as data from the authoring pipeline (the walk stage's locomotion), not retuned. The fox is the pipeline's Dark Fox (its animation set darkfox; Nakama's manifest id fox). contacts and legs: packages.json family ground-quadruped. cast: cast.json defaults, which are the Dark Fox's own (its characters entry changes nothing of its movement): footLock.maxReachMm 45, and stepTurn with clipBelowDeg 20, so a turn on the spot inside a walk plays the fox's own turn clip (its feet turn 50.6 degrees, above 20), as the pipeline does; the stepped turn (45 degrees a second) is the standing face's. turn: one set, lab, the package's turn_left and turn_right with no lead, drop or plan (the pipeline has none for the fox). slideLimit, look and ground: the pipeline's stage numbers (body.turn.slideLimit, body.look, body.ground), as the dragon's.",
+ "contacts": [
+  "FrontToe_L",
+  "FrontToe_R",
+  "RearToe_L",
+  "RearToe_R"
+ ],
+ "legs": [
+  {
+   "upper": "UpperArm_L",
+   "lower": "Forearm_L",
+   "end": "FrontPaw_L",
+   "contacts": [
+    "FrontToe_L"
+   ]
+  },
+  {
+   "upper": "UpperArm_R",
+   "lower": "Forearm_R",
+   "end": "FrontPaw_R",
+   "contacts": [
+    "FrontToe_R"
+   ]
+  },
+  {
+   "upper": "Thigh_L",
+   "lower": "Shin_L",
+   "end": "Hock_L",
+   "contacts": [
+    "RearToe_L"
+   ]
+  },
+  {
+   "upper": "Thigh_R",
+   "lower": "Shin_R",
+   "end": "Hock_R",
+   "contacts": [
+    "RearToe_R"
+   ]
+  }
+ ],
+ "cast": {
+  "samples": 96,
+  "contact": {
+   "extractMm": 4.5,
+   "meterMm": 4.5
+  },
+  "turnEdge": 0.09,
+  "turnInPlaceDeg": 28,
+  "footLock": {
+   "on": true,
+   "maxReachMm": 45,
+   "releaseSeconds": 0.05,
+   "settle": {
+    "beyondMm": 10,
+    "seconds": 0.16,
+    "liftMm": 14
+   },
+   "turnStep": {
+    "beyondMm": 22,
+    "seconds": 0.14,
+    "liftMm": 20,
+    "leadSeconds": 0.1
+   },
+   "swing": {
+    "lowBelowMm": 9,
+    "liftMm": 18,
+    "holdUntil": 0.12,
+    "shoulder": 0.07
+   }
+  },
+  "stepTurn": {
+   "clipBelowDeg": 20,
+   "degPerSecond": 45,
+   "easeDeg": 12,
+   "gestureDeg": 90,
+   "tidySeconds": 0.5
+  }
+ },
+ "turn": {
+  "use": "lab",
+  "lab": {
+   "clips": {
+    "left": "turn_left",
+    "right": "turn_right"
+   }
+  }
+ },
+ "slideLimit": {
+  "mmPerSecond": 20,
+  "worstMmOnePlant": 20
+ },
+ "look": {
+  "at": "camera",
+  "refaceDeg": 10
+ },
+ "ground": {
+  "faceWithinDeg": 4,
+  "stop": 0.04
+ }
+}

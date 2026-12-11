@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build artifacts
+dist/
+build/
+!scripts/build/
+target/
+*.tsbuildinfo
+
+# Tauri
+src-tauri/target/
+src-tauri/binaries/nakama-daemon-*
+
+# Vite
+.vite/
+
+# Tests
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+!.vscode/extensions.json
+.idea/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Local user data (defensive — Nakama's data lives under ~/.nakama by default)
+.nakama/
+# A role's notes, written into its CLI's working folder at runtime (cli/providers/roleNotes.ts)
+.nakama-role-notes/
+
+# Avatar assets — the SHIPPED v1 set IS committed (models + clips + worlds/props/atmospheres,
+# ~86MB, all files well under GitHub's 100MB cap) so a fresh clone fully restores the app.
+# Only the non-v1 staging/archive subtrees stay out of git:
+library/_archive/
+library/_incoming/
+
+# User model binaries stay local. Nakama ships no library props since 2026-12-09 (props ride in the
+# companions' own clips until V2), so a local library/props/ model is never committed.
+/library/*.glb
+/library/props/*/prop.glb
+# A companion's retired rig models (library/props/<id>/rigs/<rig>/prop.glb, about 64 MB each) stay local too.
+/library/props/*/rigs/
+
+# Engine-agent test scratch (headless render verification — never committed)
+.playwright-mcp/
+.screenshots/
+/*.png
+
+# Machine-local config / scaffolding (user-specific absolute paths; not part of the app)
+.mcp.json
+AGENT.md
+
+# The agent brief is local to each machine and stays out of the public repo (2026-12-09)
+/CLAUDE.md

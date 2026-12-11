@@ -1,0 +1,18 @@
+/* @theme light | Light | concept 02, Companion Lounge: ivory, sage and apricot */
+[data-theme="light"] {
+  --c-bg: #fbf6ef;
+  --c-panel: #fffdf9;
+  --c-panel-2: #f4ede2;
+  --c-border: #e6d9c6;
+  --c-accent: #4f7f45;
+  --c-accent-2: #e07b40;
+  --c-on-accent: #ffffff;
+  --c-ok: #3b8a55;
+  --c-warn: #b8650f;
+  --c-err: #bf3a2a;
+  --c-info: #2f6aa8;
+  --c-text: #2a2620;
+  --c-muted: #6b6257;
+  --c-shadow: rgb(90 66 32 / 0.12);
+  color-scheme: light;
+}

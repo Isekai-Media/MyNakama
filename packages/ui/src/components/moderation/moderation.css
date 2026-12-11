@@ -1,0 +1,7 @@
+.chat-moderation, .chat-spam-flags { display: inline-flex; flex-wrap: wrap; gap: .4em; font-size: .75rem; line-height: 1.5; text-shadow: none; }
+.chat-moderation { align-items: center; }
+.chat-moderation [role="alert"] { color: var(--c-text); }
+.chat-spam-flags { color: var(--c-muted); }
+.chat-spam-flags > span { border: 1px solid var(--c-border); border-radius: .35em; padding: .1em .4em; }
+.moderation-notice { display: flex; flex: none; flex-wrap: wrap; gap: .6em; font-size: .75rem; padding: .25em .5em; color: var(--c-muted); background: var(--c-panel); }
+.moderation-notice strong { color: var(--c-text); }

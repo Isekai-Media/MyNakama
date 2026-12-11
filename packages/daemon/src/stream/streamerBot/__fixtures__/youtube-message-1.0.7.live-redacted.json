@@ -1,0 +1,46 @@
+{
+  "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+  "event": {
+    "source": "YouTube",
+    "type": "Message"
+  },
+  "data": {
+    "message": "placeholder chat line",
+    "emotes": [],
+    "parts": [
+      {
+        "text": "placeholder chat line"
+      }
+    ],
+    "broadcast": {
+      "id": "placeholder_video",
+      "channelId": "UC0000000000000000000001",
+      "liveChatId": "placeholder_live_chat_id",
+      "title": "placeholder title",
+      "description": "",
+      "categoryId": "24",
+      "privacy": "public",
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "scheduledStartTime": "2026-01-01T00:00:00Z",
+      "scheduledEndTime": "2026-01-01T00:00:00Z",
+      "actualStartTime": "2026-01-01T00:00:00Z",
+      "actualEndTime": "2026-01-01T00:00:00Z",
+      "tags": [],
+      "defaultLanguage": "en",
+      "defaultAudioLanguage": "en",
+      "status": "live"
+    },
+    "eventId": "LCC.placeholder_event_id_0001",
+    "user": {
+      "id": "UC0000000000000000000001",
+      "url": "https://example.invalid/channel/UC0000000000000000000001",
+      "name": "Placeholder Viewer",
+      "profileImageUrl": "https://example.invalid/avatar.png",
+      "isOwner": true,
+      "isModerator": false,
+      "isSponsor": false,
+      "isVerified": false
+    },
+    "publishedAt": "2026-01-01T00:00:00.0000000+00:00"
+  }
+}

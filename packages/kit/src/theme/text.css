@@ -1,0 +1,89 @@
+/* The app's one set of text rules (README.md, "Text rules"). Seven roles, each ONE size, line
+   height, weight and colour, written here once. A screen names a role (`type-section`) and nothing else for that
+   text: no second size, weight or colour beside it. Sizes come from scale.css; colours are the theme's --c-*
+   variables, so a role reads the same in every theme. Each role also resets case and tracking, so it reads the same
+   inside a kit part that sets its own (a Collapsible's summary). Parents read louder than children, in this order. */
+
+/* The one title of a page or of a note being read: the largest text, in the accent colour. */
+@utility type-page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-page-title);
+  line-height: var(--text-page-title--line-height);
+  font-weight: var(--text-page-title--font-weight);
+  color: var(--c-accent);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* A section's header: what a group of things on the page is (Locked core, About you). */
+@utility type-section {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: var(--text-section--line-height);
+  font-weight: var(--text-section--font-weight);
+  color: var(--c-text);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* A sub-header inside a section (Movement, Talking). */
+@utility type-subheader {
+  font-family: var(--font-display);
+  font-size: var(--text-card-title);
+  line-height: var(--text-card-title--line-height);
+  font-weight: var(--text-card-title--font-weight);
+  color: var(--c-text);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Reading text: sentences, lines, list items. */
+@utility type-body {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+  color: var(--c-text);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* A quiet line that explains: a description under a header, a count, an empty state's word. */
+@utility type-hint {
+  font-family: var(--font-display);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 400;
+  color: var(--c-muted);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Worth a look, nothing is blocked. */
+@utility type-warning {
+  font-family: var(--font-display);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  font-weight: 500;
+  color: var(--c-warn);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Anything a user would not type as prose: a command line, a skill row, a file name, a fenced block. */
+@utility type-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: var(--text-mono--line-height);
+  font-weight: 400;
+  color: var(--c-muted);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Who said a line, in a conversation read back (the Memory section): the companion, and the person (the user or a
+   viewer). Theme colours, as roles: `text-speaker-companion`, `text-speaker-person`. */
+@theme {
+  --color-speaker-companion: var(--c-accent);
+  --color-speaker-person: var(--c-info);
+}

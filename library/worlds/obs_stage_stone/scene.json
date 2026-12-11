@@ -1,0 +1,178 @@
+{
+  "manifestVersion": 2,
+  "name": "OBS Stage - Stone",
+  "tier": "lite",
+  "stage": "obs",
+  "extent": {
+    "x": [
+      -2,
+      2
+    ],
+    "yMax": 2.2
+  },
+  "ground": {
+    "style": "stone",
+    "screenFraction": 0.05
+  },
+  "depthBand": {
+    "near": 0.3,
+    "far": -0.3,
+    "lanes": {
+      "front": 0.2,
+      "back": -0.2
+    }
+  },
+  "spawn": {
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "facing": 0
+  },
+  "perches": [
+    {
+      "id": "facecam_top",
+      "kind": "perch",
+      "follows": "facecam",
+      "y": 0.51,
+      "x": [
+        0.92,
+        1.906
+      ],
+      "z": [
+        -0.3,
+        0.3
+      ],
+      "edges": {
+        "xMin": "drop",
+        "xMax": "wall",
+        "zNear": "drop",
+        "zFar": "wall"
+      },
+      "allows": [
+        "perch",
+        "sit",
+        "lie",
+        "sleep",
+        "stand",
+        "edge-sit",
+        "takeoff",
+        "land"
+      ]
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "facecam",
+      "kind": "box",
+      "adjustable": "facecamRect",
+      "center": [
+        1.413,
+        0.232,
+        0
+      ],
+      "size": [
+        0.986,
+        0.556,
+        0.6
+      ],
+      "screen": {
+        "canvasPx": [
+          1920,
+          1080
+        ],
+        "companionPx": 240,
+        "rectPx": {
+          "x": [
+            1408,
+            1888
+          ],
+          "y": [
+            778,
+            1048
+          ]
+        },
+        "debugOutline": true
+      }
+    }
+  ],
+  "spots": [
+    {
+      "id": "facecam_perch",
+      "kind": "nap",
+      "pos": [
+        1.413,
+        0.51,
+        0
+      ],
+      "facing": 0
+    },
+    {
+      "id": "facecam_lookout",
+      "kind": "lookout",
+      "pos": [
+        1.3,
+        0.51,
+        0.15
+      ],
+      "facing": 0
+    }
+  ],
+  "camera": {
+    "fovDeg": 28,
+    "pitchDeg": 0,
+    "parallax": {
+      "maxOffsetM": 0.15,
+      "follows": "companion",
+      "maxAngleDeg": 1.45
+    }
+  },
+  "lighting": {
+    "kind": "baked-flat",
+    "tintKeys": [
+      {
+        "hour": 0,
+        "color": "#a9b4dc"
+      },
+      {
+        "hour": 4,
+        "color": "#a9b4dc"
+      },
+      {
+        "hour": 6,
+        "color": "#ffd9b8"
+      },
+      {
+        "hour": 9,
+        "color": "#fff4e6"
+      },
+      {
+        "hour": 13,
+        "color": "#ffffff"
+      },
+      {
+        "hour": 18,
+        "color": "#ffcf9e"
+      },
+      {
+        "hour": 20,
+        "color": "#d9b8d0"
+      },
+      {
+        "hour": 21.5,
+        "color": "#bcc4e4"
+      },
+      {
+        "hour": 24,
+        "color": "#a9b4dc"
+      }
+    ]
+  },
+  "contactShadow": {
+    "opacity": 0.3,
+    "softness": 0.6
+  },
+  "sky": "transparent",
+  "notes": "The OBS stage family (2026-10-16): obs_stage_<grass|stone|cloud|snow|wood>, one world per ground style; the library ships the stone one beside the empty face-cam stage (obs_stage_facecam). The streamer's world setting is the world id; each folder's thumb.png is its picker tile. Built by tools/world/blender/build_obs_stages.py. Style stone: world.glb is one strip (Ground_stone, 2378 tris, one draw call, one unlit vertex-colour material, light baked flat, no textures), top at y = 0 from z -0.35 to 0.35 (the depth band +/-0.3), x +/-16 m (any stage up to 2160p at the default companion size shows it edge to edge; tones repeat every 32 m so the engine may tile it wider), its bank falling to y -2 so the frame's bottom is never empty. Face cam (2026-11-30): this world carries obs_stage_facecam's face-cam box (facecam, adjustable: facecamRect), its top facecam_top (follows: facecam) and the spots facecam_perch and facecam_lookout, copied from obs_stage_facecam/scene.json; the box stands on the strip and nothing draws it. SCENE_MANIFEST.md § The face-cam box, § The adjustable face-cam."
+}

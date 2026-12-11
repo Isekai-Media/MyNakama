@@ -1,0 +1,17 @@
+/* The colour roles. A component names a role (bg-surface, text-ink-muted, border-line, bg-action/10), never a
+   colour and never a theme; each role reads one --c-* variable that every theme file sets. */
+@theme {
+  --color-canvas: var(--c-bg);               /* the page behind everything */
+  --color-surface: var(--c-panel);           /* a card */
+  --color-surface-raised: var(--c-panel-2);  /* a control or a row inside a card */
+  --color-line: var(--c-border);             /* hairlines and outlines */
+  --color-ink: var(--c-text);                /* body text */
+  --color-ink-muted: var(--c-muted);         /* captions, idle states */
+  --color-accent: var(--c-accent);           /* the primary action, the selected thing */
+  --color-accent-2: var(--c-accent-2);       /* the secondary highlight */
+  --color-on-accent: var(--c-on-accent);     /* text on a solid accent or action fill */
+  --color-ok: var(--c-ok);                   /* status: working as it should */
+  --color-attention: var(--c-warn);          /* status: worth a look, nothing is blocked */
+  --color-action: var(--c-err);              /* status: action needed, or an error */
+  --color-info: var(--c-info);               /* status: news, no judgement */
+}

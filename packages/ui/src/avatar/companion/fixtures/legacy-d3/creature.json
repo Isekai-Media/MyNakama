@@ -1,0 +1,2007 @@
+{
+  "version": 1,
+  "id": "d3",
+  "family": "winged-quadruped",
+  "rig": "v3",
+  "model": "prop.glb",
+  "baseLoop": "stand_idle",
+  "defaultClip": "stand_idle",
+  "size": {
+    "bodyLengthM": 0.45,
+    "scaleMPerUnit": 0.7116931206594251,
+    "hipHeightUnits": 0.2302,
+    "hipHeightM": 0.163832
+  },
+  "speeds": {
+    "walk_forward": {
+      "groundSpeedUnitsPerSecond": 0.24255150000000003,
+      "strideUnits": 0.161701,
+      "periodFrames": 20,
+      "fps": 30,
+      "gait": "walkAplusFolded"
+    },
+    "walk_turn_left": {
+      "groundSpeedUnitsPerSecond": 0.24255150000000003,
+      "strideUnits": 0.161701,
+      "periodFrames": 20,
+      "fps": 30,
+      "gait": "walkTurnLeft"
+    },
+    "walk_turn_right": {
+      "groundSpeedUnitsPerSecond": 0.24255150000000003,
+      "strideUnits": 0.161701,
+      "periodFrames": 20,
+      "fps": 30,
+      "gait": "walkTurnRight"
+    },
+    "fly_forward": {
+      "groundSpeedUnitsPerSecond": 0.6,
+      "strideUnits": 1.2,
+      "periodFrames": 60,
+      "fps": 30,
+      "gait": "flyForward"
+    },
+    "fly_roll": {
+      "groundSpeedUnitsPerSecond": 0.6,
+      "strideUnits": 2.4,
+      "periodFrames": 120,
+      "fps": 30,
+      "gait": "flyRoll"
+    },
+    "fly_flip": {
+      "groundSpeedUnitsPerSecond": 0.6,
+      "strideUnits": 4.8,
+      "periodFrames": 240,
+      "fps": 30,
+      "gait": "flyFlip"
+    }
+  },
+  "clips": [
+    {
+      "name": "stand_idle",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-base-pose-stand-idle"
+      }
+    },
+    {
+      "name": "curious_tilt",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-27",
+        "from": "candidate/d3-round6-curious-tilt"
+      }
+    },
+    {
+      "name": "look_around",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-28",
+        "from": "candidate/d3-round8-look-around-caps"
+      }
+    },
+    {
+      "name": "stretch_yawn",
+      "loop": false,
+      "owns": [
+        "head",
+        "jaw"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-alive-set-stretch-yawn"
+      }
+    },
+    {
+      "name": "resting_idle",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-grounded-wings-r1-rest"
+      }
+    },
+    {
+      "name": "sit_idle",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-grounded-wings-r2-sit-idle"
+      }
+    },
+    {
+      "name": "lie_idle",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-grounded-wings-r2-lie-idle"
+      }
+    },
+    {
+      "name": "stand_to_sit",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-reseat-stand-to-sit"
+      }
+    },
+    {
+      "name": "stand_to_lie",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-reseat-stand-to-lie"
+      }
+    },
+    {
+      "name": "tail_flick",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-alive-set-tail-flick"
+      }
+    },
+    {
+      "name": "walk_forward",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-walk-aplus-folded"
+      }
+    },
+    {
+      "name": "wing_settle",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-alive-set-wing-settle"
+      }
+    },
+    {
+      "name": "sit_to_lie",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-grounded-sit-to-lie"
+      }
+    },
+    {
+      "name": "lie_to_sit",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-grounded-lie-to-sit"
+      }
+    },
+    {
+      "name": "sit_to_stand",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-grounded-sit-up"
+      }
+    },
+    {
+      "name": "hover",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-28",
+        "from": "candidate/d3-round8-hyper-hover"
+      }
+    },
+    {
+      "name": "stand_to_hover",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-28",
+        "from": "candidate/d3-round8-hyper-stand-to-hover"
+      }
+    },
+    {
+      "name": "hover_to_stand",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-28",
+        "from": "candidate/d3-round8-hyper-hover-to-stand"
+      }
+    },
+    {
+      "name": "hover_to_fly",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-28",
+        "from": "candidate/d3-round8-hyper-hover-to-fly"
+      }
+    },
+    {
+      "name": "fly_to_hover",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-28",
+        "from": "candidate/d3-round8-hyper-fly-to-hover"
+      }
+    },
+    {
+      "name": "lie_to_sleep",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-sleep-cycle-lie-to-sleep"
+      }
+    },
+    {
+      "name": "sleep",
+      "loop": true,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-sleep-cycle-sleep"
+      }
+    },
+    {
+      "name": "sleep_to_lie",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-sleep-cycle-sleep-to-lie"
+      }
+    },
+    {
+      "name": "lie_to_stand",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-15",
+        "from": "candidate/d3-sleep-cycle-lie-to-stand"
+      }
+    },
+    {
+      "name": "fly_forward",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-27",
+        "from": "candidate/d3-round6-fly-forward"
+      }
+    },
+    {
+      "name": "turn_in_place_left_90",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "turnDegrees": 90,
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-turn-in-place-left-90-r2"
+      }
+    },
+    {
+      "name": "turn_in_place_right_90",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "turnDegrees": -90,
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-turn-in-place-right-90-r2"
+      }
+    },
+    {
+      "name": "react_chirp",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-reaction-react-chirp"
+      }
+    },
+    {
+      "name": "react_attention",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-reaction-react-attention"
+      }
+    },
+    {
+      "name": "walk_turn_left",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-walk-turn-left"
+      }
+    },
+    {
+      "name": "walk_turn_right",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-walk-turn-right"
+      }
+    },
+    {
+      "name": "edge_sit",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "contact": {
+        "kind": "edge",
+        "affordance": "edge-sit",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "offset": 0.205,
+        "along": [
+          -0.57,
+          0.5
+        ],
+        "hangs": [
+          "tail"
+        ],
+        "basis": "Design, in D3's glTF space (+X its left, +Z forward, model units): the drop edge runs along the dragon's left side 1.2 cm outside the hind toes' skin (x 0.193 in the sit), so all four paws and the seat stand on the top; along spans the whole skin, muzzle to tail tip, over the loop and both its edges (measured -0.567..0.498 u)."
+      },
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-surface-edge-sit"
+      }
+    },
+    {
+      "name": "stand_to_edge_sit",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "contact": {
+        "kind": "edge",
+        "affordance": "edge-sit",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "offset": 0.205,
+        "along": [
+          -0.57,
+          0.5
+        ],
+        "hangs": [
+          "tail"
+        ],
+        "basis": "Design, in D3's glTF space (+X its left, +Z forward, model units): the drop edge runs along the dragon's left side 1.2 cm outside the hind toes' skin (x 0.193 in the sit), so all four paws and the seat stand on the top; along spans the whole skin, muzzle to tail tip, over the loop and both its edges (measured -0.567..0.498 u)."
+      },
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-surface-stand-to-edge-sit"
+      }
+    },
+    {
+      "name": "edge_sit_to_stand",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "contact": {
+        "kind": "edge",
+        "affordance": "edge-sit",
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "offset": 0.205,
+        "along": [
+          -0.57,
+          0.5
+        ],
+        "hangs": [
+          "tail"
+        ],
+        "basis": "Design, in D3's glTF space (+X its left, +Z forward, model units): the drop edge runs along the dragon's left side 1.2 cm outside the hind toes' skin (x 0.193 in the sit), so all four paws and the seat stand on the top; along spans the whole skin, muzzle to tail tip, over the loop and both its edges (measured -0.567..0.498 u)."
+      },
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-surface-edge-sit-to-stand"
+      }
+    },
+    {
+      "name": "perch",
+      "loop": true,
+      "owns": [],
+      "family": "winged-quadruped",
+      "contact": {
+        "kind": "footprint",
+        "affordance": "perch",
+        "x": [
+          -0.125,
+          0.125
+        ],
+        "z": [
+          -0.02,
+          0.265
+        ],
+        "hangs": [],
+        "basis": "Design, in D3's glTF space (+X its left, +Z forward, model units): the rectangle the gathered support stands in (the skin within the contact band), with 1 cm to spare all round; the body and tail overhang it in the air."
+      },
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-surface-perch"
+      }
+    },
+    {
+      "name": "stand_to_perch",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-surface-stand-to-perch"
+      }
+    },
+    {
+      "name": "perch_to_stand",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-10-16",
+        "from": "candidate/d3-surface-perch-to-stand"
+      }
+    },
+    {
+      "name": "fly_roll",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-jet-fly-roll"
+      }
+    },
+    {
+      "name": "startle_up",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-startle-up"
+      }
+    },
+    {
+      "name": "hatch_stretch",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-hatch-stretch"
+      }
+    },
+    {
+      "name": "event_mention_listen",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-mention-listen"
+      }
+    },
+    {
+      "name": "fly_flip",
+      "loop": false,
+      "owns": [],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-jet-fly-flip"
+      }
+    },
+    {
+      "name": "event_mention_peek",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-mention-peek"
+      }
+    },
+    {
+      "name": "event_mention_double_take",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-mention-double-take"
+      }
+    },
+    {
+      "name": "event_follow_curious_welcome",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-follow-curious-welcome"
+      }
+    },
+    {
+      "name": "event_follow_find_newcomer",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-follow-find-newcomer"
+      }
+    },
+    {
+      "name": "event_follow_shy_return",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-follow-shy-return"
+      }
+    },
+    {
+      "name": "event_cheer_whats_up",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-cheer-whats-up"
+      }
+    },
+    {
+      "name": "event_cheer_find_the_cheer",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-cheer-find-the-cheer"
+      }
+    },
+    {
+      "name": "event_cheer_share_the_moment",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-cheer-share-the-moment"
+      }
+    },
+    {
+      "name": "event_sub_or_gift_big_welcome",
+      "loop": false,
+      "owns": [
+        "head",
+        "jaw"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-sub-or-gift-big-welcome"
+      }
+    },
+    {
+      "name": "event_sub_or_gift_surprised_welcome",
+      "loop": false,
+      "owns": [
+        "head",
+        "jaw"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-sub-or-gift-surprised-welcome"
+      }
+    },
+    {
+      "name": "event_sub_or_gift_personal_thanks",
+      "loop": false,
+      "owns": [
+        "head",
+        "jaw"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-sub-or-gift-personal-thanks"
+      }
+    },
+    {
+      "name": "event_raid_greet_the_room",
+      "loop": false,
+      "owns": [
+        "head",
+        "jaw"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-raid-greet-the-room"
+      }
+    },
+    {
+      "name": "event_raid_host_checks_back",
+      "loop": false,
+      "owns": [
+        "head",
+        "jaw"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-raid-host-checks-back"
+      }
+    },
+    {
+      "name": "event_raid_who_brought_everyone",
+      "loop": false,
+      "owns": [
+        "head"
+      ],
+      "family": "winged-quadruped",
+      "promoted": {
+        "at": "2026-11-03",
+        "from": "candidate/d3-event-raid-who-brought-everyone"
+      }
+    }
+  ],
+  "source": "library/creatures/d3.creature.json (the authoring card); written by promote-clip",
+  "updated": "2026-11-03",
+  "behaviour": {
+    "version": 1,
+    "fidgets": [
+      {
+        "clip": "tail_flick",
+        "weight": 2
+      },
+      {
+        "clip": "curious_tilt",
+        "weight": 2
+      },
+      {
+        "clip": "look_around",
+        "weight": 2
+      },
+      {
+        "clip": "wing_settle",
+        "weight": 2
+      },
+      {
+        "clip": "stretch_yawn",
+        "weight": 1
+      },
+      {
+        "clip": "turn_in_place_left_90",
+        "weight": 2
+      },
+      {
+        "clip": "turn_in_place_right_90",
+        "weight": 2
+      }
+    ],
+    "gapSeconds": [
+      8,
+      20
+    ],
+    "fades": {
+      "fidget": 0.3,
+      "return": 0.3,
+      "interrupt": 0.25,
+      "interruptReturn": 0.4
+    },
+    "interrupts": {
+      "follow": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "sub": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "resub": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "giftsub": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "member": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "raid": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "host": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "mention": [
+        "react_attention",
+        "curious_tilt"
+      ],
+      "cheer": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "superchat": [
+        "react_chirp",
+        "curious_tilt"
+      ],
+      "think": [
+        "curious_tilt"
+      ],
+      "sub_or_gift": [
+        "react_chirp",
+        "curious_tilt"
+      ]
+    },
+    "interruptQueue": 1,
+    "basis": "Slice 1: base loop = the card baseLoop (Promote flips it); fidgets drawn by weight, never twice in a row, one every 8-20 s, each started on the base loop seam; alerts and a chat mention cut in (each kind an ordered preference list since slice 4: interruptsBasis); a second interrupt during one waits as the next, a third is dropped. Authored by the engine; Promote keeps it on refresh. Stage card step 0 (2026-10-16): the re-seated turns (turn_in_place_left_90 / right_90, receipts 037-038, both on the stand_idle seam) join the draw at weight 1 each; a turn is drawn only when it leaves D3 within 90 deg of its rest facing (it never shows the viewer its back; the other turn brings it round).",
+    "walk": {
+      "clip": "walk_forward",
+      "weight": 3,
+      "distance": [
+        0.3,
+        0.8
+      ],
+      "bounds": {
+        "x": [
+          -0.8,
+          0.8
+        ],
+        "z": [
+          -0.25,
+          0.25
+        ]
+      },
+      "forward": "+z",
+      "turnDegPerSecond": 90,
+      "settleFacing": true,
+      "fades": {
+        "start": 0.6,
+        "stop": 0.3
+      },
+      "basis": "Phase D (edge 24, 2026-10-26): fades.start 0.6, so the walk's start carries the breath under the engine's crossfade (Spine1/Spine2 at 0.79 of the chain gate's limit; at 0.3 it kinked at 1.34, at every phase of the stand); the stop carries it at 0.3 (0.76). Engine card 3 slice 2 (2026-10-15): walk somewhere joins the fidget draw (weight 3 of 13: about one change in four). The engine pivots in place on stand_idle to face a target inside bounds (model units around the placed spot: 0.8 each side, 0.25 deep, about 2.5 body lengths of room across the overlay and a little depth), starts walk_forward on the base seam, carries D3 at creature.json speeds.walk_forward (the promoted gait) for whole walk cycles, returns to stand_idle on the walk seam, then pivots back to face the viewer. forward +z: the model faces +Z (stand_to_sit draws the hips back along -Z). No walk plays until walk_forward is promoted with a known gait.",
+      "blend": {
+        "easeTravel": true,
+        "load": {
+          "peakAt": 0.35,
+          "weight": 1
+        },
+        "brake": {
+          "holdSeconds": 0.1,
+          "releaseSeconds": 0.45,
+          "weight": 1
+        },
+        "energies": {
+          "calm": {
+            "load": {
+              "weight": 0.7
+            },
+            "brake": {
+              "weight": 0.7,
+              "releaseSeconds": 0.7
+            }
+          },
+          "hyper": {
+            "load": {
+              "peakAt": 0.25
+            },
+            "brake": {
+              "releaseSeconds": 0.25
+            }
+          }
+        },
+        "poses": {
+          "load": {
+            "Forearm_L": {
+              "rotation": [
+                0.192201,
+                -0.000021,
+                0.000014,
+                0.981356
+              ]
+            },
+            "Forearm_R": {
+              "rotation": [
+                0.192201,
+                0.00002,
+                -0.000013,
+                0.981356
+              ]
+            },
+            "Head": {
+              "rotation": [
+                -0.01309,
+                0,
+                0,
+                0.999914
+              ]
+            },
+            "Hock_L": {
+              "rotation": [
+                -0.078726,
+                -0.009849,
+                -0.009836,
+                0.996799
+              ]
+            },
+            "Hock_R": {
+              "rotation": [
+                -0.078726,
+                0.009849,
+                0.009836,
+                0.996799
+              ]
+            },
+            "Neck1": {
+              "rotation": [
+                -0.017452,
+                0,
+                0,
+                0.999848
+              ]
+            },
+            "Neck2": {
+              "rotation": [
+                -0.01309,
+                0,
+                0,
+                0.999914
+              ]
+            },
+            "Root": {
+              "rotation": [
+                0.0349,
+                0,
+                0,
+                0.999391
+              ],
+              "translation": [
+                0,
+                -0.012,
+                0.008
+              ]
+            },
+            "Scapula_L": {
+              "rotation": [
+                0.159011,
+                0.011703,
+                0.008429,
+                0.987171
+              ]
+            },
+            "Scapula_R": {
+              "rotation": [
+                0.159011,
+                -0.011703,
+                -0.008431,
+                0.987171
+              ]
+            },
+            "Shin_L": {
+              "rotation": [
+                0.089097,
+                0.007814,
+                0.002255,
+                0.99599
+              ]
+            },
+            "Shin_R": {
+              "rotation": [
+                0.089097,
+                -0.007814,
+                -0.002255,
+                0.99599
+              ]
+            },
+            "Spine2": {
+              "rotation": [
+                -0.017452,
+                0,
+                0,
+                0.999848
+              ]
+            },
+            "Thigh_L": {
+              "rotation": [
+                -0.042078,
+                -0.008624,
+                -0.011424,
+                0.999012
+              ]
+            },
+            "Thigh_R": {
+              "rotation": [
+                -0.042079,
+                0.008625,
+                0.011423,
+                0.999012
+              ]
+            },
+            "UpperArm_L": {
+              "rotation": [
+                -0.362741,
+                0,
+                0,
+                0.93189
+              ]
+            },
+            "UpperArm_R": {
+              "rotation": [
+                -0.362741,
+                0,
+                0,
+                0.93189
+              ]
+            }
+          },
+          "brake": {
+            "Forearm_L": {
+              "rotation": [
+                0.046849,
+                -0.000002,
+                0.000004,
+                0.998902
+              ]
+            },
+            "Forearm_R": {
+              "rotation": [
+                0.046849,
+                0.000002,
+                -0.000003,
+                0.998902
+              ]
+            },
+            "Head": {
+              "rotation": [
+                0.004363,
+                0,
+                0,
+                0.999991
+              ]
+            },
+            "Hock_L": {
+              "rotation": [
+                -0.054417,
+                -0.006801,
+                -0.006775,
+                0.998472
+              ]
+            },
+            "Hock_R": {
+              "rotation": [
+                -0.054417,
+                0.006801,
+                0.006776,
+                0.998472
+              ]
+            },
+            "Neck1": {
+              "rotation": [
+                0.01309,
+                0,
+                0,
+                0.999914
+              ]
+            },
+            "Neck2": {
+              "rotation": [
+                0.008726,
+                0,
+                0,
+                0.999962
+              ]
+            },
+            "Root": {
+              "rotation": [
+                -0.021815,
+                0,
+                0,
+                0.999762
+              ],
+              "translation": [
+                0,
+                -0.014,
+                -0.008
+              ]
+            },
+            "Scapula_L": {
+              "rotation": [
+                0.006525,
+                0.000479,
+                0.000343,
+                0.999979
+              ]
+            },
+            "Scapula_R": {
+              "rotation": [
+                0.006525,
+                -0.000479,
+                -0.000344,
+                0.999979
+              ]
+            },
+            "Shin_L": {
+              "rotation": [
+                0.128307,
+                0.011252,
+                0.003248,
+                0.991665
+              ]
+            },
+            "Shin_R": {
+              "rotation": [
+                0.128307,
+                -0.011252,
+                -0.003248,
+                0.991665
+              ]
+            },
+            "Spine2": {
+              "rotation": [
+                0.010908,
+                0,
+                0,
+                0.999941
+              ]
+            },
+            "Thigh_L": {
+              "rotation": [
+                -0.049298,
+                -0.010103,
+                -0.013393,
+                0.998643
+              ]
+            },
+            "Thigh_R": {
+              "rotation": [
+                -0.049298,
+                0.010103,
+                0.013392,
+                0.998643
+              ]
+            },
+            "UpperArm_L": {
+              "rotation": [
+                -0.042497,
+                0,
+                0,
+                0.999097
+              ]
+            },
+            "UpperArm_R": {
+              "rotation": [
+                -0.042497,
+                0,
+                0,
+                0.999097
+              ]
+            }
+          }
+        },
+        "source": {
+          "file": "library/creatures/d3.walk-load.deltas.json (from proofs/round6-walkload/authored.glb)",
+          "sha256": "c0ced7318119838b7d1fe6a7676d49929e213e88ed5bcc831cd901f9093c780e"
+        },
+        "basis": "Round 6 (2026-10-27, the review rank 2; walkBlend.ts). The authored walk-blend poses (the authoring tool's d3.walk-load.json, every paw planted) as glTF node deltas: load on the stand-to-walk fade (whole at 0.35 of the 0.6 s fade, then released into the stride), brake on the walk-to-stand fade (whole at the stop, held 0.1 s, released over 0.45 s). easeTravel: the speed follows a smoothstep through both fades (the same distance), so the body barely moves while it loads and lands on the stop with no jolt. Calm loads and brakes at 0.7 and releases over 0.7 s; Hyper loads earlier (0.25) and releases in 0.25 s."
+      }
+    },
+    "flight": {
+      "clips": {
+        "takeOff": "stand_to_hover",
+        "hover": "hover",
+        "land": "hover_to_stand",
+        "fly": "fly_forward",
+        "hoverToFly": "hover_to_fly",
+        "flyToHover": "fly_to_hover"
+      },
+      "rootBone": "Root",
+      "weight": 2,
+      "airSeconds": [
+        15,
+        30
+      ],
+      "hoverSeconds": [
+        1.5,
+        4
+      ],
+      "legDistance": [
+        0.4,
+        1
+      ],
+      "bounds": {
+        "x": [
+          -1,
+          1
+        ],
+        "y": [
+          0.3,
+          1
+        ],
+        "z": [
+          -0.3,
+          0.3
+        ]
+      },
+      "landBounds": {
+        "x": [
+          -0.8,
+          0.8
+        ],
+        "z": [
+          -0.25,
+          0.25
+        ]
+      },
+      "climbUnitsPerSecond": 0.15,
+      "turnDegPerSecond": 120,
+      "settleFacing": true,
+      "arriveSeconds": 1.2,
+      "fades": {
+        "takeOff": 0.3,
+        "hover": 0.4,
+        "fly": 0.4,
+        "land": 0.3,
+        "stand": 0.3
+      },
+      "basis": "Engine card 3 slice 3 (2026-10-15; clip names to the naming standard the same day: states plain, transitions <from>_to_<to>): fly somewhere joins the draw (weight 2 of 15, drawn only while standing, never twice in a row). stand_to_hover starts on the stand_idle seam and its clip lifts the Root (the engine reads the lift from the clip: 0.52 u on the old candidate); hover holds that height; at hover seams the engine turns in the air and flies a leg: hover_to_fly, whole fly_forward cycles at creature.json speeds.fly_forward (the promoted cruise speed), fly_to_hover, the travel ramping over both edges, with climbs eased at 0.15 u/s mean, all inside bounds (x 1.0 each side, z 0.3 deep, altitude 0.3-1.0 u above standing). After 15-30 s up it flies home into landBounds (the walk bounds), descends back to the clip hover height and lands with hover_to_stand on a hover seam; hover_to_stand ends on the stand_idle seam and it pivots back to the viewer. An alert in the air is answered on the ground: the flight heads home, lands, then the reaction cuts in. No flight until stand_to_hover, hover and hover_to_stand are promoted; without fly_forward, its speed, or a landing area that holds half a leg, it flies hover only (and the two edges do not play)."
+    },
+    "turning": {
+      "layer": true,
+      "easeSeconds": 0.25,
+      "lean": {
+        "gain": 8,
+        "groundFraction": 0.5,
+        "maxGroundDeg": 8,
+        "groundBones": {
+          "Spine1": 0.5,
+          "Spine2": 0.5
+        },
+        "airBones": {
+          "Root": 1
+        }
+      },
+      "pitch": {
+        "degPerUnitPerSecond": 50,
+        "maxDeg": 12,
+        "bones": {
+          "Root": 1
+        }
+      },
+      "head": {
+        "leadSeconds": 0.3,
+        "maxDeg": 30,
+        "bones": {
+          "Neck1": 0.3,
+          "Neck2": 0.3,
+          "Head": 0.4
+        }
+      },
+      "spine": {
+        "leadSeconds": 0.15,
+        "maxDeg": 12,
+        "bones": {
+          "Spine1": 0.4,
+          "Spine2": 0.6
+        }
+      },
+      "tail": {
+        "trailSeconds": 0.25,
+        "frequencyHz": 1.2,
+        "dampingRatio": 0.35,
+        "maxDeg": 35,
+        "bones": {
+          "Tail1": 0.2,
+          "Tail2": 0.25,
+          "Tail3": 0.25,
+          "Tail4": 0.3
+        }
+      },
+      "steering": {
+        "turnDegPerSecond": 90,
+        "turnAccelDegPerSecond2": 240,
+        "minRadius": 0.15
+      },
+      "basis": "Turn layers (turning that looks alive, G-force, head into the turn, the same in flight). layer true = an additive layer on top of any clip, computed from how the engine moves D3: lean/bank from v x omega (air: atan(gain v omega / g), g = 9.81 / size.scaleMPerUnit; ground: groundFraction of it, on Spine1/Spine2 so the feet stay), head leads (Neck1/Neck2/Head yaw toward the heading 0.3 s ahead), spine curve (Spine1/Spine2, the chest leads by 0.15 s of turn), tail trails 0.25 s of turn on a 1.2 Hz spring (damping 0.35: it swings out and settles), air pitch 50 deg per u/s of climb; every channel clamped and eased (0.25 s); straight level travel adds exactly 0. layer false = the engine exactly as before. steering: a travelled path turns at most 90 deg/s with 240 deg/s2 of turn acceleration, radius at least max(0.15, v / rate). For the side-by-side add \"demo\": {\"path\": \"circle\" | \"figure8\", \"radius\": 0.22} here: D3 walks that path for ever with walk_forward instead of living; remove it to go back to life.",
+      "air": {
+        "leadInSeconds": 0.25,
+        "turnBankDegPerDegPerSecond": 0.12,
+        "maxTurnBankDeg": 8,
+        "bankOutSeconds": 0.6,
+        "deadbandDegPerSecond": 8,
+        "forwardPitchDeg": 6,
+        "fullPitchUnitsPerSecond": 0.4,
+        "deadbandUnitsPerSecond": 0.05,
+        "brakePitchDeg": 3,
+        "brakeUnitsPerSecond2": 0.5
+      },
+      "energies": {
+        "calm": {
+          "spine": {
+            "leadSeconds": 0.2,
+            "settleSeconds": 0.45
+          },
+          "tail": {
+            "trailSeconds": 0.2,
+            "frequencyHz": 0.9,
+            "dampingRatio": 0.6,
+            "maxDeg": 22
+          }
+        },
+        "lively": {
+          "spine": {
+            "settleSeconds": 0.32
+          },
+          "tail": {
+            "dampingRatio": 0.5
+          }
+        },
+        "hyper": {
+          "spine": {
+            "leadSeconds": 0.12,
+            "settleSeconds": 0.2
+          },
+          "tail": {
+            "trailSeconds": 0.3,
+            "frequencyHz": 1.8,
+            "dampingRatio": 0.5,
+            "maxDeg": 35
+          }
+        },
+        "jet": {
+          "air": {
+            "maxTurnBankDeg": 60,
+            "bankInSeconds": 0.2,
+            "bankOutSeconds": 0.6,
+            "pitchSeconds": 0.25
+          }
+        }
+      },
+      "wingTips": {
+        "share": 0.25,
+        "maxDeg": 3,
+        "bones": {
+          "WingTip_L": 1,
+          "WingFinger1_L": 1,
+          "WingFinger2_L": 1,
+          "WingTip_R": 1,
+          "WingFinger1_R": 1,
+          "WingFinger2_R": 1
+        }
+      },
+      "feelBasis": "Round 6 (2026-10-27, the review ranks 1 and 3; turnFeel.ts). air: a hover turn banks 0.12 deg per deg/s of turn (90 deg/s: 10.8, so 8), capped at 8, level under 8 deg/s (tiny corrections stay upright), eased out over 0.6 s after the heading settles (in over easeSeconds 0.25). A translating hover pitches up to 6 deg nose down by 0.4 u/s (fly_forward cruises at 0.6 and carries its own forward pose, so the bias is the hover's only), level under 0.05 u/s, and up to 3 deg nose up while braking at 0.5 u/s2. energies: Calm's hips catch the chest over 0.45 s and its tail trails smaller and slower (0.9 Hz, 22 deg); Hyper's hips catch in 0.2 s and its tail swings sharper (1.8 Hz); every tail damps at 0.5-0.6 so it settles once (0.35 swung back and forth). wingTips: the folded tip and fingers carry a quarter of the tail's trail, capped at 3 deg so the resting wing silhouette holds (animation may measure a clearance-safe cap on the fold). Clearance (round6D3.test.ts): the hover's own upstroke is the air body's top, so any lean lifts a wing tip above it; the actor measures the hover banked and pitched to these caps, so the solids plan with the body the dragon shows. Cost: the air body's top +0.053 u (about 38 mm), radius and bottom unchanged. At 12 deg and 8 deg the leans would have reached r 0.750 against 0.734 and the top +0.071. Round 7 (review item 2): an air turn waits leadInSeconds 0.25 before it yaws, so the head chooses and the chest banks (on the planned heading) before the hips turn; the bank then recovers after the heading settles, inside the same caps."
+    },
+    "interruptsBasis": "Slice 4 (2026-10-15): each alert names an ordered preference list; the first clip prop.glb holds plays (curious_tilt stands in for a reaction not promoted). Kinds are the ones the daemon sends (brain.ts sends the granular alert kind as the intent kind): follow, the sub family (sub, resub, giftsub, member) and the raid family (raid, host) perk up with react_chirp; a chat mention looks up with react_attention. Stage card step 0 (2026-10-16): cheer and superchat perk up with react_chirp, PROVISIONAL (an open ruling with the owner, 2026-10-15); think (the daemon's think command when a reply starts, forwarded to the companion by the renderer) tilts the head with curious_tilt. Name calls and questions are not mapped: the daemon sends no such kind (a question only decides whether the brain replies, chat/filter.ts).",
+    "rootBone": "Root",
+    "postures": {
+      "states": {
+        "stand": {
+          "loop": "stand_idle",
+          "dwellSeconds": [
+            45,
+            90
+          ],
+          "next": {
+            "sit": 2,
+            "lie": 1
+          }
+        },
+        "sit": {
+          "loop": "sit_idle",
+          "dwellSeconds": [
+            20,
+            40
+          ],
+          "next": {
+            "stand": 2,
+            "lie": 1
+          }
+        },
+        "lie": {
+          "loop": "lie_idle",
+          "dwellSeconds": [
+            25,
+            50
+          ],
+          "next": {
+            "sleep": 2,
+            "stand": 1,
+            "sit": 1
+          }
+        },
+        "sleep": {
+          "loop": "sleep",
+          "dwellSeconds": [
+            60,
+            120
+          ],
+          "next": {
+            "lie": 1
+          }
+        },
+        "edge_sit": {
+          "loop": "edge_sit",
+          "dwellSeconds": [
+            30,
+            70
+          ],
+          "next": {
+            "stand": 1
+          },
+          "needs": "edge-sit"
+        },
+        "perch": {
+          "loop": "perch",
+          "dwellSeconds": [
+            30,
+            70
+          ],
+          "next": {
+            "stand": 1
+          },
+          "needs": "perch"
+        }
+      },
+      "edges": [
+        {
+          "from": "stand",
+          "to": "sit",
+          "clip": "stand_to_sit"
+        },
+        {
+          "from": "stand",
+          "to": "lie",
+          "clip": "stand_to_lie"
+        },
+        {
+          "from": "sit",
+          "to": "stand",
+          "clip": "sit_to_stand"
+        },
+        {
+          "from": "sit",
+          "to": "lie",
+          "clip": "sit_to_lie"
+        },
+        {
+          "from": "lie",
+          "to": "sit",
+          "clip": "lie_to_sit"
+        },
+        {
+          "from": "lie",
+          "to": "stand",
+          "clip": "lie_to_stand"
+        },
+        {
+          "from": "lie",
+          "to": "sleep",
+          "clip": "lie_to_sleep"
+        },
+        {
+          "from": "sleep",
+          "to": "lie",
+          "clip": "sleep_to_lie"
+        },
+        {
+          "from": "stand",
+          "to": "edge_sit",
+          "clip": "stand_to_edge_sit"
+        },
+        {
+          "from": "edge_sit",
+          "to": "stand",
+          "clip": "edge_sit_to_stand"
+        },
+        {
+          "from": "stand",
+          "to": "perch",
+          "clip": "stand_to_perch"
+        },
+        {
+          "from": "perch",
+          "to": "stand",
+          "clip": "perch_to_stand"
+        }
+      ],
+      "fades": {
+        "edge": 0.3,
+        "rest": 0.3
+      },
+      "basis": "Slice 4: stand (stand_idle, the base loop: walk, flight and the fidgets live here), sit (sit_idle), lie (lie_idle) and sleep (sleep). After 45-90 s of standing life it leaves on the stand_idle seam for sit (2) or lie (1); sit rests 20-40 s, lie 25-50 s, sleep 60-120 s, then moves on by the next weights. A move follows the shortest chain of edges prop.glb holds (lie to stand is the direct lie_to_stand; sleep to stand is sleep_to_lie then lie_to_stand); each edge starts on a loop seam and plays whole onto the next loop seam (fades only smooth). An alert while resting gets up first by that route, then cuts in. The three stand and sit edges carry the standard names since the rename landed (2026-10-16, receipt 039): stand_to_sit, stand_to_lie, sit_to_stand. rootBone: the bone a turn clip yaws the body about (the engine keeps it in place when it takes the yaw over). Dwell numbers are a first cut, tunable here.",
+      "fastWake": {
+        "sleep": "startle_up",
+        "lie": "startle_up",
+        "sit": "sit_to_stand"
+      },
+      "fastWakeKinds": [
+        "follow",
+        "sub",
+        "resub",
+        "giftsub",
+        "member",
+        "raid",
+        "host",
+        "mention",
+        "cheer",
+        "superchat"
+      ],
+      "fastWakeBasis": "Startle fast path: an alert of fastWakeKinds while D3 rests in sleep or lie cuts straight into fastWake[posture] (no waiting for the rest loop's seam), which springs it up to stand; the reaction plays on its end. cheer and superchat are in the family PROVISIONALLY (the open ruling). think is not an alert: it gets up by the chain. The idle rhythm never routes over a fast edge. Until startle_up is promoted (the animation package), the chain plays (sleep_to_lie + lie_to_stand from sleep; lie_to_stand from lie), with a load note. The sit route is unchanged. Surface (the startle rule): sit startles too, with the existing sit_to_stand cut in at once (no new clip): an alert while sitting waits sit_to_stand's 4 s instead of up to 12 s. (The rename landed 2026-10-16: sit_to_stand is now sit_to_stand.)",
+      "perchBasis": "Perch (receipts 040-045): edge_sit and perch need a place (needs): the engine enters them only where the surface offers it, placed by the loop clip's contact (edge_sit on a drop edge with room along it; perch on a top its footprint fits), by their stand edges, or straight from a landing on a perch-only top (too small to stand on). The life never draws them; the director picks them sometimes when settling near a ledge (behaviour.director.ledges). Dwell 30-70 s, then back to stand."
+    },
+    "lookAt": {
+      "neck": [
+        {
+          "bone": "Neck1",
+          "share": 0.3,
+          "yawDeg": [
+            -9,
+            9
+          ],
+          "pitchDeg": [
+            -4.5,
+            4.5
+          ],
+          "rollDeg": [
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "Neck2",
+          "share": 0.3,
+          "yawDeg": [
+            -9,
+            9
+          ],
+          "pitchDeg": [
+            -4.5,
+            4.5
+          ],
+          "rollDeg": [
+            0,
+            0
+          ]
+        }
+      ],
+      "head": {
+        "bone": "Head",
+        "share": 0.4,
+        "yawDeg": [
+          -12,
+          12
+        ],
+        "pitchDeg": [
+          -6,
+          6
+        ],
+        "rollDeg": [
+          -20,
+          20
+        ]
+      },
+      "jaw": "Jaw",
+      "maxDegPerSecond": {
+        "head": 120,
+        "eyes": 600
+      },
+      "yieldFadeSeconds": 0.2,
+      "basis": "LOOK_AT contract (docs/engine/contracts/LOOK_AT.md), D3 example: Neck1/Neck2/Head share the turn 0.3/0.3/0.4 (the turn layer's head shares); reach +-30 deg yaw, +-15 deg pitch, a head tilt of +-20 deg roll; no eye, lid or shape hooks until the animation lane's rig pass. Data only: the gaze layer is engine backlog item 5."
+    },
+    "breath": {
+      "periodSeconds": [
+        3.6,
+        4.8
+      ],
+      "bones": {
+        "Spine2": {
+          "pitchDeg": 1.2
+        },
+        "Scapula_L": {
+          "rollDeg": 1
+        },
+        "Scapula_R": {
+          "rollDeg": -1
+        }
+      },
+      "yieldAboveDeg": 0.8,
+      "basis": "Breath: a soft breath under every clip (life/breath.ts), each breath's period drawn from periodSeconds. D3's rest loops breathe on Spine1 and Spine2 themselves (1.2 and 2.24 deg, measured from their keys), so a bone a clip moves past yieldAboveDeg is left to the clip: Spine2 breathes only under clips that leave it still; the shoulders (Scapula_L, Scapula_R, which no rest loop moves) always breathe."
+    },
+    "stage": {
+      "heightPx": 240,
+      "offstageSeconds": [
+        2,
+        6
+      ],
+      "returns": {
+        "ground": [
+          "walk-in",
+          "peek-in"
+        ],
+        "air": [
+          "fly-in"
+        ],
+        "resize": [
+          "walk-in"
+        ]
+      },
+      "basis": "STAGE contract (docs/engine/contracts/STAGE.md), stage card 2026-10-16: heightPx is D3's standing height in stage pixels, set once (the overlay-is-the-world ruling): about the size it had before the walk bounds shrank it (254 px at 1280x720 from the body-only framing; 240 is a third of 720p). A bigger stage gives more room, never a bigger D3. It leaves only on purpose or when a resize strands it; it comes back in through the edge it left by: walk-in or peek-in along the ground, fly-in from the air (a walk-in without flight legs), walk-in after a resize, at once."
+    },
+    "governor": {
+      "idleFps": 12,
+      "measuredMaxFps": 30,
+      "stepPx": 1,
+      "wakeSeconds": 2,
+      "modes": {
+        "base": "measured",
+        "rest": "measured",
+        "fidget": "measured",
+        "edge": "measured",
+        "interrupt": "full",
+        "walk": "full",
+        "demo": "full",
+        "takeoff": "full",
+        "hover": "full",
+        "fly": "full",
+        "land": "full",
+        "turn": "full"
+      },
+      "budgetFps": 10,
+      "budgetWindowSeconds": 10,
+      "cherries": [
+        "gaze",
+        "breath"
+      ],
+      "budgetModes": [
+        "base",
+        "rest"
+      ],
+      "basis": "The idle frame cap (the governor's first slice): each state-machine mode's cost. full = drawn every display frame (travel, flight, an alert's reaction); measured = drawn just often enough that nothing moves more than stepPx (1 px) on screen between frames, between idleFps (12) and measuredMaxFps (30). Measured headless at 1280x720, 240 px: stand_idle, sit_idle, lie_idle and sleep draw 12.0-12.4 fps against 92.5 at full rate. A command, input on the companion or a camera change wakes it to full rate for wakeSeconds; a fullscreen app (dormant) draws nothing.",
+      "restBasis": "Rests for free: stepPx stays 1 (the look). Idle draws in the resting behaviours (budgetModes: base, rest; not awake) have a budget of 10 fps over 10 s, above the rest loops' own pixel rate (4.7-8.4 fps at 240 px); over it for a whole window, the cherries go one by one in order (the cursor-following gaze, then the breath), never the clip; under 60% of it they come back one by one, and any wake gives them all back. Asleep every cherry is shed: the sleep loop breathes alone. Dormant (a fullscreen app) draws nothing."
+    },
+    "director": {
+      "tickSeconds": 2,
+      "rhythm": [
+        {
+          "fromHour": 0,
+          "mood": "sleepy"
+        },
+        {
+          "fromHour": 6,
+          "mood": "bright"
+        },
+        {
+          "fromHour": 11,
+          "mood": "calm"
+        },
+        {
+          "fromHour": 14,
+          "mood": "playful"
+        },
+        {
+          "fromHour": 18,
+          "mood": "calm"
+        },
+        {
+          "fromHour": 22,
+          "mood": "sleepy"
+        }
+      ],
+      "restAfterSeconds": 180,
+      "sleepAfterSeconds": 900,
+      "sleepyFactor": 0.33,
+      "visitEverySeconds": [
+        600,
+        1500
+      ],
+      "moodSpots": {
+        "bright": "lookout",
+        "calm": "lookout",
+        "playful": "play",
+        "sleepy": "nap"
+      },
+      "dawnHours": [
+        6,
+        8
+      ],
+      "intents": {
+        "idle": {
+          "life": true
+        },
+        "look_around": {
+          "clip": "look_around"
+        },
+        "stretch": {
+          "clip": "stretch_yawn"
+        },
+        "settle": {
+          "posture": "lie"
+        },
+        "play": {
+          "walk": true
+        },
+        "sit": {
+          "posture": "sit"
+        },
+        "lie": {
+          "posture": "lie"
+        },
+        "sleep": {
+          "posture": "sleep"
+        },
+        "wake": {
+          "posture": "stand"
+        }
+      },
+      "basis": "The director: the daily rhythm (sleepy at night, bright in the morning, calm at midday, playful in the afternoon, calm in the evening), awake while input is live; no input for 3 minutes: it settles (lies down); for 15: it naps at the world's nap spot and sleeps, both a third as long at a sleepy hour; input wakes it (lie_to_stand, or sleep_to_lie then lie_to_stand). Spot visits every 10-25 minutes by mood; at dawn (6-8) the lookout facing the morning light, once a day. The choreographer's nine intents map to D3's clips and postures here (stretch: stretch_yawn; settle and lie: lie; sit: sit; sleep: sleep; wake: stand; look_around: look_around; play: a walk until a play clip exists). The director thinks every 2 s, never per frame.",
+      "ledges": {
+        "edge_sit": 1,
+        "perch": 1,
+        "settle": 2
+      },
+      "lookoutPerch": true,
+      "ledgesBasis": "Perch: when it settles where it stands near a ledge the surface offers (a drop edge with room for the edge-sit, a top the perch footprint fits), it takes edge_sit or perch about one time in two (weights against settle, the usual lie); a lookout visit ends perched where the top takes it, facing the dawn's light at dawn.",
+      "calmForeground": [
+        "game",
+        "video"
+      ],
+      "calmForegroundBasis": "A real scene in front: while a game or a video is in front (the app's presence.foreground.kind), it makes no visits and no walks of its own: it keeps its movement calm.",
+      "energy": {
+        "idle": {
+          "smallLifeEnergy": "calm",
+          "turnDegPerSecond": 100,
+          "walkDistance": [
+            0.3,
+            0.6
+          ],
+          "legDistance": [
+            0.6,
+            1.4
+          ],
+          "hoverSeconds": [
+            0.3,
+            0.8
+          ],
+          "airSeconds": [
+            60,
+            60
+          ],
+          "idle": {
+            "lapSeconds": 60,
+            "restSeconds": 300,
+            "wakeEverySeconds": 90,
+            "wakeSeconds": 8,
+            "sleepPosture": "sleep",
+            "sitPosture": "sit"
+          },
+          "tempoBasis": "Idle rests on the declared spawn perch; the sleep loop stirs, a brief seated wake interrupts the rest, and one quick flight interval follows. Event completion restarts the rest. All cycle timing is species data; set preferences override lap and rest only."
+        },
+        "calm": {
+          "turnDegPerSecond": 70,
+          "walkDistance": [
+            0.3,
+            0.6
+          ],
+          "legDistance": [
+            0.4,
+            0.8
+          ],
+          "intents": {
+            "play": {
+              "clip": [
+                "curious_tilt",
+                "look_around",
+                "wing_settle"
+              ]
+            }
+          },
+          "walkWeight": 0.5,
+          "quietLoops": 1,
+          "quietLooks": [
+            "look_around",
+            "curious_tilt"
+          ],
+          "quietBasis": "Round 7 follow-on (review r6; the animation package's round 7 ask 3, receipt 063's look_around): Calm r6 00:10.5-00:26.5 stood plain stand_idle for 16 s, two whole loops, so no look played where the review judged. A Calm stand at home stays plain for one loop at most while its gap runs on: at that seam a quiet look plays, look_around or curious_tilt (the card's fidget weights, never the one that played last), and the next draw keeps the gap that ran on through it. One look per gap: the other moves keep Calm's cadence (8 seeds x 180 s on D3: no more moves than without it), so it is a look, not a busier dragon.",
+          "tempoBasis": "Energy film phase D (D-B, contract C5, 2026-10-26). Turn 70 deg/s: 90 deg in about 1.3 s, Calm's unhurried pivot (Calm r1 F2 read the walk's 90 deg/s, about 0.6 s, as brisk). Walks 0.3-0.6 u, about 100-210 px at 240 px on 1080p: a few unhurried steps (Calm r2's one walk went about 160 px, mostly into depth); legs 0.4-0.8 u, a short glide. Play is a curious look, one of curious_tilt, look_around or wing_settle drawn each time (all three read facing the camera): the day script's play step and its held sit filled the first minute of every Calm take, and on the real D3 over 8 seeds a scripted Calm drew no fidget in 90 s (the walk's pivot, the walk and the sit each waited for an 8 s stand seam, and sit has no fidgets); with play as a look, a fidget comes at the first seam (8 s) on 8 of 8 seeds, then the sit. Walk weight 0.5: half as many walks, so the small life takes their share at the same cadence; Calm still walks by its own life. Its free life (no script) then draws a fidget in its first 30 s on 7 of 8 seeds (4 of 8 at weight 1); the eighth flies first (C-F8)."
+        },
+        "lively": {
+          "backToBack": 0.7,
+          "gapSeconds": [
+            2,
+            6
+          ],
+          "homeDwellScale": 3,
+          "restDwellScale": 0.1,
+          "flightWeight": 1.8,
+          "airSeconds": [
+            2,
+            5
+          ],
+          "hoverSeconds": [
+            0.3,
+            0.8
+          ],
+          "avoidRecent": 3,
+          "visitEverySeconds": [
+            120,
+            300
+          ],
+          "scriptHoldScale": 0.5,
+          "turnDegPerSecond": 100,
+          "walkDistance": [
+            0.5,
+            1
+          ],
+          "legDistance": [
+            0.6,
+            1.4
+          ],
+          "tempoBasis": "Energy film phase D (D-B, contract C5, 2026-10-26). Turn 100 deg/s: 90 deg in 0.9 s, brisker than Calm, never a snap (Lively r2 F1: a 0.97 s pivot read well). Walks 0.5-1.0 u, about 170-350 px: Lively r2 F10 found one 210 px stroll in 30 s too little travel for normal. Legs 0.6-1.4 u: a drift or glide that visibly goes somewhere. Flight weight 1.8 (round 8, 2026-10-28; was 1.5): the 3.5 s take-off (was 2.5 s) lengthened every Lively flight, whose own air time is 2-5 s, so fewer awake minutes held one (69 of 80 over 8 seeds x 10 min, against 76 with the take-off time-scaled back to 2.5 s) and the distinct behaviours a minute fell from 10.3 to 9.9. At 1.8: 75 of 80 and 10.1, one minute in 80 under 8 (2.1 adds nothing more)."
+        },
+        "hyper": {
+          "backToBack": 1,
+          "rests": false,
+          "restDwellScale": 0.1,
+          "scriptHoldScale": 0.25,
+          "flightWeight": 5,
+          "airSeconds": [
+            10,
+            20
+          ],
+          "hoverSeconds": [
+            0.3,
+            1
+          ],
+          "visitEverySeconds": [
+            45,
+            90
+          ],
+          "turnDegPerSecond": 150,
+          "walkDistance": [
+            0.8,
+            1.4
+          ],
+          "legDistance": [
+            1,
+            2
+          ],
+          "tempoBasis": "Energy film phase D (D-B, contract C5, 2026-10-26). Turn 150 deg/s: 90 deg in 0.6 s, quick but eased (Hyper r1's blockers were 50-60 deg pops in one frame). Walks 0.8-1.4 u, about 280-490 px, most of the 1.6 u walk room (Hyper r1 F4: a walk of about 50 px in 2 s). Legs 1.0-2.0 u, up to the flight bounds' 2.0 u width: Hyper r2 F6 still hovered in place about 11 s of 30.",
+          "flightDepth": [
+            -0.25,
+            0.25
+          ],
+          "flightDepthBasis": "Round 9 (depth; the jet-ready steer, 2026-10-28): a directed flight (the studio fly op with z) may go from 0.25 u away from the camera (far) to 0.25 u toward it (near), the whole of the landing area's depth (flight.landBounds.z), so the face-cam day's near/far excursion reads as size and overlap. Data per energy so jet mode widens it per energy without code; the landing area still bounds it."
+        },
+        "jet": {
+          "flightDepth": [
+            -0.8,
+            0.8
+          ]
+        }
+      },
+      "energyBasis": "Energy modes (the default life is too still, one animation every 30 seconds; one mode is really active, a new animation every five seconds, to show how far the state machine goes). The streamer picks the energy (companionPrefs.energy). Calm is empty: the card's own numbers, today (gaps 8-20 s, each waiting a whole 8 s stand loop, so a new behaviour every 20-40 s with long rests). Lively: about six times in seven the next behaviour follows at once (backToBack 0.85), otherwise one stand loop; standing three times as long between rests, and a rest lasts one rest loop (dwell a tenth); flights one and a half times as likely and short (2-5 s aloft, brief hovers); the draw avoids its last four behaviours (more variety a minute); a spot visit every 2-5 min."
+    },
+    "anchors": {
+      "bubble": {
+        "bone": "Head",
+        "offset": [
+          0,
+          0.2,
+          0
+        ],
+        "gap": 0.08,
+        "width": 0.8
+      },
+      "basis": "Thought bubble (the bubble shows above the dragon, always, and follows him: it tracks the head). The bubble rides the Head bone; the crown sits 0.2 of his standing height above it (the horns and brow); the bubble floats 0.08 of his on-screen height above the crown, and the dots cloud is 0.8 of his on-screen height wide (192 px at 240 px; the engine keeps 110 px for the dots and 260 px for words as the readable floor)."
+    },
+    "air": {
+      "version": 1,
+      "enabled": false,
+      "clips": {
+        "fast": "fly_fast",
+        "fallback": "fly_forward"
+      },
+      "rollCommand": {
+        "enabled": false,
+        "maxTurns": 1
+      },
+      "energies": {
+        "jet": {
+          "enabled": true,
+          "yaw": {
+            "maxRateDegPerSecond": 240,
+            "maxAccelDegPerSecond2": 720
+          },
+          "pitch": {
+            "maxRateDegPerSecond": 120,
+            "maxAccelDegPerSecond2": 360,
+            "maxClimbDeg": 60,
+            "maxDiveDeg": 60
+          },
+          "roll": {
+            "maxRateDegPerSecond": 360,
+            "maxAccelDegPerSecond2": 720
+          },
+          "rollCommand": {
+            "enabled": true,
+            "maxTurns": 1
+          }
+        }
+      }
+    },
+    "events": {
+      "queueLimit": 5,
+      "sets": {
+        "mention": {
+          "variants": [
+            "event_mention_peek",
+            "event_mention_double_take",
+            "event_mention_listen"
+          ],
+          "cooldownSeconds": 15,
+          "transitionSeconds": 0.25,
+          "entry": "immediate",
+          "expireSeconds": 10
+        },
+        "follow": {
+          "variants": [
+            "event_follow_curious_welcome",
+            "event_follow_find_newcomer",
+            "event_follow_shy_return"
+          ],
+          "cooldownSeconds": 30,
+          "transitionSeconds": 0.25,
+          "entry": "immediate",
+          "expireSeconds": 10
+        },
+        "sub_or_gift": {
+          "variants": [
+            "event_sub_or_gift_big_welcome",
+            "event_sub_or_gift_surprised_welcome",
+            "event_sub_or_gift_personal_thanks"
+          ],
+          "cooldownSeconds": 45,
+          "transitionSeconds": 0.25,
+          "entry": "immediate",
+          "expireSeconds": null
+        },
+        "raid": {
+          "variants": [
+            "event_raid_greet_the_room",
+            "event_raid_host_checks_back",
+            "event_raid_who_brought_everyone"
+          ],
+          "cooldownSeconds": 90,
+          "transitionSeconds": 0.25,
+          "entry": "immediate",
+          "expireSeconds": null
+        },
+        "cheer": {
+          "variants": [
+            "event_cheer_whats_up",
+            "event_cheer_find_the_cheer",
+            "event_cheer_share_the_moment"
+          ],
+          "cooldownSeconds": 30,
+          "transitionSeconds": 0.25,
+          "entry": "immediate",
+          "expireSeconds": null
+        }
+      }
+    },
+    "energy": {
+      "note": "What each energy is FOR on this body, in plain words the brain reads in its move registry (never a phrase to say). A line names only what the body declares to the stage: no flying words on a body the stage does not fly.",
+      "idle": "asleep or resting almost all the time, moves only now and then, holds a place the longest",
+      "calm": "settled and slow: long rests, short gentle moves, holds a place a long time",
+      "lively": "awake and playful: moves often, holds a place a little while",
+      "hyper": "restless and fast: flies often, holds a place only a few seconds"
+    }
+  }
+}

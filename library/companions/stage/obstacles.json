@@ -1,0 +1,10 @@
+{
+ "note": "The shared obstacle stage: three simple things on one straight lane. Any companion whose manifest has an `obstacles` key can run it (course.js). Every size and place is in COMPANION HEIGHTS (scale.height in its manifest), so the same stage fits a small fox and a tall girl. The lane starts where the companion stands and runs the way it faces; the set rises out of the floor for the run and sinks again after it.",
+ "obstacles": {
+  "hurdle": {"shape": "box", "at": 5.2, "size": [0.16, 0.55, 1.8], "color": "#d9a441", "note": "a low bar across the lane: jumped in stride. size: along the lane, height, across the lane"},
+  "box": {"shape": "box", "at": 11.6, "size": [0.8, 0.6, 0.8], "color": "#c8623a", "note": "the square box: jumped up on to, jumped off, and cleared in one on the way back"},
+  "gate": {"shape": "gate", "at": 17.8, "size": [0.14, 0.82, 1.6], "color": "#5fb7c9", "note": "a bar on two posts: run under. size: the bar's depth along the lane, the clear height under it, the gap between the posts"}
+ },
+ "route": [["over", "hurdle"], ["up", "box"], ["down", "box"], ["under", "gate"], ["stop", 23.4], ["about"], ["under", "gate"], ["over", "box"], ["over", "hurdle"], ["stop", 1.0], ["flourish"]],
+ "route_note": "a step is [action, obstacle name or a place on the lane]. The companion's manifest says which of its clips does each action (obstacles.actions); a step it has no clip for is left out, and an obstacle nothing uses stays under the floor."
+}

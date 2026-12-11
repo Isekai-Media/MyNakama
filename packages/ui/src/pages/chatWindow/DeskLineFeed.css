@@ -1,0 +1,4 @@
+.chat-window .desk-line-body { min-width: 0; flex: 1; }
+.chat-window .desk-line-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+.desk-moderation-feed { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.desk-moderation-feed > .chat-overlay-lines { flex: 1; height: auto; min-height: 0; }

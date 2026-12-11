@@ -1,0 +1,117 @@
+/* The desk window. Opaque, on the app's theme tokens only. Every selector starts at .chat-window,
+   so this sheet can never reach the OBS page, which never renders that class. */
+.chat-window {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-display);
+}
+
+.chat-window-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  background: var(--c-panel);
+  border-bottom: 1px solid var(--c-border);
+}
+.chat-window-name { font-size: 13px; font-weight: 600; }
+.chat-window-slots { display: flex; align-items: center; gap: 8px; }
+.chat-window-header:has([data-slot="drag"]) .chat-window-slots { flex: 1; }
+.chat-window-slots [data-slot="drag"] { display: flex; flex: 1; align-self: stretch; }
+.chat-window-drag { display: block; flex: 1; cursor: move; }
+.chat-window-content { flex: 1 1 0; min-height: 0; overflow: auto; }
+.chat-window-gear {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--c-muted);
+}
+.chat-window-gear:hover,
+.chat-window-gear:focus-visible { color: var(--c-text); background: var(--c-panel-2); }
+
+/* The feed: the OBS sheet's tokens and rows, without its fixed position, glass or text halo. */
+.chat-window .chat-window-feed.chat-overlay {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  --chat-padding: 16px;
+  --chat-text: var(--c-text);
+  --chat-accent: var(--c-accent);
+  --chat-mark-color: var(--c-muted);
+  --chat-text-shadow: none;
+  font-family: var(--font-display);
+}
+.chat-window .chat-window-feed.chat-overlay::before { display: none; }
+
+/* The strip: its share of the window from the saved block, its own edge on top. */
+.chat-window-strip {
+  flex: 0 0 var(--chat-window-strip-share, auto);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-panel);
+  border-top: 1px solid var(--c-border);
+}
+.chat-window-strip-edge {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 4px 12px;
+}
+.chat-window-strip-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chat-window-strip-empty { font-size: 13px; color: var(--c-muted); }
+.chat-window-voice-controls { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 12px; font-size: 12px; color: var(--c-muted); }
+.chat-window-voice-controls [role="alert"] { color: var(--c-warn); }
+
+/* The companion at a glance, under the header: one wrapping row, never over the feed. */
+.chat-window-status {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--c-muted);
+  border-bottom: 1px solid var(--c-border);
+}
+.chat-window-status [data-speaking="true"],
+.chat-window-status [data-state="running"] { color: var(--c-ok); }
+.chat-window-status [data-state="error"] { color: var(--c-err); }
+.chat-window-status [data-pending] { color: var(--c-accent); }
+
+/* Events and alerts, between the chat and the strip: at most its share of the window, scrolling inside it. */
+.chat-window-events {
+  --chat-window-events-share: 30%;
+  flex: 0 1 auto;
+  max-height: var(--chat-window-events-share);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--c-border);
+  font-size: 12px;
+}
+.chat-window-events-head { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 12px; color: var(--c-muted); }
+.chat-window-events-head [role="alert"] { color: var(--c-warn); }
+.chat-window-events-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 12px 4px; overflow-wrap: anywhere; }
+.chat-window-events .streamer-feed { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.chat-window-events .streamer-tile { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.chat-window-events .streamer-note { margin: 0; font-size: 11px; color: var(--c-muted); }
+.chat-window-events .streamer-test { margin-left: 6px; padding: 0 4px; border: 1px solid var(--c-border); border-radius: 4px; }

@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  node-pty: true
+  onnxruntime-node: false
+  protobufjs: false
+  sharp: false

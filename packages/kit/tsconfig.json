@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "node"]
+  },
+  "include": ["vitest.config.ts", "src/**/*.ts", "src/**/*.tsx", "gallery/**/*.ts", "gallery/**/*.tsx", "test/**/*.ts", "test/**/*.tsx"]
+}

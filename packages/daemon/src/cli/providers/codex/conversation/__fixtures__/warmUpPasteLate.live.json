@@ -1,0 +1,12 @@
+{
+  "about": "Codex 0.167.0 taking the On warm-up into its composer late (2026-11-30, the harness on Nakama 93228acb, case mic-reaches-brain, Brain codex gpt-6.1-sol low, the scratch daemon under CPU load). The frames are the session's own terminal, read from the daemon's read-only view and replayed through xterm at 120x24, ANSI stripped, trailing spaces trimmed; times are milliseconds after the empty composer. Codex paints nothing of a long paste until all of it is in, then one placeholder row with the exact count. The session refused at 5,091 ms with the paste whole in the composer: the fixed 5,000 ms budget had no room left for the 350 ms hold.",
+  "pasteChars": 20739,
+  "budgetMs": 5000,
+  "settleMs": 350,
+  "frames": [
+    { "atMs": 0, "screen": "› Ask Codex to do anything\n\n  GPT-6.1-Sol low · ← for agents                                                              ⚠ 2 warnings · f2 to view" },
+    { "atMs": 4940, "screen": "› [Pasted Content 20739 chars]\n\n  GPT-6.1-Sol low                                                                             ⚠ 2 warnings · f2 to view" }
+  ],
+  "refusedAtMs": 5091,
+  "refusal": "Codex did not take the message into its composer. It was not sent and will not be sent again; the conversation was ended."
+}

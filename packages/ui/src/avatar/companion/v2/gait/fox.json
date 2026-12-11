@@ -1,0 +1,54 @@
+{
+ "_about": "The stride lock's numbers for the fox (the authoring pipeline's Dark Fox), as it left them, not retuned, but for ground.stop 0 and the Nakama key at the end of ground (land: gait/table.ts; round 1; the dragon's floor of 0.04 left the fox 58 mm short of a locomote to x 0.4, the film's; with 0 the lab's nearest stop moment is taken, as the lab's controller.js does): cast = the walk stage's cast.json defaults (the Dark Fox's own); gaits.use old = the fox's own walk, trot and run, read from its clips at load (extract.ts); intoWalk and ground = the pipeline's stage numbers (body.turn.v6.intoWalk, body.ground), as the dragon's. Legs, contacts and the foot lock are turn/fox.json.",
+ "cast": {
+  "contact": {
+   "paceTolerance": 0.35
+  },
+  "gaits": {
+   "walk": {
+    "rate": 1
+   },
+   "run": {
+    "rate": 1
+   }
+  },
+  "turnRate": 1.4,
+  "fadeIn": 0.16,
+  "startHold": 0.35,
+  "fadeOut": 0.2,
+  "stopEase": 0.22,
+  "stopMinRate": 0.3,
+  "stopLead": 0.06,
+  "gaitFade": 0.28,
+  "runMinDist": 1.5,
+  "walkBeforeRun": 0.45,
+  "steerGain": 4,
+  "maxCurvature": 0.9,
+  "reTurnDeg": 70,
+  "changeAgree": 0.7
+ },
+ "gaits": {
+  "use": "old"
+ },
+ "intoWalk": {
+  "preDeg": 40,
+  "preLin": 0.6,
+  "carryDeg": 14,
+  "gestureFade": 0.08,
+  "startFit": {
+   "agreeWeighsM2": 1
+  }
+ },
+ "ground": {
+  "stop": 0,
+  "trotMinDist": 0.9,
+  "runMinDist": 1.5,
+  "turnBias": 0.02,
+  "pawNear": 0.06,
+  "faceWithinDeg": 4,
+  "settle": 0.5,
+  "slowest": 0.2,
+  "giveUp": 12,
+  "land": true
+ }
+}

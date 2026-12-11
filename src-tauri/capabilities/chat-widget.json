@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "chat-widget",
+  "description": "Nakama Chat reads the desk feed and can drag or close its own chromeless window.",
+  "windows": ["nakama-chat"],
+  "permissions": [
+    "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize", "core:window:allow-close", "allow-daemon-url", "allow-sign-moderation", "allow-panel-token"
+  ]
+}

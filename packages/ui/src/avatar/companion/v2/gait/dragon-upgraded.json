@@ -1,0 +1,19 @@
+{
+  "_about": "The stride lock's numbers for the upgraded dragon, the authoring pipeline's as it left them (its cast.json defaults, stage.json body.gaits, body.ground and body.turn.v6.intoWalk), not retuned. Legs, contacts and the foot lock are C1's (turn/dragon-upgraded.json). One difference: gaits.use is 'old' here ('v2' in the authoring pipeline) until the package gives walk_v2 and trot_v2 a road (ruling, 2026-12-07).",
+  "cast": {
+    "contact": { "paceTolerance": 0.35 },
+    "gaits": { "walk": { "rate": 1 }, "run": { "rate": 1 } },
+    "turnRate": 1.4,
+    "fadeIn": 0.16, "startHold": 0.35, "fadeOut": 0.2,
+    "stopEase": 0.22, "stopMinRate": 0.3, "stopLead": 0.06,
+    "gaitFade": 0.28, "runMinDist": 1.5, "walkBeforeRun": 0.45,
+    "steerGain": 4, "maxCurvature": 0.9, "reTurnDeg": 70,
+    "changeAgree": 0.7
+  },
+  "gaits": {
+    "use": "old",
+    "v2": { "clips": { "walk": "walk_v2", "trot": "trot_v2" }, "startOnLift": 0.5, "align": { "run": 0.11, "trot": 0.375 } }
+  },
+  "intoWalk": { "preDeg": 40, "preLin": 0.6, "carryDeg": 14, "gestureFade": 0.08, "startFit": { "agreeWeighsM2": 1 } },
+  "ground": { "stop": 0.04, "trotMinDist": 0.9, "runMinDist": 1.5, "turnBias": 0.02, "pawNear": 0.06, "faceWithinDeg": 4, "settle": 0.5, "slowest": 0.2, "giveUp": 12 }
+}

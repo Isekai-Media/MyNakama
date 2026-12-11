@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.blend binary
+*.blend1 binary
+*.glb binary
+*.hdr binary
+*.wav binary
+# Companion files are hashed by the companion package format: keep their bytes exact (2026-11-14).
+library/companions/**/*.json -text

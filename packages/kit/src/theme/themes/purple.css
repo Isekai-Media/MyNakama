@@ -1,0 +1,18 @@
+/* @theme purple | Purple | concept 03, Broadcast Desk: aubergine and lavender */
+[data-theme="purple"] {
+  --c-bg: #170e24;
+  --c-panel: #221532;
+  --c-panel-2: #2d1d41;
+  --c-border: #44305e;
+  --c-accent: #b197fc;
+  --c-accent-2: #f472b6;
+  --c-on-accent: #1b0f2b;
+  --c-ok: #4ade80;
+  --c-warn: #fbbf24;
+  --c-err: #fb7185;
+  --c-info: #7dd3fc;
+  --c-text: #f3ecff;
+  --c-muted: #ab99c6;
+  --c-shadow: rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}

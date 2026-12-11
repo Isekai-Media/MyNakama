@@ -1,0 +1,35 @@
+{
+  "name": "@nakama/daemon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch --conditions=nakama-source src/index.ts",
+    "start": "node dist/index.js",
+    "build": "node ../../scripts/build/clean-dist.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nakama/contracts": "workspace:*",
+    "@fastify/websocket": "^11.0.1",
+    "@xterm/xterm": "^5.5.0",
+    "fastify": "^5.0.0",
+    "gray-matter": "^4.0.3",
+    "node-pty": "^1.0.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0",
+    "which": "^5.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/which": "^3.0.4",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

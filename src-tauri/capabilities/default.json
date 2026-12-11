@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capabilities the Nakama main window needs.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default", "core:window:allow-hide", "opener:allow-open-url", "opener:allow-default-urls", "dialog:allow-open",
+    "allow-daemon-url", "allow-daemon-owner", "allow-list-monitors", "allow-open-stage-preview", "allow-open-chat-widget", "allow-sign-moderation", "allow-panel-token",
+    "allow-start-with-windows-get", "allow-start-with-windows-set"
+  ]
+}

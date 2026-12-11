@@ -1,0 +1,102 @@
+{
+  "_source": "Shapes from docs.streamer.bot/api/websocket/events (Twitch Cheer, ReSub; YouTube SuperChat, MemberMileStone; schema-generated examples, read 2026-11-19) and the pre-1.0 shapes in Streamerbot/client packages/client/src/ws/types/events/twitch.types.ts (TwitchCheer, TwitchSub). Every name and id is a placeholder; no real viewer.",
+  "twitchCheer": {
+    "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+    "event": { "source": "Twitch", "type": "Cheer" },
+    "data": {
+      "user": { "role": 1, "id": "000000011", "login": "placeholder_cheerer", "name": "PlaceholderCheerer", "type": "twitch" },
+      "messageId": "00000000-0000-4000-8000-000000000011",
+      "meta": {},
+      "anonymous": false,
+      "text": "Cheer100 your dragon made my whole week",
+      "emotes": [],
+      "parts": [{ "type": "cheer", "text": "Cheer100" }, { "type": "text", "text": " your dragon made my whole week" }],
+      "isReply": false,
+      "isInSharedChat": false,
+      "isSharedChatHost": false,
+      "isFromSharedChatGuest": false,
+      "createdAt": "2026-01-01T00:00:00.0000000Z",
+      "isTest": false,
+      "bits": 100,
+      "cheerEmotes": []
+    }
+  },
+  "twitchReSub": {
+    "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+    "event": { "source": "Twitch", "type": "ReSub" },
+    "data": {
+      "text": "eleven months and still here for the dragon",
+      "parts": null,
+      "user": { "role": 1, "id": "000000012", "login": "placeholder_resubber", "name": "PlaceholderResubber", "type": "twitch" },
+      "messageId": "00000000-0000-4000-8000-000000000012",
+      "systemMessage": null,
+      "isTest": false,
+      "broadcaster": { "id": "000000002", "login": "placeholder_channel", "name": "PlaceholderChannel", "type": "twitch" },
+      "createdAt": "2026-01-01T00:00:00.0000000Z",
+      "cumulativeMonths": 11,
+      "durationMonths": 1,
+      "streakMonths": 11,
+      "subTier": "1000",
+      "isPrime": false,
+      "isGift": false
+    }
+  },
+  "twitchSubLegacy": {
+    "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+    "event": { "source": "Twitch", "type": "Sub" },
+    "data": {
+      "subTier": 1000,
+      "emotes": [],
+      "badges": [],
+      "message": "first sub, hi dragon",
+      "userId": "000000013",
+      "userName": "placeholder_subber",
+      "displayName": "PlaceholderSubber",
+      "role": 1,
+      "isTest": false
+    }
+  },
+  "twitchCheerLegacy": {
+    "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+    "event": { "source": "Twitch", "type": "Cheer" },
+    "data": {
+      "msgId": "00000000-0000-4000-8000-000000000014",
+      "userId": "000000014",
+      "username": "placeholder_oldcheer",
+      "displayName": "PlaceholderOldCheer",
+      "message": "Cheer50 old build still cheers",
+      "bits": 50,
+      "hasBits": true,
+      "isTest": false
+    }
+  },
+  "youtubeSuperChat": {
+    "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+    "event": { "source": "YouTube", "type": "SuperChat" },
+    "data": {
+      "user": { "id": "UC000000000000000000015", "name": "Placeholder Superchatter", "isOwner": false, "isModerator": false, "isSponsor": false, "isVerified": false },
+      "eventId": "placeholder-event-15",
+      "publishedAt": "2026-01-01T00:00:00.0000000Z",
+      "isTest": false,
+      "message": "for the dragon's snack fund",
+      "currencyCode": "USD",
+      "microAmount": 5000000,
+      "decimalAmount": 5,
+      "amount": "$5.00",
+      "tier": 2
+    }
+  },
+  "youtubeMemberMileStone": {
+    "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+    "event": { "source": "YouTube", "type": "MemberMileStone" },
+    "data": {
+      "user": { "id": "UC000000000000000000016", "name": "Placeholder Member", "isOwner": false, "isModerator": false, "isSponsor": true, "isVerified": false },
+      "eventId": "placeholder-event-16",
+      "publishedAt": "2026-01-01T00:00:00.0000000Z",
+      "isTest": false,
+      "months": 6,
+      "levelName": "Hatchling",
+      "message": "half a year of dragon"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "timeStamp": "2026-01-01T00:00:00.0000000+00:00",
+  "event": {
+    "source": "Twitch",
+    "type": "ChatMessage"
+  },
+  "data": {
+    "user": {
+      "role": 4,
+      "badges": [
+        {
+          "name": "broadcaster",
+          "version": "1",
+          "imageUrl": "https://example.invalid/badge.png",
+          "info": ""
+        }
+      ],
+      "color": "#000000",
+      "subscribed": false,
+      "monthsSubscribed": 0,
+      "id": "000000001",
+      "login": "placeholder_viewer",
+      "name": "PlaceholderViewer",
+      "type": "twitch"
+    },
+    "messageId": "00000000-0000-4000-8000-000000000001",
+    "meta": {
+      "internal": false,
+      "firstMessage": false,
+      "firstMessageTimestamp": "2026-01-01T00:00:00.0000000Z",
+      "returningChatter": false,
+      "isHighlighted": false,
+      "isMe": false,
+      "isCustomReward": false,
+      "isInSharedChat": false,
+      "isSharedChatHost": false,
+      "isFromSharedChatGuest": false,
+      "createdAt": "2026-01-01T00:00:00.0000000Z",
+      "isTest": false
+    },
+    "anonymous": false,
+    "text": "placeholder chat line",
+    "emotes": [],
+    "parts": [
+      {
+        "type": "text",
+        "text": "placeholder chat line"
+      }
+    ],
+    "isReply": false,
+    "broadcaster": {
+      "id": "000000002",
+      "login": "placeholder_channel",
+      "name": "PlaceholderChannel",
+      "type": "twitch"
+    },
+    "isInSharedChat": false,
+    "isSharedChatHost": false,
+    "isFromSharedChatGuest": false,
+    "createdAt": "2026-01-01T00:00:00.0000000Z",
+    "isTest": false
+  }
+}

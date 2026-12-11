@@ -1,0 +1,19 @@
+/* @theme dark | Dark | the app's dark look today, by value (ui/src/styles/globals.css@8f73630), the default */
+:root,
+[data-theme="dark"] {
+  --c-bg: #0b0a14;
+  --c-panel: #14111f;
+  --c-panel-2: #1c1830;
+  --c-border: #2a2440;
+  --c-accent: #8b5cf6;
+  --c-accent-2: #ec4899;
+  --c-on-accent: #ffffff;
+  --c-ok: #34d399;
+  --c-warn: #fbbf24;
+  --c-err: #f87171;
+  --c-info: #60a5fa;
+  --c-text: #f4f2fb;
+  --c-muted: #9a93b5;
+  --c-shadow: rgb(0 0 0 / 0.1);
+  color-scheme: dark;
+}

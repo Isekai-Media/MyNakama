@@ -1,0 +1,1998 @@
+{
+ "manifest": 2,
+ "note": "The one file that loads this companion: the model, its skeleton family, every clip with its loop, speed and seam, which clip leads to which and with what fade, the alert reactions by event name, the idle cycle, the size, what it can and cannot do, where it holds things (sockets), its face (jaw, blink and mouth frames), how its head follows a target, and how it plays with the ball. Paths are relative to this folder. Written by tools/rig/new_companion.py; `clips` by the author script; `model` and `models` by tools/blender/lighten.py.",
+ "id": "fox",
+ "name": "Fox",
+ "kind": "fox",
+ "class": "ground animal",
+ "family": "ground-quadruped",
+ "skeleton": {
+  "family": "../family.json",
+  "root": "Root",
+  "joints": 33
+ },
+ "model": {
+  "file": "model/fox-16k-q-colour.glb",
+  "triangles": 15996,
+  "vertices": 7981,
+  "bytes": 843188,
+  "textures": "1024 colour only (JPEG)",
+  "lean": "normals and skin weights as 8-bit integers (KHR_mesh_quantization), colour map only, roughness 0.85",
+  "facing": "+z, y up (glTF)",
+  "fullDetail": {
+   "file": "model/darkfox.glb",
+   "triangles": 60000,
+   "vertices": 29983,
+   "bytes": 13279756
+  }
+ },
+ "models": [
+  {
+   "label": "60k",
+   "file": "model/darkfox.glb",
+   "triangles": 60000,
+   "vertices": 29983,
+   "bytes": 13279756,
+   "note": "the rig source, full detail"
+  },
+  {
+   "label": "16k full material",
+   "file": "model/darkfox-16k.glb",
+   "triangles": 15996,
+   "vertices": 7981,
+   "bytes": 1510544,
+   "texture": 1024,
+   "note": "as tools/blender/lighten.py wrote it: colour, roughness and normal maps, 32-bit vertex attributes"
+  },
+  {
+   "label": "16k lean",
+   "file": "model/fox-16k-q-colour.glb",
+   "triangles": 15996,
+   "vertices": 7981,
+   "bytes": 843188,
+   "texture": 1024,
+   "note": "the default: tools/lean-model.mjs --quant --colour (normals and skin weights as 8-bit, the colour map only)"
+  },
+  {
+   "label": "16k lean 512",
+   "file": "model/darkfox-16k-q-512-colour.glb",
+   "triangles": 15996,
+   "vertices": 7981,
+   "bytes": 717984,
+   "texture": 512,
+   "note": "the same with a 512 colour map"
+  }
+ ],
+ "rigSource": "rig/darkfox-rig.blend",
+ "scale": {
+  "unit": "metre",
+  "height": 0.5,
+  "length": 0.539,
+  "width": 0.298
+ },
+ "base": "stand",
+ "locomotion": {
+  "flight": false,
+  "walk": {
+   "clip": "walk",
+   "speed": 0.461
+  },
+  "run": {
+   "clip": "run",
+   "speed": 1.3445
+  },
+  "turn": {
+   "left": "turn_left",
+   "right": "turn_right",
+   "degrees": 90
+  },
+  "jump": {
+   "clip": "jump",
+   "height": 0.396
+  },
+  "pounce": {
+   "clip": "pounce",
+   "distance": 0.447,
+   "height": 0.073
+  },
+  "sprint": {
+   "clip": "sprint",
+   "speed": 2.4934
+  }
+ },
+ "cycle": {
+  "idle": "stand",
+  "fidgets": [
+   "look",
+   "head_tilt",
+   "tail_wag",
+   "shake",
+   "play_bow",
+   "spin"
+  ],
+  "rest": [
+   "sit",
+   "lie"
+  ],
+  "sleep": {
+   "loop": "sleep",
+   "enter": [
+    "stand_to_sit",
+    "sit_to_lie",
+    "lie_to_sleep"
+   ],
+   "leave": [
+    "wake",
+    "lie_to_sit",
+    "sit_to_stand"
+   ]
+  },
+  "tour": [
+   [
+    "stand",
+    1.5
+   ],
+   [
+    "look",
+    0
+   ],
+   [
+    "walk",
+    2,
+    35
+   ],
+   [
+    "run",
+    2.5,
+    55
+   ],
+   [
+    "sprint",
+    3,
+    115
+   ],
+   [
+    "skid",
+    0
+   ],
+   [
+    "about_left",
+    0
+   ],
+   [
+    "dash",
+    0
+   ],
+   [
+    "sprint",
+    1.6,
+    -115
+   ],
+   [
+    "hurdle",
+    0
+   ],
+   [
+    "stand",
+    0.6
+   ],
+   [
+    "jump",
+    0
+   ],
+   [
+    "backflip",
+    0
+   ],
+   [
+    "spin",
+    0
+   ],
+   [
+    "pounce",
+    0
+   ],
+   [
+    "play_bow",
+    0
+   ],
+   [
+    "zoomies",
+    0
+   ],
+   [
+    "shake",
+    0
+   ],
+   [
+    "roll",
+    0
+   ],
+   [
+    "leap",
+    0
+   ],
+   [
+    "jump_twist",
+    0
+   ],
+   [
+    "about_right",
+    0
+   ],
+   [
+    "turn_left",
+    0
+   ],
+   [
+    "head_tilt",
+    0
+   ],
+   [
+    "turn_right",
+    0
+   ],
+   [
+    "tail_wag",
+    0
+   ],
+   [
+    "stretch",
+    0
+   ],
+   [
+    "@course",
+    0
+   ],
+   [
+    "@ball",
+    0
+   ],
+   [
+    "sit",
+    2.5
+   ],
+   [
+    "lie",
+    2.5
+   ],
+   [
+    "sleep",
+    4
+   ],
+   [
+    "stand",
+    1
+   ]
+  ],
+  "tour_note": "a step is [clip, seconds to stay (0 for a one-shot), optional turn in degrees a second]; @course runs the obstacle course, @ball a round of ball play"
+ },
+ "transitions": {
+  "note": "A `transition` clip is the road between its `from` and `to` loops and is cut in on the seam. `blend` pairs crossfade straight into each other. `fade` is seconds: the default, or by the clip being started.",
+  "fade": {
+   "default": 0.15,
+   "stand": 0.25,
+   "walk": 0.2,
+   "run": 0.2,
+   "sprint": 0.18,
+   "hurdle": 0.1,
+   "box_up": 0.1,
+   "skid": 0.1,
+   "duck": 0.1
+  },
+  "blend": [
+   [
+    "stand",
+    "walk"
+   ],
+   [
+    "walk",
+    "run"
+   ],
+   [
+    "stand",
+    "run"
+   ],
+   [
+    "run",
+    "sprint"
+   ],
+   [
+    "stand",
+    "sprint"
+   ],
+   [
+    "walk",
+    "sprint"
+   ]
+  ],
+  "seamCut": true,
+  "easedFade": true,
+  "gaitsInStep": true
+ },
+ "alerts": {
+  "entry": {
+   "mode": "immediate",
+   "fade": 0.2,
+   "note": "an alert cuts into whatever is playing, at once; every reaction starts from the base pose and shows its first clear beat inside its first third of a second"
+  },
+  "return": {
+   "fade": 0.4,
+   "resume": [
+    "stand",
+    "walk",
+    "run"
+   ],
+   "note": "after a reaction the body goes back to the loop it left if that was a standing one; from a resting posture the alert has roused it and it stays standing"
+  },
+  "queue": 5,
+  "reactions": {
+   "follow": "event_follow",
+   "sub": "event_sub",
+   "raid": "event_raid",
+   "cheer": "event_cheer",
+   "mention": "event_mention"
+  },
+  "reactions_note": "event name -> this companion's own clip; the engine plays alerts.reactions[<event>] when that event arrives"
+ },
+ "lookAt": {
+  "joints": [
+   [
+    "Neck1",
+    0.25
+   ],
+   [
+    "Neck2",
+    0.3
+   ],
+   [
+    "Head",
+    0.45
+   ]
+  ],
+  "limits": {
+   "yaw": 55,
+   "up": 25,
+   "down": 30
+  },
+  "speed": 7,
+  "off": [
+   "sleep",
+   "lie_to_sleep",
+   "wake",
+   "pounce",
+   "ball_grab",
+   "ball_drop",
+   "ball_bat",
+   "ball_toss",
+   "stretch",
+   "roll",
+   "backflip",
+   "spin",
+   "shake",
+   "zoomies",
+   "event_sub",
+   "event_raid",
+   "hurdle",
+   "box_up",
+   "box_down",
+   "duck",
+   "leap"
+  ],
+  "note": "the head and neck turn toward a target on top of the clip; each joint takes its share of the turn; degrees; speed is how fast it catches up (per second); off: clips during which the head is left alone"
+ },
+ "face": {
+  "note": "the face is driven by two inputs: `loudness` 0..1 once a frame (speech: from TTS audio, or from the page's text bubble) and a blink timer. The jaw joint opens by jaw.open degrees at loudness 1; the mouth patch shows its `half` frame above speech.half and `open` above speech.open; the eye patches show `half` then `closed` in a blink. A patch is a copy of the model's own skin around `centre` (body axes, metres), `size` wide and high, drawn on top with one frame of the atlas.",
+  "blink": {
+   "every": [
+    2.2,
+    6.0
+   ],
+   "close": 0.06,
+   "hold": 0.05,
+   "open": 0.1,
+   "double": 0.15,
+   "note": "seconds; a blink comes at a random moment in `every`; `double` is the chance of a second one straight after"
+  },
+  "speech": {
+   "charsPerSecond": 14,
+   "pause": {
+    ",": 0.22,
+    ";": 0.3,
+    ":": 0.3,
+    ".": 0.42,
+    "!": 0.42,
+    "?": 0.42
+   },
+   "half": 0.14,
+   "open": 0.5,
+   "attack": 0.05,
+   "release": 0.11,
+   "note": "the text bubble: words appear at charsPerSecond; a vowel is loud, a consonant half, a space quiet, punctuation a pause (seconds) with the mouth shut"
+  },
+  "jaw": {
+   "joint": "Jaw",
+   "open": 18
+  },
+  "patches": {
+   "eye_L": {
+    "centre": [
+     0.05,
+     0.31,
+     0.205
+    ],
+    "size": [
+     0.072,
+     0.058
+    ],
+    "frames": {
+     "half": "eye_half",
+     "closed": "eye_closed"
+    }
+   },
+   "eye_R": {
+    "centre": [
+     -0.05,
+     0.31,
+     0.205
+    ],
+    "size": [
+     0.072,
+     0.058
+    ],
+    "mirror": true,
+    "frames": {
+     "half": "eye_half",
+     "closed": "eye_closed"
+    }
+   },
+   "mouth": {
+    "centre": [
+     0,
+     0.259,
+     0.262
+    ],
+    "size": [
+     0.04,
+     0.026
+    ],
+    "frames": {
+     "half": "mouth_half",
+     "open": "mouth_open",
+     "o": "mouth_o"
+    }
+   }
+  },
+  "atlas": {
+   "file": "face/face.png",
+   "cell": 128,
+   "frames": [
+    "eye_half",
+    "eye_closed",
+    "mouth_half",
+    "mouth_open",
+    "mouth_o"
+   ],
+   "made": "tools/rig/face_atlas.py",
+   "lid": [
+    149,
+    155,
+    196
+   ],
+   "lash": [
+    32,
+    34,
+    43
+   ]
+  }
+ },
+ "ball": {
+  "play": "fetch",
+  "dropAt": [
+   0.15,
+   0.9,
+   0.85
+  ],
+  "hurry": 1.15,
+  "approach": "sprint",
+  "pounce": "pounce",
+  "grab": "ball_grab",
+  "carry": "run",
+  "drop": "ball_drop",
+  "after": "tail_wag",
+  "note": "gallops the ball down, pounces on it, takes it in its mouth, trots it back. solo: with nobody to throw for it, it keeps the game going itself for `rounds` rounds: it tosses the ball instead of dropping it, and bats it once with a paw before it takes it",
+  "bat": "ball_bat",
+  "toss": "ball_toss",
+  "solo": true,
+  "rounds": 3
+ },
+ "bendTest": [
+  [
+   "rest",
+   []
+  ],
+  [
+   "head yaw 45",
+   [
+    [
+     "Head",
+     "y",
+     45
+    ]
+   ]
+  ],
+  [
+   "head down 35",
+   [
+    [
+     "Head",
+     "x",
+     35
+    ]
+   ]
+  ],
+  [
+   "neck yaw 40",
+   [
+    [
+     "Neck1",
+     "y",
+     20
+    ],
+    [
+     "Neck2",
+     "y",
+     20
+    ]
+   ]
+  ],
+  [
+   "spine yaw 30",
+   [
+    [
+     "Spine1",
+     "y",
+     15
+    ],
+    [
+     "Spine2",
+     "y",
+     15
+    ]
+   ]
+  ],
+  [
+   "spine arch 24",
+   [
+    [
+     "Spine1",
+     "x",
+     -12
+    ],
+    [
+     "Spine2",
+     "x",
+     -12
+    ]
+   ]
+  ],
+  [
+   "tail side 60",
+   [
+    [
+     "Tail1",
+     "y",
+     15
+    ],
+    [
+     "Tail2",
+     "y",
+     15
+    ],
+    [
+     "Tail3",
+     "y",
+     15
+    ],
+    [
+     "Tail4",
+     "y",
+     15
+    ]
+   ]
+  ],
+  [
+   "tail down 40",
+   [
+    [
+     "Tail1",
+     "x",
+     -20
+    ],
+    [
+     "Tail2",
+     "x",
+     -20
+    ]
+   ]
+  ],
+  [
+   "fore leg fwd 40",
+   [
+    [
+     "UpperArm_L",
+     "x",
+     -40
+    ]
+   ]
+  ],
+  [
+   "fore leg fold",
+   [
+    [
+     "UpperArm_L",
+     "x",
+     30
+    ],
+    [
+     "Forearm_L",
+     "x",
+     -70
+    ],
+    [
+     "FrontPaw_L",
+     "x",
+     40
+    ]
+   ]
+  ],
+  [
+   "hind leg back 35",
+   [
+    [
+     "Thigh_L",
+     "x",
+     35
+    ]
+   ]
+  ],
+  [
+   "hind leg fold",
+   [
+    [
+     "Thigh_L",
+     "x",
+     -35
+    ],
+    [
+     "Shin_L",
+     "x",
+     60
+    ],
+    [
+     "Hock_L",
+     "x",
+     -50
+    ]
+   ]
+  ],
+  [
+   "ears fwd 30 / out 25",
+   [
+    [
+     "Ear_L",
+     "x",
+     30
+    ],
+    [
+     "Ear_R",
+     "z",
+     25
+    ]
+   ]
+  ],
+  [
+   "jaw open 20",
+   [
+    [
+     "Jaw",
+     "x",
+     20
+    ]
+   ]
+  ]
+ ],
+ "sockets": {
+  "mouth": {
+   "joint": "Head",
+   "at": [
+    0,
+    0.256,
+    0.283
+   ],
+   "holdJaw": 16,
+   "note": "the ball's centre when it is carried in the mouth; holdJaw is how far the jaw stays open round it (degrees)"
+  },
+  "paw_L": {
+   "joint": "FrontPaw_L",
+   "at": [
+    0.06,
+    0.0,
+    0.172
+   ]
+  },
+  "paw_R": {
+   "joint": "FrontPaw_R",
+   "at": [
+    -0.06,
+    0.0,
+    0.172
+   ]
+  }
+ },
+ "obstacles": {
+  "stage": "stage/obstacles.json",
+  "actions": {
+   "run": "sprint",
+   "start": "dash",
+   "stop": "skid",
+   "about": "about_left",
+   "over": "hurdle",
+   "up": "box_up",
+   "down": "box_down",
+   "under": "duck",
+   "flourish": "backflip"
+  },
+  "clears": 0.75,
+  "note": "which of its clips does what on the shared obstacle stage (stage/obstacles.json, sizes in companion heights). `clears` is the tallest thing it jumps, in its own heights. The page lifts the body between take-off and landing ground over each clip's `air` frames."
+ },
+ "authored": "Blender 5.2.3 LTS, tools/blender/author_ground.py",
+ "clips": [
+  {
+   "name": "stand",
+   "frames": 77,
+   "loop": true,
+   "kind": "posture",
+   "travel": 0,
+   "note": "standing idle: the pose every move and alert starts and ends on",
+   "file": "clips/stand.glb",
+   "fps": 30
+  },
+  {
+   "name": "sit",
+   "frames": 77,
+   "loop": true,
+   "kind": "posture",
+   "travel": 0,
+   "file": "clips/sit.glb",
+   "fps": 30
+  },
+  {
+   "name": "lie",
+   "frames": 77,
+   "loop": true,
+   "kind": "posture",
+   "travel": 0,
+   "note": "lying awake, a sphinx",
+   "file": "clips/lie.glb",
+   "fps": 30
+  },
+  {
+   "name": "sleep",
+   "frames": 100,
+   "loop": true,
+   "kind": "posture",
+   "travel": 0,
+   "eyes": "closed",
+   "note": "asleep; eyes: closed tells the face to hold the closed-eye frame",
+   "file": "clips/sleep.glb",
+   "fps": 30
+  },
+  {
+   "name": "walk",
+   "frames": 12,
+   "loop": true,
+   "kind": "gait",
+   "beats": 2,
+   "travel": 0.461,
+   "note": "a quick four-beat walk",
+   "file": "clips/walk.glb",
+   "fps": 30
+  },
+  {
+   "name": "run",
+   "frames": 8,
+   "loop": true,
+   "kind": "gait",
+   "beats": 2,
+   "travel": 1.3445,
+   "note": "a trot",
+   "file": "clips/run.glb",
+   "fps": 30
+  },
+  {
+   "name": "sprint",
+   "frames": 8,
+   "loop": true,
+   "kind": "gait",
+   "beats": 2,
+   "travel": 2.4934,
+   "note": "a gallop: two flights a stride",
+   "file": "clips/sprint.glb",
+   "fps": 30
+  },
+  {
+   "name": "stand_to_sit",
+   "frames": 27,
+   "loop": false,
+   "kind": "transition",
+   "travel": 0,
+   "from": "stand",
+   "to": "sit",
+   "file": "clips/stand_to_sit.glb",
+   "fps": 30
+  },
+  {
+   "name": "sit_to_stand",
+   "frames": 24,
+   "loop": false,
+   "kind": "transition",
+   "travel": 0,
+   "from": "sit",
+   "to": "stand",
+   "file": "clips/sit_to_stand.glb",
+   "fps": 30
+  },
+  {
+   "name": "sit_to_lie",
+   "frames": 29,
+   "loop": false,
+   "kind": "transition",
+   "travel": 0,
+   "from": "sit",
+   "to": "lie",
+   "file": "clips/sit_to_lie.glb",
+   "fps": 30
+  },
+  {
+   "name": "lie_to_sit",
+   "frames": 27,
+   "loop": false,
+   "kind": "transition",
+   "travel": 0,
+   "from": "lie",
+   "to": "sit",
+   "file": "clips/lie_to_sit.glb",
+   "fps": 30
+  },
+  {
+   "name": "lie_to_sleep",
+   "frames": 51,
+   "loop": false,
+   "kind": "transition",
+   "travel": 0,
+   "from": "lie",
+   "to": "sleep",
+   "file": "clips/lie_to_sleep.glb",
+   "fps": 30
+  },
+  {
+   "name": "wake",
+   "frames": 60,
+   "loop": false,
+   "kind": "transition",
+   "travel": 0,
+   "from": "sleep",
+   "to": "lie",
+   "file": "clips/wake.glb",
+   "fps": 30
+  },
+  {
+   "name": "turn_left",
+   "frames": 22,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "turn": [
+    0,
+    0,
+    18.9752,
+    64.8876,
+    106.238,
+    141.6992,
+    171.1207,
+    194.4893,
+    211.9769,
+    223.5785,
+    229.3074,
+    229.1455,
+    222.762,
+    210.5058,
+    192.3669,
+    168.3438,
+    138.4298,
+    102.4793,
+    60.4744,
+    14.5719,
+    0,
+    0,
+    0
+   ],
+   "turns": 90,
+   "note": "a quarter turn on the spot; turn is degrees a second, one value a frame",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/turn_left.glb",
+   "fps": 30
+  },
+  {
+   "name": "turn_right",
+   "frames": 22,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "turn": [
+    0,
+    0,
+    -18.9752,
+    -64.8876,
+    -106.238,
+    -141.6992,
+    -171.1207,
+    -194.4893,
+    -211.9769,
+    -223.5785,
+    -229.3074,
+    -229.1455,
+    -222.762,
+    -210.5058,
+    -192.3669,
+    -168.3438,
+    -138.4298,
+    -102.4793,
+    -60.4744,
+    -14.5719,
+    0,
+    0,
+    0
+   ],
+   "turns": -90,
+   "mirrorOf": "turn_left",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/turn_right.glb",
+   "fps": 30
+  },
+  {
+   "name": "jump",
+   "frames": 40,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "apex": 0.396,
+   "note": "a high jump on the spot; the clip carries the height",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/jump.glb",
+   "fps": 30
+  },
+  {
+   "name": "jump_twist",
+   "frames": 40,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "apex": 0.396,
+   "turn": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    114.2,
+    323.37,
+    503.68,
+    655.15,
+    777.76,
+    871.53,
+    936.44,
+    972.5,
+    979.71,
+    958.08,
+    907.59,
+    828.25,
+    720.06,
+    583.02,
+    417.13,
+    222.39,
+    29.15,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": 360,
+   "note": "the high jump with a full turn in the air",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/jump_twist.glb",
+   "fps": 30
+  },
+  {
+   "name": "backflip",
+   "frames": 30,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "apex": 0.31,
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/backflip.glb",
+   "fps": 30
+  },
+  {
+   "name": "pounce",
+   "frames": 44,
+   "loop": false,
+   "kind": "move",
+   "travel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.2781,
+    0.9876,
+    1.5436,
+    1.908,
+    2.1189,
+    2.1381,
+    2.0038,
+    1.6779,
+    1.1985,
+    0.5274,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "apex": 0.073,
+   "note": "a leap forward of about 0.45 units; travel is units a second, one value a frame",
+   "from": "stand",
+   "to": "stand",
+   "distance": 0.447,
+   "file": "clips/pounce.glb",
+   "fps": 30
+  },
+  {
+   "name": "leap",
+   "frames": 30,
+   "loop": false,
+   "kind": "move",
+   "travel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1.1338,
+    2.0615,
+    2.7831,
+    3.2984,
+    3.6077,
+    3.7108,
+    3.6077,
+    3.2984,
+    2.7831,
+    2.0615,
+    1.1338,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "apex": 0.146,
+   "distance": 0.99,
+   "note": "a long flat leap",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/leap.glb",
+   "fps": 30
+  },
+  {
+   "name": "roll",
+   "frames": 30,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "apex": 0.293,
+   "note": "a barrel roll in the air: right round its own long axis",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/roll.glb",
+   "fps": 30
+  },
+  {
+   "name": "play_bow",
+   "frames": 36,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "note": "a playful crouch: chest down, rump up, two barks",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/play_bow.glb",
+   "fps": 30
+  },
+  {
+   "name": "shake",
+   "frames": 30,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/shake.glb",
+   "fps": 30
+  },
+  {
+   "name": "stretch",
+   "frames": 69,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "note": "a play bow and a yawn",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/stretch.glb",
+   "fps": 30
+  },
+  {
+   "name": "tail_wag",
+   "frames": 46,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/tail_wag.glb",
+   "fps": 30
+  },
+  {
+   "name": "head_tilt",
+   "frames": 50,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/head_tilt.glb",
+   "fps": 30
+  },
+  {
+   "name": "look",
+   "frames": 64,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "note": "looks left, then right",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/look.glb",
+   "fps": 30
+  },
+  {
+   "name": "dash",
+   "frames": 10,
+   "loop": false,
+   "kind": "move",
+   "travel": [
+    0,
+    0,
+    0,
+    0,
+    0.042,
+    0.3371,
+    0.8228,
+    1.3903,
+    1.9305,
+    2.3345,
+    2.4934
+   ],
+   "note": "off the mark: from a stand into the gallop",
+   "from": "stand",
+   "to": "sprint",
+   "file": "clips/dash.glb",
+   "fps": 30
+  },
+  {
+   "name": "skid",
+   "frames": 18,
+   "loop": false,
+   "kind": "move",
+   "travel": [
+    2.4934,
+    2.4332,
+    2.2685,
+    2.0231,
+    1.7207,
+    1.385,
+    1.0398,
+    0.7088,
+    0.4159,
+    0.1847,
+    0.039,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "all four brakes on: from the gallop to a stand",
+   "from": "sprint",
+   "to": "stand",
+   "file": "clips/skid.glb",
+   "fps": 30
+  },
+  {
+   "name": "about_left",
+   "frames": 20,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "turn": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    60.64,
+    437.7,
+    754.1,
+    943.95,
+    1007.23,
+    943.95,
+    754.1,
+    437.7,
+    60.64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": 180,
+   "apex": 0.086,
+   "note": "about face in one hop; the turn is made in the air",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/about_left.glb",
+   "fps": 30
+  },
+  {
+   "name": "about_right",
+   "frames": 20,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "turn": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -60.64,
+    -437.7,
+    -754.1,
+    -943.95,
+    -1007.23,
+    -943.95,
+    -754.1,
+    -437.7,
+    -60.64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": -180,
+   "apex": 0.086,
+   "mirrorOf": "about_left",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/about_right.glb",
+   "fps": 30
+  },
+  {
+   "name": "spin",
+   "frames": 34,
+   "loop": false,
+   "kind": "move",
+   "travel": 0,
+   "turn": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    78.72,
+    558.89,
+    936.73,
+    1125.66,
+    1125.66,
+    936.73,
+    558.89,
+    78.72,
+    0,
+    0,
+    0,
+    78.72,
+    558.89,
+    936.73,
+    1125.66,
+    1125.66,
+    936.73,
+    558.89,
+    78.72,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": 360,
+   "note": "chases its tail: a full turn in two hops",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/spin.glb",
+   "fps": 30
+  },
+  {
+   "name": "zoomies",
+   "frames": 56,
+   "loop": false,
+   "kind": "move",
+   "travel": [
+    0,
+    0,
+    0,
+    0.0108,
+    0.3371,
+    0.9613,
+    1.6706,
+    2.2522,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4179,
+    2.2138,
+    1.9151,
+    1.5555,
+    1.1688,
+    0.7889,
+    0.4496,
+    0.1847,
+    0.028,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    0,
+    4.35,
+    34.16,
+    66.76,
+    97.73,
+    127.08,
+    154.79,
+    180.87,
+    205.32,
+    228.14,
+    249.33,
+    268.89,
+    286.82,
+    303.12,
+    317.79,
+    330.83,
+    342.24,
+    352.02,
+    360.17,
+    366.69,
+    371.58,
+    374.84,
+    376.47,
+    376.47,
+    374.84,
+    371.58,
+    366.69,
+    360.17,
+    352.02,
+    342.24,
+    330.83,
+    317.79,
+    303.12,
+    286.82,
+    268.89,
+    249.33,
+    228.14,
+    205.32,
+    180.87,
+    154.79,
+    127.08,
+    97.73,
+    66.76,
+    34.16,
+    4.35,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": 360,
+   "note": "a full tight circle at a gallop and a skid",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/zoomies.glb",
+   "fps": 30
+  },
+  {
+   "name": "event_follow",
+   "frames": 44,
+   "loop": false,
+   "kind": "event",
+   "travel": 0,
+   "apex": 0.146,
+   "from": "stand",
+   "to": "stand",
+   "turn": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    251.54,
+    689.71,
+    1030.5,
+    1273.93,
+    1419.98,
+    1468.67,
+    1419.98,
+    1273.93,
+    1030.5,
+    689.71,
+    251.54,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": 360,
+   "note": "a yip, a twirl in the air, a play bow",
+   "file": "clips/event_follow.glb",
+   "fps": 30
+  },
+  {
+   "name": "event_sub",
+   "frames": 64,
+   "loop": false,
+   "kind": "event",
+   "travel": 0,
+   "from": "stand",
+   "to": "stand",
+   "apex": 0.293,
+   "note": "a barrel roll in the air, two bounces",
+   "file": "clips/event_sub.glb",
+   "fps": 30
+  },
+  {
+   "name": "event_raid",
+   "frames": 84,
+   "loop": false,
+   "kind": "event",
+   "travel": 0,
+   "apex": 0.31,
+   "from": "stand",
+   "to": "stand",
+   "turn": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    275.2,
+    774.4,
+    1196.8,
+    1542.4,
+    1811.2,
+    2003.2,
+    2118.4,
+    2156.8,
+    2118.4,
+    2003.2,
+    1811.2,
+    1542.4,
+    1196.8,
+    774.4,
+    275.2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "turns": 720,
+   "note": "a war dance, a leap spinning twice round, a howl",
+   "file": "clips/event_raid.glb",
+   "fps": 30
+  },
+  {
+   "name": "event_cheer",
+   "frames": 50,
+   "loop": false,
+   "kind": "event",
+   "travel": 0,
+   "apex": 0.103,
+   "from": "stand",
+   "to": "stand",
+   "note": "happy feet and two pronks",
+   "file": "clips/event_cheer.glb",
+   "fps": 30
+  },
+  {
+   "name": "event_mention",
+   "frames": 28,
+   "loop": false,
+   "kind": "event",
+   "travel": 0,
+   "note": "its name was said in chat: the head whips round, a yip, a paw comes up",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/event_mention.glb",
+   "fps": 30
+  },
+  {
+   "name": "ball_grab",
+   "frames": 35,
+   "loop": false,
+   "kind": "prop",
+   "travel": 0,
+   "prop": {
+    "frame": 13,
+    "do": "grab",
+    "socket": "mouth",
+    "at": [
+     0.0102,
+     0.0374,
+     0.2393
+    ]
+   },
+   "note": "takes the ball in its mouth from the ground just ahead; prop.at is where the mouth is on that frame (body axes, from the standing spot)",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/ball_grab.glb",
+   "fps": 30
+  },
+  {
+   "name": "ball_drop",
+   "frames": 34,
+   "loop": false,
+   "kind": "prop",
+   "travel": 0,
+   "prop": {
+    "frame": 12,
+    "do": "release",
+    "socket": "mouth",
+    "at": [
+     0.0096,
+     0.0575,
+     0.2532
+    ]
+   },
+   "note": "lets the ball fall from its mouth",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/ball_drop.glb",
+   "fps": 30
+  },
+  {
+   "name": "ball_bat",
+   "frames": 26,
+   "loop": false,
+   "kind": "prop",
+   "travel": 0,
+   "prop": {
+    "frame": 10,
+    "do": "hit",
+    "socket": "paw_R",
+    "speed": 2.2,
+    "elevation": 20,
+    "direction": [
+     0.3,
+     0,
+     1
+    ],
+    "reach": 0.16,
+    "at": [
+     -0.0428,
+     0.0331,
+     0.2503
+    ]
+   },
+   "note": "bats the ball away with a fore paw",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/ball_bat.glb",
+   "fps": 30
+  },
+  {
+   "name": "ball_toss",
+   "frames": 30,
+   "loop": false,
+   "kind": "prop",
+   "travel": 0,
+   "prop": {
+    "frame": 13,
+    "do": "release",
+    "socket": "mouth",
+    "speed": 2.6,
+    "elevation": 60,
+    "at": [
+     0.0065,
+     0.4043,
+     0.2331
+    ]
+   },
+   "note": "tosses the ball up and ahead from its mouth",
+   "from": "stand",
+   "to": "stand",
+   "file": "clips/ball_toss.glb",
+   "fps": 30
+  },
+  {
+   "name": "hurdle",
+   "frames": 22,
+   "loop": false,
+   "kind": "obstacle",
+   "travel": [
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934
+   ],
+   "air": [
+    3,
+    19
+   ],
+   "apex": 0.404,
+   "note": "over an obstacle in stride; air: the frames it is off the ground",
+   "from": "sprint",
+   "to": "sprint",
+   "file": "clips/hurdle.glb",
+   "fps": 30
+  },
+  {
+   "name": "box_up",
+   "frames": 22,
+   "loop": false,
+   "kind": "obstacle",
+   "travel": [
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.2341,
+    1.6157,
+    0.8777,
+    0.2593,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "air": [
+    3,
+    14
+   ],
+   "apex": 0.12,
+   "note": "out of the gallop up on to an obstacle; the page adds the height",
+   "from": "sprint",
+   "to": "stand",
+   "file": "clips/box_up.glb",
+   "fps": 30
+  },
+  {
+   "name": "box_down",
+   "frames": 18,
+   "loop": false,
+   "kind": "obstacle",
+   "travel": [
+    0,
+    0,
+    0,
+    0,
+    0.3896,
+    1.2467,
+    2.1038,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934
+   ],
+   "air": [
+    5,
+    13
+   ],
+   "apex": 0.052,
+   "note": "off an edge and away at a gallop; the page takes the height off",
+   "from": "stand",
+   "to": "sprint",
+   "file": "clips/box_down.glb",
+   "fps": 30
+  },
+  {
+   "name": "duck",
+   "frames": 16,
+   "loop": false,
+   "kind": "obstacle",
+   "travel": [
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934,
+    2.4934
+   ],
+   "low": [
+    4,
+    12
+   ],
+   "note": "under an obstacle in stride: two flat strides; low: the frames it is at its lowest",
+   "from": "sprint",
+   "to": "sprint",
+   "file": "clips/duck.glb",
+   "fps": 30
+  }
+ ]
+}

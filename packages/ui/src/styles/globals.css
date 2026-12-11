@@ -1,0 +1,49 @@
+@import "tailwindcss";
+/* The Nakama kit owns every design token: the scales, the colour roles and the themes (dark, light, purple).
+   The app re-themes by setting data-theme on <html> (lib/theme.ts); dark is the default. */
+@import "@nakama/kit/tokens.css";
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-display);
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Shared scrollbars, including xterm's viewport. Do not set the standard
+   properties in Chromium/WebKit: they override the custom pseudo-elements. */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--c-muted);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--c-accent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-muted) transparent;
+  }
+  *:hover {
+    scrollbar-color: var(--c-accent) transparent;
+  }
+}

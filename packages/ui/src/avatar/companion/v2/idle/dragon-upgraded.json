@@ -1,0 +1,124 @@
+{
+  "_about": "The dragon's life on Idle, as data (2026-12-06). Ported, not redesigned: `layer` is the authoring pipeline's stage.json `life` and `idle` its `mind.life.idle`, both verbatim. `postures` names the loop each posture stands in (the authoring pipeline reads them from its cast config: clips.stand and clips.rest). A new companion gets its own file beside this one and one line in table.ts.",
+  "from": "the authoring pipeline's stage.json: life and mind.life.idle",
+  "postures": {
+    "stand": "stand",
+    "sit": "sit",
+    "lie": "lie"
+  },
+  "layer": {
+    "_about": "LAYER 1 OF LIFE: always alive, with no clip (life.js). It runs under what the life director hands the body (Idle energy today) and is the same for every companion; a joint a companion does not have switches its part off. breath: seconds = one breath; chest = how much the chest joint swells (a share of its size); neckDeg = how far the neck lifts with it. shift: every = seconds between leaning its weight to the other side, taken over `seconds`; mm = how far the body goes sideways, sink = how much lower it settles (a share of mm), rollDeg = how far it rolls; the foot lock holds the paws where they are, so only standing. tail: a wave of swayDeg down the joints, `seconds` long, each joint `lag` behind the one before; a flick of flickDeg every flickEvery seconds. gaze: what the head and neck follow, each for `dwell` seconds, by weights: viewer = whoever watches, wander = a spot it has noticed, follow = something drifting by (once across in followSeconds), rest = nothing (the clip's own head); window = where those are, in body heights (across each way, up from the floor, ahead of it). speech: how the jaw works while the speaking flag is set (hz = syllables a second, loud = least and most loudness, 0..1). ease = seconds to come in and go out. Blinks (the manifest's face.blink) and the swing of tail, wings and neck (its springs) are the kit's own. This dragon has no ear joints (its horns are bone) and its eyes are painted patches: the look is the head and neck.",
+    "seed": 4242,
+    "ease": 0.6,
+    "breath": {
+      "joint": "Spine2",
+      "neck": "Neck1",
+      "seconds": [3.4, 4.4],
+      "chest": 0.022,
+      "neckDeg": 0.9
+    },
+    "shift": {
+      "joint": "Root",
+      "every": [8, 18],
+      "seconds": 1.9,
+      "mm": 9,
+      "sink": 0.25,
+      "rollDeg": 0.8,
+      "ease": 0.3,
+      "holdLiftMm": 12,
+      "_holdLiftMm": "While it stands and leans, a paw counts as on the ground up to this far over its stand height (the lock's own 4.5 mm let the front left paw go 6 times in 10 minutes: 5.5 mm of creep). Absent or 0: the lock's own tolerance. Never used in a walk or a turn."
+    },
+    "tail": {
+      "joints": ["Tail1", "Tail2", "Tail3", "Tail4"],
+      "swayDeg": 2.4,
+      "seconds": 5.5,
+      "lag": 0.55,
+      "flickEvery": [7, 20],
+      "flickDeg": 8,
+      "flickSeconds": 0.55
+    },
+    "gaze": {
+      "dwell": [2.5, 7],
+      "weights": {
+        "viewer": 3,
+        "wander": 4,
+        "follow": 2,
+        "rest": 2
+      },
+      "window": {
+        "across": 2.2,
+        "up": [0.3, 2.2],
+        "ahead": 3
+      },
+      "followSeconds": [5, 9]
+    },
+    "speech": {
+      "hz": 5.5,
+      "loud": [0.12, 0.9]
+    }
+  },
+  "idle": {
+    "seed": 606,
+    "fidgetEvery": [16, 38],
+    "gagEvery": [150, 320],
+    "gagFirst": [50, 110],
+    "gap": [3, 7],
+    "noRepeat": 4,
+    "afterGag": 12,
+    "afterPosture": 8,
+    "attend": 1.5,
+    "afterSpeech": [3, 6],
+    "otherPosture": 0.5,
+    "posture": {
+      "stay": [70, 170],
+      "weights": {
+        "stand": 5,
+        "sit": 3,
+        "lie": 1
+      }
+    },
+    "fidgets": [
+      {"id":"ear-radar","hub":"stand","clips":["idle_ear_radar"]},
+      {"id":"ear-flick","hub":"stand","clips":["idle_ear_flick"]},
+      {"id":"curious-perk","hub":"stand","clips":["idle_curious_perk"]},
+      {"id":"lazy-sway","hub":"stand","clips":["idle_lazy_sway"]},
+      {"id":"tail-curl","hub":"stand","clips":["idle_tail_curl"]},
+      {"id":"weight-shift","hub":"stand","clips":["idle_weight_shift"]},
+      {"id":"paw-check","hub":"stand","clips":["idle_paw_check"]},
+      {"id":"look-up","hub":"stand","clips":["idle_look_up"]},
+      {"id":"air-sniff","hub":"stand","clips":["idle_air_sniff"]},
+      {"id":"look-round","hub":"stand","clips":["look"]},
+      {"id":"head-tilt","hub":"stand","clips":["head_tilt"]},
+      {"id":"ground-sniff","hub":"stand","clips":["sniff"]},
+      {"id":"sit-look-back","hub":"sit","clips":["sit_look_back"]},
+      {"id":"sit-wag","hub":"sit","clips":["sit_wag"]},
+      {"id":"groom","hub":"sit","clips":["groom"]},
+      {"id":"scratch","hub":"sit","clips":["scratch"]},
+      {"id":"chin-rest","hub":"lie","clips":["lie_chin_rest"]},
+      {"id":"knead","hub":"lie","clips":["lie_knead"]},
+      {"id":"horn-twitch","hub":"lie","clips":["lie_horn_twitch"]},
+      {"id":"head-lift","hub":"lie","clips":["lie_head_lift"]},
+      {"id":"long-stretch","hub":"lie","clips":["lie_long_stretch_v2"]},
+      {"id":"wing-stretch","hub":"lie","clips":["lie_wing_stretch_v2"]}
+    ],
+    "gags": [
+      {"id":"nods-off","hub":"stand","clips":["idle_doze_nod","mood_surprised"],"w":2},
+      {"id":"the-sneeze","hub":"stand","clips":["idle_air_sniff","sneeze","shake"],"w":2},
+      {"id":"tail-chase","hub":"stand","clips":["spin","idle_tail_curl"],"w":2},
+      {"id":"saw-something","hub":"stand","clips":["stalk_crouch","head_tilt"],"w":1.5},
+      {"id":"big-yawn","hub":"stand","clips":["yawn","stretch"]},
+      {"id":"little-hop","hub":"stand","clips":["hop","look"]},
+      {"id":"on-hind-legs","hub":"stand","clips":["rear_up"]},
+      {"id":"waves-at-you","hub":"stand","clips":["paw_wave"]},
+      {"id":"buried-treasure","hub":"stand","clips":["dig","sniff"]},
+      {"id":"play-bow","hub":"stand","clips":["play_bow","idle_tippy_paws"],"w":0.7},
+      {"id":"sits-pretty","hub":"sit","clips":["beg"]},
+      {"id":"gives-paw","hub":"sit","clips":["give_paw"]},
+      {"id":"belly-up","hub":"lie","clips":["roll_over"],"w":1.5},
+      {"id":"hind-legs-wobble","hub":"stand","clips":["rear_up_wobble"],"w":1.5},
+      {"id":"fire-cough","hub":"stand","clips":["fire_cough_v2"],"w":1.5},
+      {"id":"proud-hiccup","hub":"stand","clips":["proud_hiccup_v4"],"w":1.5,"blink":[3.28]},
+      {"id":"tail-tease","hub":"stand","clips":["tail_tease"],"w":1.5}
+    ]
+  }
+}

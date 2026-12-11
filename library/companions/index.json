@@ -1,0 +1,13 @@
+{
+ "note": "Every companion the picker lists, one folder each: companions/<family>/<companion>/companion.json. Written by scripts/companion/import-companion.mjs from a companion source; never edited by hand.",
+ "companions": [
+  {
+   "name": "Fox",
+   "path": "ground-quadruped/fox"
+  },
+  {
+   "name": "Dragon",
+   "path": "winged-quadruped/dragon"
+  }
+ ]
+}
