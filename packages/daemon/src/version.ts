@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-export const DAEMON_VERSION = '0.1.0';
+export const DAEMON_VERSION = '0.1.1';
 
 /** Only the desktop bundler writes this adjacent stamp. Source/dev runs remain explicitly dev. */
 export function readBuildCommit(read = () => readFileSync(new URL('./build-commit.json', import.meta.url), 'utf8')): string {
