@@ -1,7 +1,7 @@
 # Nakama — build notes for contributors
 
 How Nakama is put together, the two mechanisms that are easy to break, and the release
-checklist. To clone, build and run it: the [README](./README.md). A layer map: [ARCHITECTURE.md](./ARCHITECTURE.md). Setup notes: [`docs/engine/SETUP.md`](./docs/engine/SETUP.md). One page per pillar (brain,
+checklist. To clone, build and run it: [CONTRIBUTING.md § Build from source](./CONTRIBUTING.md#build-from-source). A layer map: [ARCHITECTURE.md](./ARCHITECTURE.md). Setup notes: [`docs/engine/SETUP.md`](./docs/engine/SETUP.md). One page per pillar (brain,
 memory, chat and stream, voice, engine, animation, world, app): [`docs/README.md`](./docs/README.md).
 (The original v0.1 build spec this file replaced is in git history.)
 
@@ -24,7 +24,7 @@ ToS.
 - **`packages/contracts`** — the typed shapes the daemon, the panel and the shell share.
 - **`src-tauri`** — the Tauri desktop shell; the installer (NSIS, and the MSI) bundles the daemon
   (`scripts/build/bundle-daemon.mjs`). See § The Windows installer.
-- **Building it:** one command, `pnpm build:release`, from the repo root. The README says what it needs
+- **Building it:** one command, `pnpm build:release`, from the repo root. CONTRIBUTING.md § Build from source says what it needs
   and where the exe lands.
 - **Each CLI role runs the way its provider allows** (`packages/daemon/src/cli/providers/roleTransport.ts`):
   Claude and Codex hold the conversation role as one long session; Claude's other roles run in a PTY

@@ -1,7 +1,5 @@
 # Security
 
-> **Draft.** This page is a draft, waiting for the maintainer's read before it is public.
-
 Nakama runs on your PC, drives an AI command-line tool you are signed in to, and (for
 streamers) reads chat written by strangers. A security problem in it could let someone
 else see or change things on your PC, your stream or your accounts. So security problems
