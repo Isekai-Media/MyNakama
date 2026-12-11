@@ -1,8 +1,5 @@
 # Installing Nakama on Windows
 
-> **Draft.** These steps are a draft, waiting for the maintainer's read before they are
-> public.
-
 This guide takes you from the download to meeting your companion. It takes a few
 clicks, and you never need to be an administrator.
 
@@ -20,11 +17,26 @@ The full list is in the [README](../README.md#what-your-pc-needs).
 
 ## 1. Download
 
-Download the installer, a file named like `Nakama_0.1.0_x64-setup.exe` (the number is
-the version).
+Open the [latest release](https://github.com/Isekai-Media/MyNakama/releases/latest) and,
+under **Assets**, download the setup file: the one whose name ends in `-setup.exe`. The
+first release's file is `Nakama_0.1.0_x64-setup.exe`; the number is the version, and it
+changes with each release.
 
 Your browser may say the file is not commonly downloaded. That is because Nakama is
 new and small. Choose **Keep**.
+
+### Check the download (optional, recommended)
+
+Each release also has a file named `SHA256SUMS.txt`, with one line per file: its SHA-256
+fingerprint, then its name. Download it from the same release, then in PowerShell, in
+the folder that holds the setup file, run:
+
+```powershell
+Get-FileHash .\<the setup file's name> -Algorithm SHA256
+```
+
+The `Hash` it prints must match the line for that file name in `SHA256SUMS.txt` (case
+does not matter). If it does not match, delete the file and do not run it.
 
 ## 2. Run the installer
 
@@ -44,7 +56,13 @@ To carry on:
 
 1. Click **More info**. The window now shows the app's name and "Publisher: Unknown
    publisher".
-2. Click **Run anyway**.
+2. Check that the file name shown matches the one you downloaded from the
+   [Releases page](https://github.com/Isekai-Media/MyNakama/releases). If it does not,
+   click **Don't run** and delete the file.
+3. Click **Run anyway**.
+
+If there is no **Run anyway** button, a policy on your PC blocks unsigned apps, and
+Nakama cannot be installed there yet.
 
 You only see this when you run the installer.
 
