@@ -55,5 +55,11 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
-        run: pnpm test
+      # The same tests as `pnpm test`, split so one package's failure doesn't stop the others:
+      # every package runs to the end (--no-bail), and the tool tests run even if a package failed.
+      - name: Test packages
+        run: pnpm -r --no-bail test
+
+      - name: Test tools
+        if: ${{ !cancelled() }}
+        run: pnpm test:node
