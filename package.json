@@ -4,7 +4,7 @@
   "private": true,
   "description": "AI co-hosts for your stream — desktop app",
   "license": "AGPL-3.0-only",
-  "packageManager": "pnpm@11.13.0",
+  "packageManager": "pnpm@11.13.1",
   "engines": {
     "node": ">=24.15"
   },

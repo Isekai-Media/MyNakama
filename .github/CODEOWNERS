@@ -1,0 +1,5 @@
+# Every change is reviewed by the maintainer.
+* @Isekai-Rudy
+
+# Workflows and repository settings files: always the maintainer.
+/.github/ @Isekai-Rudy
