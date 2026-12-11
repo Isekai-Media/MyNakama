@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { payloadDir } from './build-release.mjs';
 import { installerEnv, remapFlags, runInstallerBuild, tauriArgs } from './build-installer.mjs';
 
@@ -124,4 +125,16 @@ test('the fence still holds: a payload that is a file, not a folder, stops the b
   const tauri = fakeTauri(s);
   assert.throws(() => runInstallerBuild({ repoRoot: s.repoRoot, env: {}, home: 'C:\\Users\\x', argv: [], spawn: tauri.spawn, out: quiet }), /refus/i);
   assert.equal(tauri.calls.length, 0);
+});
+
+// build.rs copies the bundle resources beside the app when cargo's build-dir layout puts tauri-build's own copy
+// one folder too deep; its list must be the bundle.resources map of tauri.conf.json, entry for entry.
+test('build.rs copies exactly the folders tauri.conf.json bundles as resources', () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const conf = JSON.parse(readFileSync(join(root, 'src-tauri', 'tauri.conf.json'), 'utf8'));
+  const buildRs = readFileSync(join(root, 'src-tauri', 'build.rs'), 'utf8');
+  const list = /const RESOURCE_DIRS: &\[\(&str, &str\)\] = &\[([^\]]*)\];/.exec(buildRs)?.[1];
+  assert.ok(list, 'build.rs declares RESOURCE_DIRS');
+  const fromBuildRs = Object.fromEntries([...list.matchAll(/\("([^"]+)",\s*"([^"]+)"\)/g)].map((m) => [m[1], m[2]]));
+  assert.deepEqual(fromBuildRs, conf.bundle.resources);
 });
