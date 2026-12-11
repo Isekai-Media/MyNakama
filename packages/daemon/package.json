@@ -22,7 +22,7 @@
     "pino": "^9.5.0",
     "pino-pretty": "^11.3.0",
     "which": "^5.0.0",
-    "ws": "^8.18.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",
