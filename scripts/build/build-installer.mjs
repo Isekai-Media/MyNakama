@@ -7,7 +7,8 @@
 //   2. runs `tauri build`, with Rust's dependency source paths remapped to neutral names (`cargo`, `nakama`)
 //      for this build only, since Rust embeds them in its panic messages;
 //   3. checks the payload equals build/desktop file for file, and exits 1 with the list if not.
-// The installer's own copy is made from the payload before step 3, so a red parity means do not ship it.
+// The installer packs bundle.resources from build/desktop itself; the payload is the copy beside the built app
+// (src-tauri/build.rs places it), and a red parity means that build is not this commit: do not ship it.
 import { spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';

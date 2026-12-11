@@ -59,11 +59,13 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # A pinned toolchain: a new Rust or Cargo release can't change what a release builds. 1.100.1 has Cargo's current
+      # build-dir layout, which src-tauri/build.rs handles. Move it on purpose, in its own pull request.
       - name: Set up Rust
         shell: pwsh
         run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustup default stable
+          rustup toolchain install 1.100.1 --profile minimal --no-self-update
+          rustup default 1.100.1
           rustc -vV
 
       # Only this step sees the signing key.
