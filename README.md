@@ -1,7 +1,7 @@
 # MyNakama
 
 MyNakama is the home of **Nakama 仲間**, a free desktop companion for Windows: a dragon or a fox that lives on your
-screen, talks with you through the AI command-line tool you already use, and remembers you on your own PC. It is for
+screen, talks with you through Claude Code, Codex CLI or Grok CLI (more are planned), and remembers you on your own PC. It is for
 anyone who wants a small living companion on their desktop, and for streamers who want a co-host that reads chat,
 reacts to alerts and sits in their OBS scene.
 
@@ -43,7 +43,7 @@ Coming soon. There is no Mac build yet.
 |---|---|
 | **Windows** | Windows 10 or 11, 64-bit. Nakama is tested on Windows 11. |
 | **WebView2** | Microsoft's WebView2 runtime. Windows 11 has it; on Windows 10, the installer fetches it once. |
-| **A brain** | One AI CLI, installed and signed in: [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview), [Codex CLI](https://github.com/openai/codex) or [Grok CLI](https://docs.x.ai/build/overview). Nakama brings no AI of its own and asks for no API key: without a CLI, the companion still appears, but it cannot talk. |
+| **A brain** | One of these AI CLIs, installed and signed in: [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview), [Codex CLI](https://github.com/openai/codex) or [Grok CLI](https://docs.x.ai/build/overview) (more are planned). Nakama brings no AI of its own and asks for no API key: without a CLI, the companion still appears, but it cannot talk. |
 | **Disk** | About 300 MB for the app. The optional voice downloads about 1.2 GB and uses about 1.7 GB. |
 | **Memory** | About 1 GB for the app on its own. The voice adds about 1.7 GB while it runs. |
 | **Graphics** | Any graphics chip that can draw WebGL, built-in chips included. |
@@ -63,7 +63,7 @@ to your companion, and everything you chose can be changed in **Settings**. Each
 
 - **A companion that feels alive.** A dragon or a Dark Fox that wanders, rests, naps, and steps aside when a game or
   video goes fullscreen.
-- **Bring your own brain.** It thinks with the AI CLI you already have and are signed in to. No account with us, no
+- **Bring your own brain.** It thinks with Claude Code, Codex CLI or Grok CLI (more are planned), whichever you have and are signed in to. No account with us, no
   API key, no subscription to Nakama, and no telemetry.
 - **Talk out loud, if you want.** One button installs a local voice and local hearing, with 19 built-in voices,
   running on your own CPU. No voice? It talks in a speech bubble.
