@@ -67,3 +67,14 @@ AGENT.md
 
 # The agent brief is local to each machine and stays out of the public repo (2026-12-09)
 /CLAUDE.md
+
+# Local data that must never be committed (CI's "No local data" step checks the same patterns)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*-wal
+*-shm
+*.har
+test-results/
+playwright-report/

@@ -1,0 +1,59 @@
+# Every pull request and every push to main runs the same checks on Windows, where Nakama ships.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only token: CI never writes to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same pull request or branch cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Personal app data must never reach the repository: databases, logs, test reports, HAR captures
+      # or anything under a .nakama folder. Runs first, before any dependency is installed.
+      - name: No local data
+        shell: pwsh
+        run: |
+          $pattern = '(\.(db|sqlite|sqlite3|db-journal|log|har)$)|(-(wal|shm)$)|((^|/)\.nakama(-role-notes)?/)|((^|/)(test-results|playwright-report|coverage)/)'
+          $found = git ls-files | Where-Object { $_ -match $pattern }
+          if ($found) {
+            Write-Output "These tracked files look like local data. Remove them from the commit:"
+            $found | ForEach-Object { Write-Output "  $_" }
+            exit 1
+          }
+          Write-Output "No local data in the tracked files."
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
