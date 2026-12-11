@@ -151,6 +151,32 @@ async function realOrResolved(p: string): Promise<string> {
   return realpath(p).catch(() => resolve(p));
 }
 
+/** A path that starts with two slashes: a UNC network path on Windows. */
+const UNC_PATH = /^[\\/]{2}/;
+
+/** The real form of each env folder, by its value. The env does not change within a process, so each value is resolved
+ *  once; a folder on an offline share would otherwise stall every validation, the daemon's start included. */
+const envRealForms = new Map<string, Promise<string>>();
+
+/** An env folder's real form: a UNC value as given (its as-given compare is exact, and resolving it waits on the
+ *  network), a folder that does not exist as given, any other its real path. */
+function envRealForm(value: string): Promise<string> {
+  let real = envRealForms.get(value);
+  if (!real) {
+    real = UNC_PATH.test(value) ? Promise.resolve(value) : realpath(value).catch(() => value);
+    envRealForms.set(value, real);
+  }
+  return real;
+}
+
+/** The folders these env keys name, each as given and as its real path, so an 8.3 short name or a link in the env
+ *  still matches a root judged on its real (long) path. */
+async function envFolders(env: RootContext['env'], keys: readonly string[]): Promise<string[]> {
+  const given = keys.map((k) => env[k]).filter((v): v is string => Boolean(v));
+  const real = await Promise.all(given.map(envRealForm));
+  return [...new Set([...given, ...real])];
+}
+
 /** May this folder be the knowledge root? Every refusal names its reason; a refused folder is never written into. */
 export async function validateRoot(input: string, ctx: RootContext): Promise<RootCheck> {
   const paths = ctx.platform === 'win32' ? win32 : posix;
@@ -170,7 +196,7 @@ export async function validateRoot(input: string, ctx: RootContext): Promise<Roo
   const same = (a: string, b: string) => fold(paths.resolve(a)) === fold(paths.resolve(b));
   const within = (parent: string, child: string) => same(parent, child) || isInside(fold(paths.resolve(parent)), fold(paths.resolve(child)));
   const driveRoot = ctx.platform === 'win32' ? /^[a-z]:\\?$/i.test(root) : root === '/';
-  const systemRoots = ctx.platform === 'win32' ? WINDOWS_SYSTEM_ENV.map((k) => ctx.env[k]).filter((v): v is string => Boolean(v)) : [...POSIX_SYSTEM_DIRS];
+  const systemRoots = ctx.platform === 'win32' ? await envFolders(ctx.env, WINDOWS_SYSTEM_ENV) : [...POSIX_SYSTEM_DIRS];
   if (driveRoot || systemRoots.some((s) => within(s, root))) return refuse(path, 'system_folder', 'a system folder or a drive root cannot hold the knowledge folder', { root });
 
   // The data dir's own knowledge folder is the one place inside it a root may be.
@@ -200,7 +226,7 @@ export async function validateRoot(input: string, ctx: RootContext): Promise<Roo
 
   const flags: RootFlag[] = [];
   if (drive === 'removable') flags.push('removable');
-  if (CLOUD_ENV.map((k) => ctx.env[k]).some((c) => c && within(c, root))) flags.push('cloud');
+  if ((await envFolders(ctx.env, CLOUD_ENV)).some((c) => within(c, root))) flags.push('cloud');
   return { ok: true, path, root, marked, flags };
 }
 

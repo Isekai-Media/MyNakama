@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { realpathSync } from 'node:fs';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -16,7 +17,7 @@ describe.skipIf(process.platform !== 'win32')('Windows PATH/PATHEXT delegation',
   let first: string;
   let second: string;
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), 'nakama-resolver-'));
+    root = realpathSync.native(await mkdtemp(join(tmpdir(), 'nakama-resolver-')));
     first = join(root, 'first tools');
     second = join(root, 'second tools');
     await mkdir(first);
