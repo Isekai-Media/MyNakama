@@ -24,13 +24,21 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { logger } from '../../../../core/logger.js';
-import { pasteLandBudgetMs } from '../../conversation/session.js';
+import { SCREEN_POLL_MS, pasteLandBudgetMs } from '../../conversation/session.js';
 import { CANARY_EXCEPTION, CANARY_PROMPT, CodexConversationSession } from './session.js';
 import { EXEC_REFUSAL } from './safety.js';
 import { SAFETY_REFUSED_AT_START, SAFETY_STOPPED_TURN } from '../../conversation/refusal.js';
 import { NESTED, collaboration, exec, fn, functions, measured } from './__fixtures__/surface.js';
 import type { ConversationRecord } from './rollout.js';
 import type { ConversationTerminal } from '../../conversation/terminal.js';
+
+/** The session's polls wait on `node:timers/promises`, which fake timers do not reach. Routed through the global
+ *  `setTimeout`, looked up at each call, they wait on the fake clock while a test has one installed and on the real
+ *  clock everywhere else. */
+vi.mock('node:timers/promises', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('node:timers/promises')>()),
+  setTimeout: <T>(ms?: number, value?: T): Promise<T> => new Promise((resolve) => { globalThis.setTimeout(() => resolve(value as T), ms); }),
+}));
 
 const format = { openMarker: '🎤 Reply:', closeMarker: '🎤 End', skipMarker: '🎤 Skip' };
 const IDLE = '› Ask Codex to do anything\n\n  gpt-6-astra low';
@@ -977,13 +985,27 @@ describe('a long paste gets the time it needs to land (the composer refusal on m
     return head + 'a quiet rule for the dragon. '.repeat(1000).slice(0, live.pasteChars - [...head].length);
   };
 
+  /** Runs the fake clock on until this promise settles, within WAIT's bound. */
+  const settled = async <T>(promise: Promise<T>): Promise<T> => {
+    let done = false;
+    const out = promise.finally(() => { done = true; });
+    out.catch(() => undefined); // the caller reads the rejection from `out`; it is not unhandled while the clock runs
+    await until(() => done);
+    return out;
+  };
+  /** Starts the session on a fake clock: its start, the deadline, the settle, the composer's frames and every poll
+   *  run on it, so "just before the deadline" is exactly that on a machine of any speed. */
+  const startOnFakeClock = async (f: { start: () => Promise<void> }) => { vi.useFakeTimers(); await settled(f.start()); };
+  afterEach(() => { vi.useRealTimers(); });
+
   it('RED: the captured late paste is entered, not refused: the budget grows with the paste', async () => {
     const text = warmUp();
     expect([...text]).toHaveLength(live.pasteChars);
     // The capture, at a fifth of its time: the base budget, the settle and the moment the placeholder painted.
     const scale = 1 / 5, [during, landed] = live.frames;
-    const f = await fixture({ pasteMs: live.settleMs * scale, pasteLandMs: live.budgetMs * scale });
-    await f.start();
+    const baseMs = live.budgetMs * scale, settleMs = live.settleMs * scale;
+    const f = await fixture({ pasteMs: settleMs, pasteLandMs: baseMs });
+    await startOnFakeClock(f);
     const rows = [started(), receipt(text), answer('🎤 Reply: Good evening. 🎤 End'), complete()];
     const entered: string[] = [];
     f.terminal.write.mockImplementation((data: string) => {
@@ -995,36 +1017,55 @@ describe('a long paste gets the time it needs to land (the composer refusal on m
       f.screen.text = during!.screen;
       setTimeout(() => { f.screen.text = landed!.screen; }, landed!.atMs * scale);
     });
-    await f.session.submit(text);
+    const sent = f.session.submit(text).then(() => undefined, (error: Error) => error);
+    // The placeholder paints just inside the base budget and is first read at its end: a budget that did not grow
+    // with the paste refuses it there.
+    await vi.advanceTimersByTimeAsync(baseMs);
+    expect(f.errors).toEqual([]);
+    await vi.advanceTimersByTimeAsync(settleMs + SCREEN_POLL_MS);
     expect(entered).toEqual([landed!.screen]); // one Enter, pressed on the whole paste
+    expect(await settled(sent)).toBeUndefined();
     await vi.waitFor(() => expect(f.replies).toEqual(['🎤 Reply: Good evening. 🎤 End']), WAIT);
     expect(f.errors).toEqual([]);
   });
 
   it('RED: a paste seen whole just before the deadline gets its full settle, even past the deadline', async () => {
-    const f = await fixture({ compose: [[250, 'whole']], pasteMs: 200, pasteLandMs: 300 });
-    await f.start();
+    // The start's canary lands at once; the line under test shows whole at 250 ms.
+    const compose: Array<[number, string]> = [[0, 'whole']];
+    const f = await fixture({ compose, pasteMs: 200, pasteLandMs: 300 });
+    await startOnFakeClock(f);
+    compose[0] = [250, 'whole'];
     f.screen.atEnter.length = 0;
-    await f.send('Hello', [started(), receipt('Hello'), answer('🎤 Reply: Hi! 🎤 End'), complete()]);
+    const sent = f.send('Hello', [started(), receipt('Hello'), answer('🎤 Reply: Hi! 🎤 End'), complete()]).then(() => undefined, (error: Error) => error);
+    // The deadline is 303 ms; the paste shows whole at 250 ms, and its 200 ms settle runs to 450 ms.
+    const deadlineMs = pasteLandBudgetMs('Hello', 300), settledMs = 250 + 200;
+    await vi.advanceTimersByTimeAsync(deadlineMs + SCREEN_POLL_MS);
+    expect(f.screen.atEnter).toEqual([]); // past the deadline, still settling: no Enter yet, and no refusal
+    expect(f.errors).toEqual([]);
+    await vi.advanceTimersByTimeAsync(settledMs - deadlineMs); // to the settle's end, plus one poll
     expect(f.screen.atEnter).toEqual([held('Hello')]);
+    expect(await settled(sent)).toBeUndefined();
     await vi.waitFor(() => expect(f.replies).toEqual(['🎤 Reply: Hi! 🎤 End']), WAIT);
     expect(f.errors).toEqual([]);
   });
 
   it('past the deadline the wait is bounded: a frame that changes there is refused, unentered', async () => {
     const f = await fixture({ pasteMs: 300, pasteLandMs: 300 });
-    await f.start();
-    // From here the paste shows whole at 250 ms (inside the 303 ms budget), and its frame changes at 400 ms.
+    await startOnFakeClock(f);
+    // From here the paste shows whole at 250 ms (inside the 303 ms budget), and its frame changes at 400 ms, before
+    // its 300 ms settle would end at 550 ms.
     const entered: string[] = [];
     f.terminal.write.mockImplementation((data: string) => {
       if (data === '\r') { entered.push(f.screen.text); return; }
       setTimeout(() => { f.screen.text = held('Hello'); }, 250);
       setTimeout(() => { f.screen.text = held('Hello') + '\n  ⚠ 1 warning'; }, 400);
     });
-    await expect(f.session.submit('Hello')).rejects.toThrow(live.refusal);
+    const sent = f.session.submit('Hello').then(() => undefined, (error: Error) => error);
+    await vi.advanceTimersByTimeAsync(400 + SCREEN_POLL_MS);
     expect(entered).toEqual([]);
     expect(f.errors).toHaveLength(1);
     expect(f.errors[0]).toContain(live.refusal);
+    expect(await settled(sent)).toMatchObject({ message: expect.stringContaining(live.refusal) });
   });
 
   it('the budget: the base for a short line, about three times the measured need for the warm-up, a minute at most', () => {

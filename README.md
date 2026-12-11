@@ -5,7 +5,6 @@ screen, talks with you through Claude Code, Codex CLI or Grok CLI (more are plan
 anyone who wants a small living companion on their desktop, and for streamers who want a co-host that reads chat,
 reacts to alerts and sits in their OBS scene.
 
-<!-- demo -->
 
 **Version 0.x, Windows only for now. Mac is coming soon.** This is an early release: expect bugs, and please
 [report them](#something-wrong).
