@@ -28,6 +28,15 @@ Not covered by this file:
 
 Attribution: "Nakama companion and world art by Isekai Rudy, CC BY-NC-ND 4.0".
 
+Additional condition from the generator's terms: these assets may not be used
+to train AI models. "These assets" are the fox and the dragon (the first two
+paths above), whose base meshes were generated with xAI Grok (image-to-GLB,
+through the xAI API). Source: the provider's Terms of Service - Enterprise,
+Last Updated October 27, 2026, section "Rights in Input and Output". This is a
+separate notice beside the license: it is not part of the CC BY-NC-ND 4.0
+legal code below, which is unchanged. Each of the two folders has a
+PROVENANCE.md with the details.
+
 =======================================================================
 
 Attribution-NonCommercial-NoDerivatives 4.0 International
