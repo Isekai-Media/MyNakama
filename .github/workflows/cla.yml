@@ -1,0 +1,178 @@
+# Every outside contributor agrees to CLA.md before their pull request can be merged.
+#
+# Fork safety: this workflow runs with the base repository's token (pull_request_target, issue_comment), so it never
+# checks out, builds or runs anything from the pull request. It reads the pull request only through the GitHub API,
+# and its one step is a pinned script defined here, on the default branch.
+#
+# The agreement record is signatures.json on the `cla-signatures` branch: one entry per contributor, with their GitHub
+# account (login and numeric id), the date, the pull request and comment, and the version of CLA.md they agreed to.
+name: CLA
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  cla:
+    # The pull request check is `cla`; a run started by a comment only records the agreement, as `cla-record`.
+    name: ${{ github.event_name == 'issue_comment' && 'cla-record' || 'cla' }}
+    # A comment runs this only when it is on a pull request and carries the agreement sentence.
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request && contains(github.event.comment.body, 'I agree to the Nakama Contributor Licence Agreement'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the agreement record on the cla-signatures branch
+      actions: write # re-run the pull request's check once an agreement is recorded
+      pull-requests: write # the comment that asks for the agreement
+    steps:
+      - name: Check the agreement
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const SENTENCE = 'I agree to the Nakama Contributor Licence Agreement';
+            const SIGNS = /^\s*I agree to the Nakama Contributor Licence Agreement\.?\s*$/;
+            const BRANCH = 'cla-signatures';
+            const FILE = 'signatures.json';
+            const MARKER = '<!-- nakama-cla-check -->';
+            // Maintainers are not asked. Bots (GitHub Apps such as Dependabot) are not asked either.
+            const MAINTAINERS = new Set(['Isekai-Rudy']);
+
+            const { owner, repo } = context.repo;
+            const isBot = (user) => user.type === 'Bot' || user.login.endsWith('[bot]');
+            const exempt = (user) => isBot(user) || MAINTAINERS.has(user.login);
+            const { data: repository } = await github.rest.repos.get({ owner, repo });
+            const claUrl = `https://github.com/${owner}/${repo}/blob/${repository.default_branch}/CLA.md`;
+
+            const number = context.payload.pull_request?.number ?? context.payload.issue.number;
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            if (pr.state !== 'open') return core.info(`#${number} is not open.`);
+
+            // Who must agree: the pull request's author and the author of every commit in it. A commit whose author
+            // email is not linked to a GitHub account can't be matched to an agreement, so it holds the check.
+            const needed = new Map();
+            let unlinked = 0;
+            const need = (user) => { if (!exempt(user)) needed.set(user.id, user.login); };
+            need(pr.user);
+            const commits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: number, per_page: 100 });
+            for (const commit of commits) {
+              if (commit.author) need(commit.author);
+              else unlinked += 1;
+            }
+
+            async function readRecord() {
+              try {
+                const { data } = await github.rest.repos.getContent({ owner, repo, path: FILE, ref: BRANCH });
+                return { sha: data.sha, signatures: JSON.parse(Buffer.from(data.content, 'base64').toString('utf8')).signatures };
+              } catch (error) {
+                if (error.status === 404) return { sha: undefined, signatures: [] };
+                throw error;
+              }
+            }
+
+            // The record branch has no history in common with the code: it is created empty on the first agreement.
+            async function ensureRecordBranch() {
+              try { await github.rest.git.getRef({ owner, repo, ref: `heads/${BRANCH}` }); return; }
+              catch (error) { if (error.status !== 404) throw error; }
+              const readme = 'Contributor Licence Agreement records, written by .github/workflows/cla.yml. Do not edit by hand.\n';
+              const { data: tree } = await github.rest.git.createTree({ owner, repo, tree: [{ path: 'README.md', mode: '100644', type: 'blob', content: readme }] });
+              const { data: commit } = await github.rest.git.createCommit({ owner, repo, message: 'Start the CLA record', tree: tree.sha, parents: [] });
+              try { await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${BRANCH}`, sha: commit.sha }); }
+              catch (error) { if (error.status !== 422) throw error; } // another run created it first
+            }
+
+            // A comment records an agreement only from someone this pull request needs one from.
+            let recorded = false;
+            if (context.eventName === 'issue_comment') {
+              const comment = context.payload.comment;
+              if (!SIGNS.test(comment.body)) return core.info('The comment is not the agreement sentence on its own.');
+              if (!needed.has(comment.user.id)) return core.info(`${comment.user.login} is not asked to agree on #${number}.`);
+              const { data: cla } = await github.rest.repos.getContent({ owner, repo, path: 'CLA.md', ref: repository.default_branch });
+              await ensureRecordBranch();
+              for (let attempt = 1; ; attempt += 1) {
+                const record = await readRecord();
+                if (record.signatures.some((s) => s.id === comment.user.id)) break;
+                record.signatures.push({
+                  login: comment.user.login,
+                  id: comment.user.id,
+                  date: comment.created_at,
+                  pullRequest: number,
+                  comment: comment.html_url,
+                  claVersion: cla.sha,
+                });
+                try {
+                  await github.rest.repos.createOrUpdateFileContents({
+                    owner, repo, branch: BRANCH, path: FILE, sha: record.sha,
+                    message: `CLA: ${comment.user.login} agrees (#${number})`,
+                    content: Buffer.from(JSON.stringify({ signatures: record.signatures }, null, 2) + '\n').toString('base64'),
+                  });
+                  core.info(`Recorded the agreement of ${comment.user.login}.`);
+                  recorded = true;
+                  break;
+                } catch (error) {
+                  // Another agreement was written at the same moment: read the record again and retry.
+                  if (![409, 422].includes(error.status) || attempt === 5) throw error;
+                  await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+                }
+              }
+            }
+
+            const agreed = new Set((await readRecord()).signatures.map((s) => s.id));
+            const missing = [...needed].filter(([id]) => !agreed.has(id)).map(([, login]) => login);
+            const ok = missing.length === 0 && unlinked === 0;
+
+            // One comment per pull request, updated in place. It is left alone when nobody needs to agree.
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number, per_page: 100 });
+            const mine = comments.find((c) => c.user?.login === 'github-actions[bot]' && c.body?.includes(MARKER));
+            let body;
+            if (ok) {
+              if (!mine) return done();
+              body = `${MARKER}\nEvery contributor to this pull request has agreed to the [Contributor Licence Agreement](${claUrl}). Thank you!`;
+            } else {
+              const lines = [MARKER, 'Thank you for your contribution!', ''];
+              if (missing.length) {
+                lines.push(
+                  `Before it can be merged, ${missing.map((login) => `@${login}`).join(', ')} need${missing.length === 1 ? 's' : ''} to agree to the [Contributor Licence Agreement](${claUrl}). Read it, then post this sentence as a comment on its own:`,
+                  '', '```', SENTENCE, '```', '',
+                  'Your agreement is recorded with your GitHub account, the date and the version of the agreement, and covers your future pull requests too.',
+                );
+              }
+              if (unlinked) {
+                lines.push('', `${unlinked} commit${unlinked === 1 ? ' has an author' : 's have authors'} whose email isn't linked to a GitHub account, so the agreement can't be checked. Add that email to your GitHub account (Settings → Emails), or recommit with an email that is on it.`);
+              }
+              body = lines.join('\n');
+            }
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: number, body });
+            await done();
+
+            // The `cla` check is this job on the pull request. A comment run can't change it, so once an agreement is
+            // recorded and nobody else is missing, the latest `cla` run for the head commit runs again and passes.
+            async function done() {
+              if (context.eventName === 'pull_request_target') {
+                if (!ok) core.setFailed(missing.length ? `Waiting for ${missing.join(', ')} to agree to the CLA.` : 'A commit author has no linked GitHub account.');
+                return;
+              }
+              if (!recorded || !ok) return;
+              const { data: run } = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: context.runId });
+              for (let attempt = 1; attempt <= 20; attempt += 1) {
+                const { data } = await github.rest.actions.listWorkflowRuns({ owner, repo, workflow_id: run.workflow_id, event: 'pull_request_target', head_sha: pr.head.sha, per_page: 1 });
+                const latest = data.workflow_runs[0];
+                if (!latest) return core.info('No check run to repeat for this commit.');
+                if (latest.status === 'completed') {
+                  if (latest.conclusion !== 'success') await github.rest.actions.reRunWorkflow({ owner, repo, run_id: latest.id });
+                  return;
+                }
+                await new Promise((resolve) => setTimeout(resolve, 6000)); // the check is still running: wait for it
+              }
+              core.warning('The check was still running after two minutes; push again or re-run it to refresh it.');
+            }

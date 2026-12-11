@@ -125,13 +125,24 @@ databases, logs, test reports and `.nakama` paths, but it can't spot everything.
 ## Your contribution and its licence
 
 Nakama's code is under the [GNU Affero General Public License v3.0 only](./LICENSE) (AGPL-3.0-only). Every
-contributor agrees to the [Contributor Licence Agreement](./CLA.md) (it applies now, and is under legal review). On your first
-pull request, a bot asks you to sign it; a pull request is merged only once it is signed. In short:
+contributor agrees to the [Contributor Licence Agreement](./CLA.md) (it applies now, and is under legal review). In short:
 
 - you keep your copyright, and grant the project owner the right to use your contribution and to **relicense** it,
   in Nakama or elsewhere, under any licence;
 - no compensation is owed to you for it, now or later;
 - the contribution is yours to give, and any part from someone else is named with its licence.
+
+**How you agree.** On your first pull request, the `CLA` check comments with a link to the agreement. Read it, then
+post this sentence as a comment on its own:
+
+```
+I agree to the Nakama Contributor Licence Agreement
+```
+
+The check then turns green. Your agreement is recorded with your GitHub account, the date and the version of the
+agreement, and covers your later pull requests too. Everyone who authored a commit in the pull request agrees for
+themselves, and each commit's author email must be linked to their GitHub account (Settings → Emails), or the check
+can't match it. A pull request is merged only once the check is green.
 
 The companion and world art is under CC BY-NC-ND 4.0 ([LICENSE-ASSETS](./LICENSE-ASSETS)). The Nakama name, logo
 and icons are under no licence; see [TRADEMARK.md](./TRADEMARK.md).
