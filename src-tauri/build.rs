@@ -22,6 +22,8 @@ fn main() {
             "talk_open",
             "talk_close",
             "talk_can_send",
+            "update_check",
+            "update_install",
         ]),
     ))
     .expect("failed to build Nakama app permissions");

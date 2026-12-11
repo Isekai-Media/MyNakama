@@ -26,6 +26,8 @@ hmac = "=0.12.1"
 tauri-plugin-opener = "=2.5.5"
 # The knowledge folder's Browse… picker: pinned exactly, like the opener.
 tauri-plugin-dialog = "=2.7.1"
+# In-app updates: the release manifest and the signed installer, verified against the shipped public key.
+tauri-plugin-updater = { version = "=2.12.0", default-features = false, features = ["native-tls", "system-proxy"] }
 
 [profile.release]
 panic = "abort"
