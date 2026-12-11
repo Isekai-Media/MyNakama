@@ -1,0 +1,117 @@
+# A version tag (v*) builds the signed Windows installer and drafts its GitHub release. The maintainer approves the
+# `release` environment before the job can read the signing key, then reviews and publishes the draft.
+#
+# Outputs, attached to the draft: Nakama_<version>_x64-setup.exe, its .sig, latest.json (what the in-app updater reads
+# from releases/latest/download/latest.json) and SHA256SUMS.txt.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: windows-latest
+    timeout-minutes: 90
+    # Required reviewer and a v* tag policy live on this environment, with the signing secrets.
+    environment: release
+    permissions:
+      contents: write # create the draft release
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The tag, package.json, tauri.conf.json and Cargo.toml must all name one version, and its notes must exist.
+      - name: Check the version
+        id: version
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') { throw "The tag $tag is not v<major>.<minor>.<patch>." }
+          $v = $Matches[1]
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $conf = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $cargo = (Select-String -Path src-tauri/Cargo.toml -Pattern '^version = "(.+)"$' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ($pkg -ne $v -or $conf -ne $v -or $cargo -ne $v) { throw "Version mismatch: tag $v, package.json $pkg, tauri.conf.json $conf, Cargo.toml $cargo." }
+          if (-not (Test-Path "docs/releases/v$v.md")) { throw "Missing release notes: docs/releases/v$v.md" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Exact Node: the installer ships this very node.exe as the daemon's runtime. No dependency cache in a release.
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Set up Rust
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+          rustc -vV
+
+      # Only this step sees the signing key.
+      - name: Build the signed installer
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: pnpm build:installer
+
+      - name: Prepare the release files
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = $env:VERSION
+          $nsis = 'src-tauri/target/release/bundle/nsis'
+          # Keep the bundler's file name: the app refuses a signed file whose name doesn't carry the announced version.
+          $setup = "Nakama_${v}_x64-setup.exe"
+          foreach ($f in @($setup, "$setup.sig")) { if (-not (Test-Path "$nsis/$f")) { throw "Missing build output: $nsis/$f" } }
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item "$nsis/$setup", "$nsis/$setup.sig" out/
+          # The app shows the notes as plain text.
+          $notes = (Get-Content "docs/releases/v$v.md" -Raw) -replace '\[([^\]]+)\]\([^)]+\)', '$1' -replace '[*`#]', ''
+          $manifest = [ordered]@{
+            version = $v
+            notes = $notes.Trim()
+            pub_date = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+            platforms = [ordered]@{
+              'windows-x86_64' = [ordered]@{
+                signature = (Get-Content "out/$setup.sig" -Raw).Trim()
+                url = "https://github.com/${env:GITHUB_REPOSITORY}/releases/download/v$v/$setup"
+              }
+            }
+          }
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Path out/latest.json -Encoding utf8NoBOM
+          $sums = foreach ($f in @($setup, "$setup.sig", 'latest.json')) { '{0}  {1}' -f (Get-FileHash "out/$f" -Algorithm SHA256).Hash.ToLower(), $f }
+          $sums | Set-Content -Path out/SHA256SUMS.txt -Encoding utf8NoBOM
+          Get-Content out/SHA256SUMS.txt
+
+      # A draft: nothing is public until the maintainer publishes it (as the latest release, never a pre-release).
+      - name: Draft the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = $env:VERSION
+          gh release create "v$v" --repo $env:GITHUB_REPOSITORY --draft --verify-tag --title "Nakama $v" --notes-file "docs/releases/v$v.md" (Get-ChildItem out | ForEach-Object FullName)
+          if ($LASTEXITCODE -ne 0) { throw "gh release create exited $LASTEXITCODE" }
