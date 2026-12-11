@@ -1,14 +1,30 @@
 /** The knowledge root is validated (KR0 contract rule 1; review 7b, 7e): an existing writable folder, empty or marked,
  *  outside the install dir and the data dir, never a system folder, judged on its REAL path; a network share is refused,
  *  a removable drive or a cloud-synced folder is flagged. Nothing is written into a folder that is refused. */
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MARKER_FILE, expandRoot, defaultRoot, validateRoot, writeMarker, type RootContext } from './root.js';
 
+/** Every path handed to `realpath`, and the real paths a test assigns (a folder on a mapped drive reports the share's
+ *  UNC path). Any other path resolves for real, except a UNC path, which is never resolved, so no test waits on a network. */
+const realpathSeen = vi.hoisted(() => ({ calls: [] as string[], fake: new Map<string, string>() }));
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const fs = await importOriginal<typeof import('node:fs/promises')>();
+  const realpath = async (p: string): Promise<string> => {
+    realpathSeen.calls.push(p);
+    const fake = realpathSeen.fake.get(p);
+    if (fake) return fake;
+    if (/^[\\/]{2}/.test(p)) throw Object.assign(new Error(`ENOENT: no such file or directory, realpath '${p}'`), { code: 'ENOENT' });
+    return fs.realpath(p);
+  };
+  return { ...fs, realpath };
+});
+
 let base: string;
-beforeEach(async () => { base = await mkdtemp(join(tmpdir(), 'nakama-kroot-')); });
+beforeEach(async () => { base = realpathSync.native(await mkdtemp(join(tmpdir(), 'nakama-kroot-'))); });
 afterEach(async () => { await rm(base, { recursive: true, force: true }); });
 
 const ctx = (over: Partial<RootContext> = {}): RootContext => ({
@@ -98,4 +114,33 @@ it('F-SEC-7e: a network share is refused; a removable drive or a cloud-synced fo
   const cloud = join(base, 'OneDrive');
   await mkdir(join(cloud, 'Documents', 'Nakama'), { recursive: true });
   expect(await validateRoot(join(cloud, 'Documents', 'Nakama'), ctx({ env: { OneDrive: cloud } }))).toMatchObject({ ok: true, flags: ['cloud'] });
+});
+
+describe('the folders the environment names are resolved once, and a network folder is never resolved', () => {
+  beforeEach(() => { realpathSeen.calls.length = 0; realpathSeen.fake.clear(); });
+  const resolvedTimes = (p: string) => realpathSeen.calls.filter((c) => c === p).length;
+
+  it('two validations with the same environment resolve each system and cloud folder once', async () => {
+    const sys = join(base, 'SystemFolder');
+    const cloud = join(base, 'CloudFolder');
+    const root = join(base, 'root');
+    for (const d of [sys, cloud, root]) await mkdir(d);
+    const env = { SystemRoot: sys, OneDrive: cloud };
+    expect(await validateRoot(root, ctx({ env }))).toMatchObject({ ok: true, flags: [] });
+    expect(await validateRoot(root, ctx({ env }))).toMatchObject({ ok: true, flags: [] });
+    expect({ sys: resolvedTimes(sys), cloud: resolvedTimes(cloud) }).toEqual({ sys: 1, cloud: 1 });
+  });
+
+  it('a system or cloud folder on a network share (UNC) is never resolved, and a root inside it is still refused as given', async () => {
+    const share = '\\\\fileserver\\users\\x\\AppData\\Roaming';
+    const cloudShare = '\\\\fileserver\\users\\x\\OneDrive';
+    const local = join(base, 'local');
+    const mapped = join(base, 'mapped');
+    for (const d of [local, mapped]) await mkdir(d);
+    realpathSeen.fake.set(mapped, `${share}\\Nakama`);
+    const env = { APPDATA: share, OneDrive: cloudShare };
+    expect(await validateRoot(local, ctx({ env }))).toMatchObject({ ok: true, flags: [] });
+    expect(await validateRoot(mapped, ctx({ env }))).toMatchObject({ ok: false, code: 'system_folder', root: `${share}\\Nakama` });
+    expect({ share: resolvedTimes(share), cloudShare: resolvedTimes(cloudShare) }).toEqual({ share: 0, cloudShare: 0 });
+  });
 });

@@ -11,9 +11,11 @@ vi.mock('../core/logger.js', () => {
   return { logger: { ...log, child: () => log } };
 });
 import Fastify from 'fastify';
+import { realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, unlink, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, relative, isAbsolute } from 'node:path';
+import { basename, join, relative, isAbsolute } from 'node:path';
 import { DEVICE_NAME, SEGMENT, dateName, idName, knowledgeFile, knowledgeRel, knowledgeWritePath, platformName, slugName, viewerNotePath, type Name } from '../memory/knowledge/paths.js';
 import { validateRoot, writeMarker, type RootContext } from '../memory/knowledge/root.js';
 import { sweepTmp, withScratch } from '../memory/knowledge/tmp.js';
@@ -31,7 +33,7 @@ let base: string;
 const work = ownedTestWork();
 // Full corpus measured at 6.9 s during the default-worker daemon sweep plus 8 CPU burners.
 const CORPUS_IO_TIMEOUT_MS = 30_000;
-beforeEach(async () => { base = await mkdtemp(join(tmpdir(), 'nk-sec-kr-')); });
+beforeEach(async () => { base = realpathSync.native(await mkdtemp(join(tmpdir(), 'nk-sec-kr-'))); });
 afterEach(async () => { await work.drain(); await rm(base, { recursive: true, force: true }); }, CORPUS_IO_TIMEOUT_MS);
 
 const ctx = (over: Partial<RootContext> = {}): RootContext => ({
@@ -122,6 +124,62 @@ describe('knowledge root: the root is validated (contract rule 1)', () => {
     expect((await validateRoot(usb, ctx({ driveKind: async () => 'network' }))).code).toBe('network');
     expect((await validateRoot(usb, ctx({ driveKind: async () => 'removable' }))).flags).toEqual(['removable']);
     expect((await validateRoot(usb, ctx({ env: { OneDrive: base } }))).flags).toEqual(['cloud']);
+  });
+});
+
+describe('knowledge root: a system or cloud folder the environment names in another form is still matched (rule 1; F-SEC-7b, 7e)', () => {
+  /** The same folder under other names: its 8.3 short form, where the volume keeps one, and a link to it. */
+  async function otherNames(dir: string): Promise<{ names: string[]; link: string }> {
+    const names: string[] = [];
+    if (process.platform === 'win32') {
+      const short = spawnSync('cmd.exe', ['/d', '/s', '/c', `"for %I in ("${dir}") do @echo %~sI"`], { windowsVerbatimArguments: true, encoding: 'utf8' }).stdout.trim();
+      if (short && short.toLowerCase() !== dir.toLowerCase()) names.push(short);
+    }
+    const link = join(base, `alias-of-${basename(dir)}`);
+    await symlink(dir, link, 'junction');
+    names.push(link);
+    return { names, link };
+  }
+  const SYSTEM_KEYS = ['SystemRoot', 'windir', 'ProgramFiles', 'ProgramFiles(x86)', 'ProgramW6432', 'ProgramData', 'APPDATA', 'LOCALAPPDATA'];
+
+  it('F-SEC-7b: a system folder named by its short form or a link is still refused, and so is a folder inside it', async () => {
+    const sys = join(base, 'SystemFolderLongName');
+    await mkdir(join(sys, 'Inner Folder'), { recursive: true });
+    const { names, link } = await otherNames(sys);
+    try {
+      for (const name of names) {
+        for (const key of SYSTEM_KEYS) {
+          expect((await validateRoot(sys, ctx({ env: { [key]: name } }))).code, `${key}=${name}`).toBe('system_folder');
+          expect((await validateRoot(join(sys, 'Inner Folder'), ctx({ env: { [key]: name } }))).code, `${key}=${name}`).toBe('system_folder');
+        }
+      }
+    } finally {
+      await unlink(link);
+    }
+  });
+
+  it('F-SEC-7e: a cloud-synced folder named by its short form or a link still flags a root inside it', async () => {
+    const cloud = join(base, 'CloudSyncedFolder');
+    const root = join(cloud, 'Documents', 'Nakama');
+    await mkdir(root, { recursive: true });
+    const { names, link } = await otherNames(cloud);
+    try {
+      for (const name of names) {
+        for (const key of ['OneDrive', 'OneDriveConsumer', 'OneDriveCommercial']) {
+          expect(await validateRoot(root, ctx({ env: { [key]: name } })), `${key}=${name}`).toMatchObject({ ok: true, flags: ['cloud'] });
+        }
+      }
+    } finally {
+      await unlink(link);
+    }
+  });
+
+  it('a system or cloud folder that does not exist is compared as given, and a root beside it is accepted', async () => {
+    const root = join(base, 'root');
+    await mkdir(root);
+    const gone = join(base, 'NoSuchFolderAnywhere');
+    expect(await validateRoot(root, ctx({ env: { SystemRoot: gone, OneDrive: gone } }))).toMatchObject({ ok: true, flags: [] });
+    expect((await validateRoot(join(gone, 'Nakama'), ctx({ env: { SystemRoot: gone } }))).code).toBe('missing');
   });
 });
 

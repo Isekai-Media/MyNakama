@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const log = vi.hoisted(() => ({ info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() }));
 vi.mock('../../core/logger.js', () => ({ logger: { ...log, child: () => log } }));
+import { realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -15,7 +16,7 @@ import type { KnowledgeSetting } from '../../settings/types.js';
 import { ViewerStore } from '../viewers/store.js';
 
 let base: string;
-beforeEach(async () => { base = await mkdtemp(join(tmpdir(), 'nakama-kopen-')); for (const f of Object.values(log)) f.mockReset(); });
+beforeEach(async () => { base = realpathSync.native(await mkdtemp(join(tmpdir(), 'nakama-kopen-'))); for (const f of Object.values(log)) f.mockReset(); });
 afterEach(async () => { setKnowledgeRootSource(null); await rm(base, { recursive: true, force: true }); });
 
 const exists = (p: string) => stat(p).then(() => true, () => false);

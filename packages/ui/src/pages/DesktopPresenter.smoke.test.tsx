@@ -156,6 +156,9 @@ function onStage(): string | null {
 }
 
 let companions: SpeciesInfo[] = [];
+/** Two full page renders per installed companion: measured at 0.7-0.8 s alone and 3.8 s with every core held busy,
+ *  so the default 5 s is too tight on a slower shared machine; 30 s leaves about eight times the loaded run. */
+const EVERY_COMPANION_TIMEOUT_MS = 30_000;
 const presenter = () => h.render('presenter', () => DesktopPresenter());
 const studioPicker = () => h.render('picker', () => elements(CompanionPicker({
   species: companions,
@@ -213,4 +216,4 @@ it('every installed companion: picked in the studio, Load, and the desktop windo
     expect(name(onStage()), `switched back from ${c.id}, the desktop window holds ${start} again`).toBe(start);
   }
   expect(vi.mocked(chooseSpecies).mock.calls.length).toBeGreaterThan(0);
-});
+}, EVERY_COMPANION_TIMEOUT_MS);

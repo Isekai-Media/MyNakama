@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const log = vi.hoisted(() => ({ info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() }));
 vi.mock('../../core/logger.js', () => ({ logger: { ...log, child: () => log } }));
 import Fastify, { type FastifyInstance } from 'fastify';
+import { realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,7 +20,7 @@ let base: string, root: string;
 const notesOf = (r: string) => join(r, 'memories', 'notes');
 const exists = (p: string) => stat(p).then(() => true, () => false);
 beforeEach(async () => {
-  base = await mkdtemp(join(tmpdir(), 'nakama-kroutes-'));
+  base = realpathSync.native(await mkdtemp(join(tmpdir(), 'nakama-kroutes-')));
   root = join(base, 'root');
   await mkdir(join(notesOf(root), 'log'), { recursive: true });
   await writeMarker(root);
