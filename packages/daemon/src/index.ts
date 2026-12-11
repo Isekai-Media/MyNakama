@@ -89,6 +89,7 @@ import { voiceOutputRoutes } from './server/routes/voice.js';
 import { SpokenHistory } from './voice/spokenHistory.js';
 import { ModuleRegistry } from './settings/moduleRegistry.js';
 import { DoorStore, PLUGIN_GRANTS_FILE } from './plugins/door/doorStore.js';
+import { PluginMouth } from './plugins/door/doorMouth.js';
 import { CONNECT_FILE } from './plugins/door/connectText.js';
 import { MODULE_IDS, registerProfileModules, streamerBotRuntime } from './settings/profileModules.js';
 import { ProfileService } from './settings/profileService.js';
@@ -1062,18 +1063,20 @@ async function main(): Promise<void> {
   // The plugin door: its grants are read closed and reset to companion at every start;
   // connect.md is written by the routes at start and whenever its text changes.
   const pluginDoor = await DoorStore.open({ file: join(settings.dataDir, PLUGIN_GRANTS_FILE) });
+  const doorFloor = () => {
+    const mouth = avatarHub.sayBusy();
+    return { userSpeaking: turnGate.busy, userTurnOpen: turnGate.busy, laneBusy: mouth.speaking || mouth.queued > 0, quiet: isQuiet() };
+  };
   const app = await boot.time('server.build', () => buildServer({
     pluginDoor: {
       store: pluginDoor,
       connectFile: join(settings.dataDir, CONNECT_FILE),
-      // R3: what the door's six tools read. The mouth seam is left at NOT_SAID_MOUTH until R4 and R6.
+      // What the door's six tools read, and its mouth: an agent's line is spoken on the companion's say lane.
+      mouth: new PluginMouth({ speak: (text) => brain.sayPluginLine(text), floor: () => doorFloor() }),
       readings: {
         body: companionBody,
         book: () => brainBus.book(),
-        floor: () => {
-          const mouth = avatarHub.sayBusy();
-          return { userSpeaking: turnGate.busy, userTurnOpen: turnGate.busy, laneBusy: mouth.speaking || mouth.queued > 0, quiet: isQuiet() };
-        },
+        floor: () => doorFloor(),
         streaming: () => ({ obsConnected: obsScenes.snapshot().state === 'connected', streamerBotConnected: sbClient.connected }),
       },
     },

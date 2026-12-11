@@ -418,7 +418,11 @@ const LINE_STATUSES = ['spoken', 'waiting', 'not_said'] as const;
 type LineStatus = (typeof LINE_STATUSES)[number];
 
 /** The answer to `companion_say`, and to `companion_tell` at companion only: a status word. There is no field for text. */
-export interface LineAnswer { status: LineStatus }
+export interface LineAnswer {
+  status: LineStatus;
+  /** Why a line was not said, in plain words (the mouth's own text, never the agent's): present on every `not_said`. */
+  why?: string;
+}
 /** The answer to `companion_tell` at full access: the Brain's reply rides it once it was spoken. */
 export interface FullTellAnswer extends LineAnswer { reply?: string }
 

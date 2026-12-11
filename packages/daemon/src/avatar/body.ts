@@ -41,6 +41,8 @@ import { DISTANCE_LEVELS, IMPROVISE_MAX_STEPS, SKILL_BOOK, SKILL_WORD, openRows,
 const spotWords = (at: PictureSpot): string => `${+at.across.toFixed(3)} ${+at.up.toFixed(3)}`;
 /** What this module's own check made of a request (the contract's `MoveCheck`, under the name its callers use). */
 export type MoveOutcome = MoveCheck;
+/** A renderer's answer to one move, as `answerOf` hands it back: the engine's outcome and its own reason. */
+export interface SeenAnswer { outcome: 'accepted' | 'queued' | 'refused'; reason: string }
 
 /**
  * Names kept of each list of one registry. A companion's package offers the brain up to 30 clips by name (its
@@ -253,6 +255,8 @@ export class CompanionBody {
   /** The last move sent and not yet answered, and what came of the last move asked: one of the two, or neither. */
   private asked: MoveRequest | null = null;
   private last: MoveAnswer | null = null;
+  /** Callers waiting on the renderer's answer to a move they sent, oldest first (`answerOf`). */
+  private readonly answerWaiters: { field: MoveField; name: string; done: (answer: SeenAnswer | null) => void }[] = [];
   /** A skill line the book refused, for the next turn's state fence (cleared by the next line the brain writes). */
   private lastSkill: string | null = null;
   /** The steps of an `improvise` still to play, the phase of the one in flight, and when the run began. */
@@ -363,6 +367,10 @@ export class CompanionBody {
       this.otherEnergy = null;
     }
     bodyLog.info({ evt: 'move.answer', field, name: loggable(typeof ctx.name === 'string' ? ctx.name : ''), outcome, reason }, 'The renderer answered a move.');
+    if (outcome !== 'unknown' && field !== 'unknown') {
+      const at = this.answerWaiters.findIndex((w) => w.field === field && w.name === ctx.name);
+      if (at >= 0) this.answerWaiters.splice(at, 1)[0]!.done({ outcome, reason });
+    }
     // Only the answer to the brain's own last request goes up: its field and name are the ones Nakama sent.
     if (this.asked && outcome !== 'unknown' && field === this.asked.field && ctx.name === this.asked.name) {
       this.last = { ...this.asked, outcome, reason };
@@ -660,6 +668,23 @@ export class CompanionBody {
    * Only the brain's own request is remembered for its next turn (`last move asked`). A request from another source
    * is sent or dropped and logged, and leaves what the brain asked, and the answer it is waiting for, untouched.
    */
+  /**
+   * The renderer's answer to the next move of this field and name: the first answer any connected companion page gives,
+   * or null when none answers within `ms` (no page shows a companion). Ask before sending the move.
+   */
+  answerOf(field: MoveField, name: string, ms: number): Promise<SeenAnswer | null> {
+    return new Promise((resolve) => {
+      const waiter = { field, name, done: (answer: SeenAnswer | null) => { clearTimeout(timer); resolve(answer); } };
+      const timer = setTimeout(() => {
+        const at = this.answerWaiters.indexOf(waiter);
+        if (at >= 0) this.answerWaiters.splice(at, 1);
+        resolve(null);
+      }, ms);
+      timer.unref?.();
+      this.answerWaiters.push(waiter);
+    });
+  }
+
   move(req: MoveRequest, source: MoveSource): MoveOutcome {
     const field: MoveField = oneOf(req.field, MOVE_FIELDS) ?? 'action';
     // The free place carries its spot, read field by field; no other request carries one (a stray `at` is never sent).

@@ -16,7 +16,7 @@ afterEach(() => { vi.restoreAllMocks(); });
 
 const body = (): DoorBody & { move: ReturnType<typeof vi.fn> } => ({
   moves: () => ({ actions: [{ name: 'sit', does: 'sits' }, { name: 'roar', does: 'roars' }], places: [], energies: [{ name: 'calm', is: 'calm' }] }),
-  move: vi.fn(() => 'sent' as const), state: () => 'sitting', energy: () => 'calm',
+  move: vi.fn(() => 'sent' as const), answerOf: async () => ({ outcome: 'accepted' as const, reason: 'plays it' }), state: () => 'sitting', energy: () => 'calm',
 });
 
 async function setup() {
@@ -136,7 +136,7 @@ describe('tools/call', () => {
     const unknown = rpc(await wire.handle(token, msg('tools/call', { name: 'delete_notes' }))).result!;
     expect(unknown.content).toEqual([{ type: 'text', text: DOOR_REFUSAL_TEXT.unknown_tool }]);
     const said = rpc(await wire.handle(token, msg('tools/call', { name: 'companion_say', arguments: { text: 'build done' } }))).result!;
-    expect(said).toEqual({ resultType: 'complete', content: [{ type: 'text', text: '{"status":"not_said"}' }], structuredContent: { status: 'not_said' } });
+    expect(said).toEqual({ resultType: 'complete', content: [{ type: 'text', text: JSON.stringify(said.structuredContent) }], structuredContent: { status: 'not_said', why: expect.any(String) } });
   });
 
   it('companion_skills answers its rows as JSON text (an array is not structured content)', async () => {

@@ -21,10 +21,11 @@ const REGISTRY: MoveRegistry = {
   energies: [{ name: 'calm', is: 'calm' }, { name: 'hyper', is: 'hyper' }],
 };
 
-function body(registry: MoveRegistry | null = REGISTRY): DoorBody & { move: ReturnType<typeof vi.fn> } {
+function body(registry: MoveRegistry | null = REGISTRY): DoorBody & { move: ReturnType<typeof vi.fn>; answerOf: ReturnType<typeof vi.fn> } {
   return {
     moves: () => registry,
     move: vi.fn(() => 'sent' as const),
+    answerOf: vi.fn(async () => ({ outcome: 'accepted' as const, reason: 'plays it' })),
     state: () => 'sitting on the desk',
     energy: () => 'calm',
   };
@@ -133,6 +134,16 @@ describe('companion_do', () => {
     expect(out).toMatchObject({ ok: true, answer: { status: 'refused', why: 'not connected' } });
   });
 
+  it('sent only once a companion page took it: its refusal, or no answer, is refused with the reason', async () => {
+    const b = body();
+    b.answerOf.mockResolvedValueOnce({ outcome: 'refused', reason: 'an alert is playing' });
+    expect(await tools({ body: b }).call(grant(), call('companion_do', { skill: firstActionRow(), argument: 'sit' }))).toMatchObject({ ok: true, answer: { status: 'refused', why: 'an alert is playing' } });
+    b.answerOf.mockResolvedValueOnce(null);
+    expect(await tools({ body: b }).call(grant(), call('companion_do', { skill: firstActionRow(), argument: 'sit' }))).toMatchObject({ ok: true, answer: { status: 'refused', why: expect.stringContaining('no companion on screen') } });
+    b.answerOf.mockResolvedValueOnce({ outcome: 'queued', reason: 'after the current move' });
+    expect(await tools({ body: b }).call(grant(), call('companion_do', { skill: firstActionRow(), argument: 'sit' }))).toEqual({ ok: true, answer: { status: 'sent' } });
+  });
+
   it('with no body, it is refused and nothing is called', async () => {
     const out = await tools().call(grant(), call('companion_do', { skill: firstActionRow(), argument: 'sit' }));
     expect(out).toMatchObject({ ok: true, answer: { status: 'refused' } });
@@ -179,8 +190,8 @@ describe('the not_said seam: companion_say and companion_tell', () => {
   it('an allowed say and an allowed tell answer not_said; nothing moves and the seam is asked once each', async () => {
     const b = body();
     const t = tools({ body: b });
-    expect(await t.call(grant(), call('companion_say', { text: 'build finished' }))).toEqual({ ok: true, answer: { status: 'not_said' } });
-    expect(await t.call(grant(), call('companion_tell', { text: 'the build is done', kind: 'done' }))).toEqual({ ok: true, answer: { status: 'not_said' } });
+    expect(await t.call(grant(), call('companion_say', { text: 'build finished' }))).toEqual({ ok: true, answer: { status: 'not_said', why: expect.any(String) } });
+    expect(await t.call(grant(), call('companion_tell', { text: 'the build is done', kind: 'done' }))).toEqual({ ok: true, answer: { status: 'not_said', why: expect.any(String) } });
     expect(b.move).not.toHaveBeenCalled();
   });
 
@@ -227,8 +238,8 @@ describe('the not_said seam: companion_say and companion_tell', () => {
 
   it('NOT_SAID_MOUTH speaks nothing and keeps no line', async () => {
     const decided = { ok: true as const, tool: 'companion_say' as const, level: 'companion' as const, filtered: false, args: { text: 'x', kind: 'update' } };
-    expect(await NOT_SAID_MOUTH.say(grant(), decided)).toEqual({ status: 'not_said' });
-    expect(await NOT_SAID_MOUTH.tell(grant(), { ...decided, tool: 'companion_tell' })).toEqual({ status: 'not_said' });
+    expect(await NOT_SAID_MOUTH.say(grant(), decided)).toEqual({ status: 'not_said', why: expect.any(String) });
+    expect(await NOT_SAID_MOUTH.tell(grant(), { ...decided, tool: 'companion_tell' })).toEqual({ status: 'not_said', why: expect.any(String) });
     expect(NOT_SAID_MOUTH.lines('g1')).toEqual([]);
   });
 });
