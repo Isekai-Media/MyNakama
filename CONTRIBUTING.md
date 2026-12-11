@@ -27,6 +27,54 @@ pnpm dev:clean        # afterwards: stops this repo's dev processes
 Developing uses your own data folder (`~/.nakama`) unless you point `NAKAMA_DATA_DIR` at a scratch folder, which is
 wise while you test. Every variable Nakama reads is in [.env.example](./.env.example).
 
+## Build from source
+
+To build the desktop app from this source, you need what the app needs to run (Windows 10 or 11, 64-bit; see
+[the README](./README.md#what-your-pc-needs)), plus:
+
+| | |
+|---|---|
+| **Git** | Any recent version. |
+| **Node.js** | 24.15 or later (`engines.node` in `package.json`). Check with `node --version`. |
+| **pnpm** | 11. The exact version is pinned by `packageManager` in `package.json`; run `corepack enable` once and Node picks it up. |
+| **Rust** | The stable toolchain from [rustup](https://rustup.rs), with the Microsoft C++ build tools it asks for on Windows. Check with `cargo --version`. |
+| **WebView2** | Microsoft's [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/), installed (Windows 11 has it). |
+
+Run these in a terminal, one after the other:
+
+```sh
+git clone <this repository's URL> Nakama
+cd Nakama
+pnpm install --frozen-lockfile
+pnpm build:release
+```
+
+`pnpm build:release` is the one build command. It builds the panel, the daemon and the desktop shell from the commit
+you have checked out, checks that what it packed matches that commit file for file, and prints the path of the
+finished `nakama.exe` as its last line. Run that file to start Nakama. How the build works inside:
+[BUILD_INSTRUCTIONS.md](./BUILD_INSTRUCTIONS.md).
+
+- **Only one Nakama runs at a time.** Quit any Nakama that is already running (tray › Quit) before you start the one
+  you built, or the new one hands over to the running one and closes without a message.
+- **A second data folder cannot run beside a Nakama that is already running.** A new data folder starts on port 3737,
+  and if a Nakama already answers there, the app attaches to that one and shows its data instead. Quit the other
+  Nakama first. If something else still answers on 3737 (a daemon you started from source, say), give the new folder
+  its own port: write its `settings.json` by hand before the first start, as `{"port": 3738, "profile": null}`. The
+  `"profile": null` is required, or the folder is read as an older install and the first run is skipped.
+- **The data folder** is `~/.nakama` (`%USERPROFILE%\.nakama`), or `NAKAMA_DATA_DIR`. Nakama refuses to keep notes in
+  a system folder such as `%TEMP%`. Inside it:
+
+  | What | Where, inside the data folder |
+  |---|---|
+  | Settings, including the first-run record | `settings.json` |
+  | Stored keys and passwords (scrambled, not encrypted) | `secrets/keys.json`, with its salt in `secrets/salt` |
+  | Memories, personas and notes | their own folders, plain files you can read |
+  | Logs | `logs/` |
+
+- **Network:** the daemon and the panel's development server both listen on `127.0.0.1` only.
+- **Source art** (the Blender `.blend` files) is not part of the repository: the shipped `.glb`, `.png` and `.json`
+  files are the assets.
+
 ## The checks
 
 Run these from the repo root before you propose a change. Each must pass.
