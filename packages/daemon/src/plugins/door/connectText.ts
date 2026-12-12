@@ -9,7 +9,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import {
-  DOOR_TOOLS, PLUGIN_GRANTS_MAX, PLUGIN_NAME_MAX_CHARS, PLUGIN_REQUESTS_MAX, PLUGIN_REQUEST_TTL_MS, PLUGIN_SAY_MAX_CHARS,
+  AGENT_SPEECH, DOOR_TOOLS, PLUGIN_GRANTS_MAX, PLUGIN_NAME_MAX_CHARS, PLUGIN_REQUESTS_MAX, PLUGIN_REQUEST_TTL_MS, PLUGIN_SAY_MAX_CHARS,
   PLUGIN_TELL_BUDGET, PLUGIN_TELL_MAX_CHARS, toolInputSchema, type DoorArg,
 } from '@nakama/contracts/plugin';
 import { PLUGIN_ABOUT_MAX_CHARS, plainWords } from './doorStore.js';
@@ -128,6 +128,8 @@ export function connectText(facts: DoorFacts): string {
     '```',
     '',
     '## What a connected agent can do',
+    '',
+    AGENT_SPEECH,
     '',
     ...tools,
     '',

@@ -9,6 +9,7 @@ import type { VoiceMode, VoiceOutput } from './voice.js';
 import type { DistanceLevel } from './skillBook.js';
 import type { CompanionReach } from './companionReach.js';
 import type { ArrivalState } from './onboarding.js';
+import type { AgentUpdates } from './plugin.js';
 
 /**
  * Keys a settings file may still hold from before the brain topology. Each is
@@ -736,6 +737,11 @@ export interface NakamaSettings {
      *  mic are on, said to the companion or not; false saves only what was said to it. Absent = the profile decides
      *  (`resolveSaveHeard`: off at a desk, on on a stream). Separate from `memory.save`, which still stops all saving. */
     saveHeard?: boolean;
+    /**
+     * How a connected agent speaks through the companion. Absent = three beats (`readAgentUpdates`).
+     * Written by Settings → Voice → Agent updates.
+     */
+    agentUpdates?: AgentUpdates;
   };
   /** Chat-safety guardrails (s-chat-guardrails). */
   security: {

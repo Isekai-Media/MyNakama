@@ -169,7 +169,7 @@ describe('companion_state', () => {
     const mouth: DoorMouth = { ...NOT_SAID_MOUTH, lines: (id) => (id === 'g1' ? [line] : []) };
     const out = await tools({ body: body() }, mouth).call(grant(), call('companion_state'));
     if (!out.ok) throw new Error(out.why);
-    expect(out.answer).toEqual({ state: 'sitting on the desk', mood: 'calm', floorFree: true, level: 'companion', lines: [{ id: 'l1', tool: 'companion_tell', kind: 'done', status: 'spoken', at: 5, text: 'build done' }] });
+    expect(out.answer).toEqual({ state: 'sitting on the desk', mood: 'calm', floorFree: true, level: 'companion', updates: 'start, middle and end', lines: [{ id: 'l1', tool: 'companion_tell', kind: 'done', status: 'spoken', at: 5, text: 'build done' }] });
   });
 
   it('the floor is free only when every reading says so; no reading is not free', async () => {
@@ -182,7 +182,8 @@ describe('companion_state', () => {
   it('with no body it says so and names no mood', async () => {
     const out = await tools().call(grant(), call('companion_state'));
     if (!out.ok) throw new Error(out.why);
-    expect(Object.keys(out.answer as object).sort()).toEqual(['floorFree', 'level', 'lines', 'state']);
+    expect(Object.keys(out.answer as object).sort()).toEqual(['floorFree', 'level', 'lines', 'state', 'updates']);
+    expect((out.answer as { updates: string }).updates).toBe('start, middle and end');
   });
 });
 

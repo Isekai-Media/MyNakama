@@ -16,6 +16,7 @@ import { KnowledgePanel } from './panels/KnowledgePanel.tsx';
 import { ScreenshotsPanel } from './panels/ScreenshotsPanel.tsx';
 import { SecurityPanel } from './panels/SecurityPanel.tsx';
 import { LoadTimesPanel } from './panels/LoadTimesPanel.tsx';
+import { AgentUpdatesRow } from './rows/AgentUpdatesRow.tsx';
 import { StartWithWindowsRow } from './rows/StartWithWindowsRow.tsx';
 import { DataCliTimersRow } from './rows/DataCliTimersRow.tsx';
 import { MemoriesPanel } from '../memory/MemoriesPanel.tsx';
@@ -39,6 +40,7 @@ const INVENTORY: readonly [setting: string, tab: 'general' | 'streamer', part: C
   ['Voice Library line, Voice install, Voice tier', 'general', VoicePanel],
   ['Microphone, Speakers, Answer only when named', 'general', AudioPanel],
   ['Pause, Thinking out loud, Save everything heard', 'general', ConversationPanel],
+  ['Agent updates', 'general', AgentUpdatesRow],
   ['Memories', 'general', MemoriesPanel],
   ['Notes folder, The memory file', 'general', KnowledgePanel],
   ['Screenshots', 'general', ScreenshotsPanel],

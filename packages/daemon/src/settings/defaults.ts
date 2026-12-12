@@ -1,6 +1,7 @@
 import { homedir } from 'node:os';
 import { SILENCE_MS } from './silence.js';
 import { join } from 'node:path';
+import { AGENT_UPDATES_DEFAULT } from '@nakama/contracts/plugin';
 import type { NakamaSettings } from './types.js';
 import { DEFAULT_CHAT_OVERLAY } from './chatOverlay.js';
 import { DEFAULT_CHAT_WINDOW } from './chatWindow.js';
@@ -32,6 +33,7 @@ export function defaultSettings(): NakamaSettings {
       silenceMs: SILENCE_MS.default, // 1500 since 2026-11-22 (settings/silence.ts); was 3000
       fillerAcks: false, // no "Hmm, let me think" unless the streamer turns it on
       wake: {}, // `on` unset: the profile decides, off on every profile (resolveWakeOn); a saved choice is kept
+      agentUpdates: AGENT_UPDATES_DEFAULT, // three short beats; "end only" is the other choice
     },
     security: {
       chatCliSafeMode: true, // safe by default — chat CLIs get no tools

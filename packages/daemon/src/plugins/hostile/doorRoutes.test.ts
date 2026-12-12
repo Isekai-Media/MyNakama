@@ -277,7 +277,8 @@ describe('the plugin door\'s hostile cases at its routes', () => {
     await s.app.inject({ method: 'POST', url: '/api/avatar/converse', headers: PANEL, payload: { text: 'my secret note is in C:/Users/me/notes' } });
     const state = answerOf(await tool(s.app, token, 'companion_state'));
     expect(Object.keys(state).sort()).toEqual(expect.arrayContaining(['floorFree', 'level', 'lines', 'state']));
-    for (const key of Object.keys(state)) expect(['state', 'mood', 'floorFree', 'level', 'lines']).toContain(key);
+    for (const key of Object.keys(state)) expect(['state', 'mood', 'floorFree', 'level', 'updates', 'lines']).toContain(key);
+    expect(state.updates).toBe('start, middle and end');
     const text = JSON.stringify(state);
     expect(text).not.toMatch(/secret note|C:\/Users|notes|transcript|heard/i);
     expect(text).not.toContain(s.root);

@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { IconName } from '@nakama/kit';
+import { AgentUpdatesRow } from './rows/AgentUpdatesRow.tsx';
 import { CompanionBasics } from './rows/CompanionBasics.tsx';
 import { StartWithWindowsRow } from './rows/StartWithWindowsRow.tsx';
 import { DataCliTimersRow } from './rows/DataCliTimersRow.tsx';
@@ -42,7 +43,7 @@ export const GENERAL_TOPICS: readonly SettingsTopic[] = [
   { id: 'brain', icon: 'sparkle', title: 'Brain', sentence: 'The AI that helps your companion think, and what it spends.', parts: [panel('brain'), { id: 'dataCliTimers', title: 'Helper timers', Part: DataCliTimersRow }] },
   {
     id: 'voice', icon: 'volume', title: 'Voice', sentence: 'Its voice, your microphone and speakers, and how it listens and answers.',
-    parts: [panel('voice'), panel('audio'), panel('conversation')],
+    parts: [panel('voice'), panel('audio'), panel('conversation'), { id: 'agentUpdates', title: 'Agent updates', Part: AgentUpdatesRow }],
   },
   {
     id: 'memory', icon: 'layers', title: 'Memory', sentence: 'What your companion remembers, and the folders where it keeps its notes and screenshots.',

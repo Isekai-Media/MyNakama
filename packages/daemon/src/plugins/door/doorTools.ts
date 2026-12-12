@@ -10,7 +10,7 @@
  *   companion page took it (the engine's own answer, `CompanionBody.answerOf`); a refusal, or no page answering, is
  *   `refused` with the reason.
  * - `companion_show`: R7's status-to-move cue (`avatar/agentCues.ts`), through the same door.
- * - `companion_state`: the body's own line and mood, whether the floor is free, the level, and the agent's own lines.
+ * - `companion_state`: the body's own line and mood, whether the floor is free, the level, the user's spoken-beats choice, and the agent's own lines.
  *
  * What is wired and not voiced: `companion_say` and `companion_tell` pass the decision (every refusal real: muted,
  * over budget, a level) and are then handed to ONE seam, `DoorMouth`. Until R6 (the mouth) and R4 (the Brain turn)
@@ -19,7 +19,7 @@
  * Every reading here is the daemon's own, handed in at the composition root; none is read out of a request.
  */
 import {
-  PLUGIN_BODY_SOURCE, actOfSkillTarget, decideAct, decideDoorCall, mouthFloor, ownLine,
+  PLUGIN_BODY_SOURCE, actOfSkillTarget, decideAct, decideDoorCall, mouthFloor, ownLine, readAgentUpdates,
   tellAnswer, type DoAnswer, type DoorCall, type DoorDecision, type DoorRefusal, type DoorState, type FullTellAnswer,
   type LineAnswer, type MouthFloorState, type PluginGrant, type PluginLine, type SkillAnswerRow, type StateAnswer,
 } from '@nakama/contracts/plugin';
@@ -77,6 +77,8 @@ export interface DoorReadings {
   grant?: (id: string) => PluginGrant | null;
   /** The tray's "Pause all agents" (R8). Absent: there is no such switch yet, so it is off. */
   pausedAll?: () => boolean;
+  /** The user's spoken-beats choice, read now. Absent or unknown: three beats. */
+  updates?: () => unknown;
   now?: () => number;
 }
 
@@ -215,6 +217,7 @@ export class DoorTools {
       ...(mood ? { mood } : {}),
       floorFree: floor ? mouthFloor({ ...floor, heldUntil: 0, now: this.now() }) === 'speak' : false,
       level: decision.level,
+      updates: readAgentUpdates(this.readings.updates?.()),
       lines,
     };
   }

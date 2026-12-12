@@ -88,6 +88,7 @@ import { replyTrigger } from './diagnostics/devEvents/replyTrigger.js';
 import { voiceOutputRoutes } from './server/routes/voice.js';
 import { SpokenHistory } from './voice/spokenHistory.js';
 import { ModuleRegistry } from './settings/moduleRegistry.js';
+import { readAgentUpdates } from '@nakama/contracts/plugin';
 import { DoorStore, PLUGIN_GRANTS_FILE } from './plugins/door/doorStore.js';
 import { PluginMouth } from './plugins/door/doorMouth.js';
 import { CONNECT_FILE } from './plugins/door/connectText.js';
@@ -1078,6 +1079,7 @@ async function main(): Promise<void> {
         book: () => brainBus.book(),
         floor: () => doorFloor(),
         streaming: () => ({ obsConnected: obsScenes.snapshot().state === 'connected', streamerBotConnected: sbClient.connected }),
+        updates: () => readAgentUpdates(settingsStore.get().conversation.agentUpdates),
       },
     },
     obsScenes,
