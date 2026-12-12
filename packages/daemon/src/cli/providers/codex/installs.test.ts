@@ -45,9 +45,12 @@ describe('versions compare as numbers, never as text', () => {
 });
 
 const TRIPLE = process.arch === 'arm64' ? 'aarch64-pc-windows-msvc' : 'x86_64-pc-windows-msvc';
-/** A `.exe`-named fake is a node script (a real binary cannot be written here); it is run with node. */
+/** A `.exe`-named fake is a node script. Evaluate its bytes in a fresh Node process: Node's module loader may
+ * reject `.exe` as an unknown extension. The fixture's output and exit status still decide whether it works. */
 const runScript = (path: string) => new Promise<string | null>((resolve) => {
-  execFile(process.execPath, [path, '--version'], { encoding: 'utf8', timeout: 10_000 }, (error, stdout) => resolve(error ? null : stdout.trim() || null));
+  const runFixture = "require('node:vm').runInThisContext(require('node:fs').readFileSync(process.argv[1], 'utf8'))";
+  execFile(process.execPath, ['--input-type=commonjs', '--eval', runFixture, path, '--version'],
+    { encoding: 'utf8', timeout: 10_000, windowsHide: true }, (error, stdout) => resolve(error ? null : stdout.trim() || null));
 });
 const probe = (path: string) => (path.toLowerCase().endsWith('.exe') ? runScript(path) : probeCodexVersion(path));
 
