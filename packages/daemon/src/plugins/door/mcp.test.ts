@@ -53,6 +53,7 @@ describe('the bearer', () => {
     const none = await wire.handle(null, msg('tools/list'));
     const wrong = await wire.handle(`${token}x`, msg('tools/list'));
     expect(none.status).toBe(401);
+    expect(none.body).toEqual({ error: 'no_connection' });
     expect(wrong).toEqual(none);
   });
 });

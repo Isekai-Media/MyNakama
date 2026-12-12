@@ -45,7 +45,7 @@ import { CODEX_OPTIONS_UNREAD, codexLongOptions, composerHoldsPaste, composerIdl
 import { ConversationRollout, type ConversationRecord } from './rollout.js';
 import { SpokenStream } from './spokenStream.js';
 import { codexServerWait } from './serverWait.js';
-import { EXEC_REFUSAL, isHelperCall, safetyRulesText, surfaceProblem, toolCallName, toolCallProblem, unmeasuredTools } from './safety.js';
+import { declaresSideMessage, EXEC_REFUSAL, isHelperCall, safetyRulesText, surfaceProblem, toolCallName, toolCallProblem, unmeasuredTools } from './safety.js';
 import { CanaryCache, canaryKey, type CanaryKeyParts } from './canaryCache.js';
 
 /** The private folder, inside the persona folder, that holds one new folder per session. */
@@ -112,6 +112,8 @@ export class CodexConversationSession extends HeldConversationSession<PendingTur
   protected readonly reader: RecordReader;
   /** The session declared its tool list in the record, and it was the measured one. */
   private surfaceSeen = false;
+  /** The catalog side-message tool was declared. The screen is not spoken for the rest of this session. */
+  private screenSpeechMuted = false;
   /** `exec` calls the record shows with no result yet, by call id; whoever's turn they were in, or none's. */
   private readonly openExec = new Set<string>();
   /** Where canary passes are remembered; absent when the session was given no folder for its records. */
@@ -264,7 +266,8 @@ export class CodexConversationSession extends HeldConversationSession<PendingTur
     const pending: PendingTurn = { text, received: false };
     // The reader owns this turn by its prompt: the last prompt row on the screen must be this text, whole.
     const onPhrase = this.options.onPhrase;
-    if (onPhrase && this.terminal.lines) pending.speech = new SpokenStream({ format: this.options.format, prompt: text, onPhrase });
+    // A declared side-message tool can paint words before its call row is read. Those words are not spoken.
+    if (onPhrase && this.terminal.lines && !this.screenSpeechMuted) pending.speech = new SpokenStream({ format: this.options.format, prompt: text, onPhrase });
     return pending;
   }
 
@@ -280,6 +283,12 @@ export class CodexConversationSession extends HeldConversationSession<PendingTur
       if (problem) { logger.warn({ reason: problem }, 'Codex conversation refused at start: its declared tools'); this.fail(this.refusal(problem)); return true; }
       const unmeasured = unmeasuredTools(p.tools);
       if (unmeasured.length) logger.info({ tools: unmeasured }, 'Codex declared tools Nakama never measured: let in, and a call to any of them stops the conversation');
+      // Declared, not called. Mute before the receipt, so a screen read of this turn never starts.
+      if (declaresSideMessage(p.tools) && !this.screenSpeechMuted) {
+        this.screenSpeechMuted = true;
+        pending?.speech?.disable('side-message-declared');
+        logger.info('Codex declared a side-message tool: the screen is not spoken, and a call to it still stops the conversation');
+      }
       this.surfaceSeen = true;
       return false;
     }

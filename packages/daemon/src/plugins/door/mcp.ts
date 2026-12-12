@@ -6,8 +6,9 @@
  * - the `initialize` handshake, which Codex sends (and Claude Code falls back to): `initialize`, then
  *   `notifications/initialized`, then requests with no client name.
  *
- * The bearer token is resolved to a grant by the store, in constant time, before anything else is read; no grant is
- * one 401 whatever the reason. The client name an agent declares at its first opening message (`initialize` or
+ * The bearer token is resolved to a grant by the store, in constant time, before anything else is read. No grant is
+ * one 401, `{ error: "no_connection" }`, whatever the reason: Nakama was reached and this token is not a connection.
+ * A missing token, a wrong one and a disconnected one are that same answer, so none reveals the others. The client name an agent declares at its first opening message (`initialize` or
  * `server/discover`) is pinned on its grant; a later call under another name is `suspended` by the door's decision
  * (H27). Every `tools/call` goes through `DoorTools`, which runs `decideDoorCall`.
  */
@@ -31,8 +32,9 @@ const INSTRUCTIONS = `Nakama's companion, under the grant the streamer accepted 
 
 type WireReply = { status: 200 | 400 | 401; body: unknown } | { status: 202 };
 
-/** The one answer to a missing, malformed or unknown token. */
-const UNAUTHORIZED: WireReply = Object.freeze({ status: 401, body: Object.freeze({ error: 'unauthorized' }) });
+/** Nakama was reached and the token is not a connection. One body for a missing, wrong or disconnected token. */
+export const NO_CONNECTION = Object.freeze({ error: 'no_connection' });
+const UNAUTHORIZED: WireReply = Object.freeze({ status: 401, body: NO_CONNECTION });
 
 /** The token of an `Authorization: Bearer <token>` header; anything else is none. */
 export function bearerOf(header: string | string[] | undefined): string | null {

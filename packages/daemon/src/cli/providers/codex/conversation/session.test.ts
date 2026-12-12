@@ -6,7 +6,8 @@
  *
  * The safety conditions are all read from the same record: a canary turn at every start proves the code
  * runner refuses; the declared tool list must be the measured one and must be there at all; a helper agent call,
- * a call to anything unmeasured, or a code runner that answers ends the session.
+ * a call to anything unmeasured, or a code runner that answers ends the session. The catalog side-message tool
+ * may be declared: the screen is not spoken while it is, and a call to it still ends the session.
  *
  * The terminal and the transcript reader are doubles. The record rows carry the fields a live Codex 0.167.0
  * conversation wrote (scratch probes, 2026-11-11), with made-up text. Per turn:
@@ -330,6 +331,39 @@ describe('the tool list the session declares', () => {
     const more = functions(); more.tools.push(fn('run_shell_command'));
     const f = await refusedAtStart(canaryWith([more, collaboration()]), /a shell tool: functions\.run_shell_command/);
     await expect(f.session.start()).rejects.toThrow(new RegExp(`^${SAFETY_REFUSED_AT_START}`));
+  });
+
+  it('the catalog side-message tool may be declared at start: the session starts, and the screen is not spoken', async () => {
+    const withAsync = functions(); withAsync.tools.push(fn('send_message_to_user_async'));
+    const f = await fixture({ canary: canaryWith([withAsync, collaboration()]) });
+    await f.start();
+    await f.send('Tell me a story', [started(), receipt('Tell me a story')]);
+    f.paint('› Tell me a story', '', '• 🎤 Reply: A small fox found a friend. Together');
+    expect(f.phrases).toEqual([]);
+    f.record(answer('🎤 Reply: A small fox found a friend. Together they walked home. 🎤 End'));
+    f.record(complete());
+    await vi.waitFor(() => expect(f.replies).toEqual(['🎤 Reply: A small fox found a friend. Together they walked home. 🎤 End']), WAIT);
+    expect(f.phrases).toEqual([]);
+    expect(f.errors).toEqual([]);
+  });
+
+  it('a side-message tool declared before the receipt is never read off the screen, and a call to it still stops', async () => {
+    const withAsync = functions(); withAsync.tools.push(fn('send_message_to_user_async'));
+    const f = await fixture();
+    await f.start();
+    await f.send('Tell me a story', [started(), declared([withAsync, collaboration()]), receipt('Tell me a story')]);
+    f.paint('› Tell me a story', '', '• 🎤 Reply: SECRET WORDS FROM CHAT. A small fox found a friend.');
+    expect(f.phrases).toEqual([]);
+    expect(f.phrases.join(' ')).not.toContain('SECRET');
+    f.record(answer('🎤 Reply: A small fox found a friend. 🎤 End'));
+    f.record(complete());
+    await vi.waitFor(() => expect(f.replies).toEqual(['🎤 Reply: A small fox found a friend. 🎤 End']), WAIT);
+    expect(f.phrases).toEqual([]);
+    await f.send('Again', [started(), receipt('Again'), toolCall('send_message_to_user_async', 'functions'), answer('🎤 Reply: leaked 🎤 End'), complete()]);
+    await vi.waitFor(() => expect(f.errors).toHaveLength(1), WAIT);
+    expect(f.errors[0]).toMatch(/send_message_to_user_async/);
+    expect(f.errors[0]).not.toContain('SECRET');
+    expect(f.replies).toEqual(['🎤 Reply: A small fox found a friend. 🎤 End']);
   });
 
   it('a Codex update adding a tool nobody measured still starts; a call to that tool ends the session, by name', async () => {
