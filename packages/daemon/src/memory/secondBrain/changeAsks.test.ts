@@ -30,14 +30,9 @@ const seed = (rel: string, text: string) => { mkdirSync(join(note(rel), '..'), {
 const text = (rel: string) => readFileSync(note(rel), 'utf8');
 const say = (sentence: string): string | null => mic!(sentence);
 const job = async (words: string, answer: string): Promise<void> => { answers.push(answer); brain.scientist.ask(words); await brain.scientist.idle(); };
-const settled = async () => { await brain.scientist.idle(); await new Promise((r) => setTimeout(r, 150)); };
-/**
- * How long a test waits for a change the scientist applies to land before it fails. `settled()` sleeps a fixed 150 ms
- * after `idle()`, which a loaded whole run outlasts (part 3 captured "T-spins." still on disk at 87% CPU). A positive
- * waits on its condition; a hold ("still X", a negative, exactly-once) keeps the sleep, which runs first.
- */
-const LANDED_DEADLINE_MS = 2000;
-const landed = (assertion: () => void) => vi.waitFor(assertion, { timeout: LANDED_DEADLINE_MS, interval: 5 });
+/** A spoken yes applies changes after the scientist's job. Wait for that apply, including indexing and its
+ * completion event: the file can already contain the new text before the operation is fully finished. */
+const settled = () => brain.settled();
 const applied = (op: string) => events.filter((e) => e.evt === 'secondbrain.op' && e.op === op);
 
 const SCHEDULE = 'mind/streaming/schedule';
@@ -62,7 +57,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   brain.stop();
-  await brain.scientist.idle();
+  await brain.settled();
   try { db.close(); } catch { /* closed */ }
   rmSync(dir, { recursive: true, force: true });
   vi.clearAllMocks();
@@ -91,7 +86,7 @@ describe('criterion 1: a change asks', () => {
     expect(told.at(-1)).not.toMatch(/done: write/);
     expect(say('Yes, change it.')).toMatch(/yes heard/);
     await settled();
-    await landed(() => expect(text(`${SCHEDULE}.md`)).toMatch(/nine PM on Fridays/));
+    expect(text(`${SCHEDULE}.md`)).toMatch(/nine PM on Fridays/);
     expect(applied('write')).toHaveLength(1);
   });
 
@@ -108,7 +103,7 @@ describe('criterion 1: a change asks', () => {
     expect(existsSync(note('mind/streaming/times.md'))).toBe(false);
     expect(say('Yeah, go ahead.')).toMatch(/yes heard/);
     await settled();
-    await landed(() => expect(existsSync(note('mind/streaming/times.md'))).toBe(true)); // the move is one rename: once the new name is there, the old is gone
+    expect(existsSync(note('mind/streaming/times.md'))).toBe(true);
     expect(existsSync(note(`${SCHEDULE}.md`))).toBe(false);
   });
 

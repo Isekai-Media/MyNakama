@@ -1,6 +1,6 @@
 {
   "name": "@nakama/kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Nakama's own component kit: every status, card, banner, list and control the app's screens are built from, with a gallery page.",

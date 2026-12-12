@@ -50,6 +50,6 @@ it('health carries version and commit', async () => {
   const app = Fastify();
   try {
     await healthRoute(app, { sbConnected: () => false, sbState: () => 'disconnected', personas: { counts: async () => ({ total: 0, enabled: 0 }) }, manager: { runningCount: () => 0 } } as HealthDeps);
-    expect((await app.inject('/api/health')).json()).toMatchObject({ ok: true, version: '0.1.1', commit: 'dev' });
+    expect((await app.inject('/api/health')).json()).toMatchObject({ ok: true, version: '0.1.2', commit: 'dev' });
   } finally { await app.close(); }
 });

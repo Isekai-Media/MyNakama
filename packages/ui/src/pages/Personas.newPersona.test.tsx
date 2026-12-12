@@ -33,6 +33,7 @@ vi.mock('../store/connection.ts', () => ({ useConnection: (pick: (s: unknown) =>
 vi.mock('../store/species.ts', () => ({ useSpecies: (pick: (s: unknown) => unknown) => pick({ snapshot: { chosen: 'fox' } }) }));
 vi.mock('./personas/defaultPersona.ts', () => ({ useDefaultPersona: (key: string) => { h.defaultKey.push(key); return h.defaultPersona; } }));
 vi.mock('./brainLoad/useBrainLoad.ts', () => ({ useBrainLoadState: () => h.load }));
+vi.mock('../shell/useStreamerFacts.ts', () => ({ useStreamerFacts: () => ({ setUp: false, streamingNow: false }) }));
 import { NewPersonaCard, Personas, wizardDeps } from './Personas.tsx';
 import { NewPersonaWizard } from './personas/wizard/NewPersonaWizard.tsx';
 import { createPersona } from '../api/personas.ts';

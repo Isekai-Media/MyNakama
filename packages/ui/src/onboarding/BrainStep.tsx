@@ -31,7 +31,8 @@ export function signedOutLine(cli: Pick<CompanionCliStatus, 'label' | 'loggedIn'
 /**
  * The brain: the AI CLIs found on this computer, one click and Next. The choice is kept as `companionCli`
  * and the companion thinks with it from then on. A CLI found but signed out says so plainly. None found: the three
- * makers' pages, "Check again" and "Continue without a brain" (never a dead end). Nakama never asks for an API key.
+ * makers' pages, "Check again" and "Continue without a brain" (never a dead end). None found says so, and
+ * tells the user to install the CLI they want. Nakama never installs a CLI and never asks for an API key.
  */
 export function BrainStep({ onAnswer }: { onAnswer: (cli: CompanionCliStatus['id'] | null) => Promise<void> }) {
   const [snapshot, setSnapshot] = useState<CompanionCliSnapshot | null>(null);
@@ -81,13 +82,15 @@ export function BrainStep({ onAnswer }: { onAnswer: (cli: CompanionCliStatus['id
   if (found.length === 0) {
     return (
       <StepShell step="brain" title="It needs a brain to talk."
-        line="Nakama thinks with an AI CLI that you install yourself, and none is on this computer yet. Install one, then check again. Nakama never asks for an API key."
+        line="An agent CLI is required. Nakama is an AI co-host, and it cannot think without one on this computer."
         actions={(
           <>
             {without}
             <Btn variant="primary" size="md" loading={busy} onClick={() => void checkAgain()}>Check again</Btn>
           </>
         )}>
+        <p role="status" className="text-card-title text-ink">No CLI detected</p>
+        <p className="text-body text-ink-muted">Install the CLI you want to use first, then check again. Nakama will not install it for you, and it never asks for an API key.</p>
         <ul className="text-body flex flex-col items-center gap-1">
           {CLI_INSTALL_LINKS.map((l) => <li key={l.label}><ExternalLink href={l.href}>{l.label}</ExternalLink></li>)}
         </ul>

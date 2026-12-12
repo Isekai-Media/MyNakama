@@ -58,9 +58,13 @@ it('a CLI found but signed out says so in a plain sentence', async () => {
   expect(step().some((n) => text(n).includes('Claude Code is installed but not signed in'))).toBe(true);
 });
 
-it('none found: the makers’ pages, Check again, and Continue without a brain (never a dead end)', async () => {
+it('none found: No CLI detected, install it yourself, Check again, and Continue without a brain', async () => {
   await load({ clis: [cli('claude', { installed: false })] });
   expect(shell().props.title).toBe('It needs a brain to talk.');
+  expect(shell().props.line).toMatch(/agent CLI is required/);
+  expect(shell().props.line).toMatch(/AI co-host/);
+  expect(step().some((n) => text(n) === 'No CLI detected')).toBe(true);
+  expect(step().some((n) => text(n).includes('will not install it for you'))).toBe(true);
   expect(button('Check again')).toBeDefined();
   button('Continue without a brain')!.props.onClick();
   expect(h.answer).toHaveBeenCalledWith(null);

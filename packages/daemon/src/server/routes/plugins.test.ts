@@ -202,7 +202,7 @@ describe('W: revoke, DELETE /api/plugins/:id', () => {
     expect((await a.inject({ method: 'GET', url: '/api/plugins' })).json()).toEqual({ requests: [], grants: [] });
     const after = await list(a, token);
     expect(after.statusCode).toBe(401);
-    expect(after.json()).toEqual({ error: 'unauthorized' });
+    expect(after.json()).toEqual({ error: 'no_connection' });
     const again = await a.inject({ method: 'DELETE', url: `/api/plugins/${grantId}` });
     expect(again.statusCode).toBe(404);
     expect(again.json()).toEqual({ error: 'not_found' });

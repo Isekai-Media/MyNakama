@@ -27,17 +27,18 @@ it('a failed route, a network error, another version or a broken shape read as u
   expect(await readBrainLoad()).toBeNull();
 });
 
-// Fix round 1 (review findings 1 and 2).
-it('a contradictory answer is unknown: loaded with something holding, or loaded with a seat still starting or briefed', async () => {
+// Fix round 1 (review findings 1 and 2), then the gave-up seat (2026-12-11): loaded with holding empty and a seat
+// still starting or briefed is the seat the daemon stopped waiting for. The cards need that read to finish Ready.
+it('a contradictory answer is unknown only while loaded and still holding a seat', async () => {
   const s = (step: string) => ({ id: 'data', step, text: 'x', forMs: 1, late: false });
   vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: ['data'], seats: [s('starting')] }));
   expect(await readBrainLoad()).toBeNull();
   vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: ['data'], seats: [] }));
   expect(await readBrainLoad()).toBeNull();
-  vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: [], seats: [s('briefed')] }));
-  expect(await readBrainLoad()).toBeNull();
-  vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: [], seats: [s('starting')] }));
-  expect(await readBrainLoad()).toBeNull();
+  vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: [], seats: [s('briefed')], voice: 'spoke' }));
+  expect(await readBrainLoad()).toMatchObject({ loaded: true, holding: [], seats: [s('briefed')], voice: 'spoke' });
+  vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: [], seats: [s('starting')], voice: 'spoke' }));
+  expect(await readBrainLoad()).toMatchObject({ loaded: true, holding: [], seats: [s('starting')], voice: 'spoke' });
   // silent after loaded is legal
   vi.stubGlobal('fetch', reply({ v: 1, loaded: true, holding: [], seats: [s('silent'), s('ready')] }));
   expect(await readBrainLoad()).not.toBeNull();

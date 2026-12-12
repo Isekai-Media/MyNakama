@@ -5,7 +5,7 @@
  * `tools` are namespaces; `exec`'s own declaration lists the tools nested in it under "### `name`" headings.
  */
 import { describe, expect, it } from 'vitest';
-import { CONVERSATION_SURFACE, EXEC_REFUSAL, surfaceProblem, toolCallProblem, TURN_SURFACE, unmeasuredTools } from './safety.js';
+import { CONVERSATION_SURFACE, declaresSideMessage, EXEC_REFUSAL, surfaceProblem, toolCallProblem, TURN_SURFACE, unmeasuredTools } from './safety.js';
 import { judgeTurnRecord } from '../turnRecord.js';
 import { codexTurnRows } from '../../../../testSupport/codexRecordDouble.js';
 import { safetyRefusal, SAFETY_REFUSED_AT_START, SAFETY_STOPPED_TURN } from '../../conversation/refusal.js';
@@ -89,11 +89,18 @@ describe('the declared surface', () => {
     expect(surfaceProblem([functions()], TURN_SURFACE)).toBeUndefined();
   });
 
-  it('the held conversation refuses it declared: its words could be spoken off the screen before the record row is read', () => {
-    expect(surfaceProblem([withAsync(), collaboration()])).toMatch(/a side message to the user: functions\.send_message_to_user_async/);
-    expect(surfaceProblem([withAsync(), collaboration()], CONVERSATION_SURFACE)).toMatch(/send_message_to_user_async/);
-    // Absent (gpt-6-astra, a conversation model) passes as before.
+  it('the held conversation may declare it: the screen is not spoken, and a call still stops', () => {
+    // Codex 0.177.1 with gpt-6.3-astra declares this on the conversation launch (the Start that closed the brain).
+    expect(surfaceProblem([withAsync(), collaboration()])).toBeUndefined();
+    expect(surfaceProblem([withAsync(), collaboration()], CONVERSATION_SURFACE)).toBeUndefined();
+    const v177 = () => ({ type: 'namespace', name: 'functions', tools: [exec(), fn('wait'), fn('request_user_input_async'), fn('list_agent_models'), fn('send_message_to_user_async')] });
+    expect(surfaceProblem([v177(), collaboration()])).toBeUndefined();
+    expect(declaresSideMessage([withAsync(), collaboration()])).toBe(true);
+    expect(declaresSideMessage([v177(), collaboration()])).toBe(true);
+    expect(unmeasuredTools([withAsync(), collaboration()])).toEqual([]);
+    // Absent (a model whose catalog does not name it) passes as before, and the screen stays spoken.
     expect(surfaceProblem(measured())).toBeUndefined();
+    expect(declaresSideMessage(measured())).toBe(false);
   });
 
   it('only that one catalog tool, under functions, of its measured kind: a sibling or any other unknown tool still stops', () => {
@@ -102,8 +109,10 @@ describe('the declared surface', () => {
     expect(surfaceProblem([plus(fn('send_user_message_async'))], TURN_SURFACE)).toMatch(/not expected: functions\.send_user_message_async/);
     expect(surfaceProblem([plus(fn('send_user_message_async')), collaboration()])).toMatch(/send_user_message_async/);
     expect(surfaceProblem([plus(fn('a_tool_from_tomorrow'))], TURN_SURFACE)).toMatch(/a_tool_from_tomorrow/);
-    // Of another kind, it stops.
+    // Of another kind, it stops, on the per-turn list and on the conversation.
     expect(surfaceProblem([plus({ ...fn('send_message_to_user_async'), type: 'custom' })], TURN_SURFACE)).toMatch(/another kind: functions\.send_message_to_user_async/);
+    expect(surfaceProblem([plus({ ...fn('send_message_to_user_async'), type: 'custom' }), collaboration()])).toMatch(/another kind/);
+    expect(declaresSideMessage([plus({ ...fn('send_message_to_user_async'), type: 'custom' }), collaboration()])).toBe(false);
     // In another namespace, or as a namespace of its own, it stops.
     expect(surfaceProblem([functions(), { type: 'namespace', name: 'messages', tools: [fn('send_message_to_user_async')] }], TURN_SURFACE)).toMatch(/messages/);
     // Declared twice, it stops.

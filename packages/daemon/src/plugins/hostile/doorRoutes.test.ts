@@ -407,7 +407,7 @@ describe('the plugin door\'s hostile cases at its routes', () => {
     expect(window.statusCode).toBe(200);
     const next = await tool(s.app, token, 'companion_skills');
     expect(next.statusCode).toBe(401);
-    expect(next.json()).toEqual({ error: 'unauthorized' });
+    expect(next.json()).toEqual({ error: 'no_connection' });
     expect(await grants(s.app)).toEqual([]);
     expect(s.converse).not.toHaveBeenCalled();
   });
