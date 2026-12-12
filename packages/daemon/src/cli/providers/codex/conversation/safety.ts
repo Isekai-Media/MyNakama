@@ -60,12 +60,14 @@ const MEASURED_SURFACE_0177: Readonly<Record<string, Readonly<Record<string, Kin
  * send_message_to_user_async` does not take it off (the feature reads "under development, false" and the tool is
  * declared all the same), and only a replaced model catalog would. What it is (its own declaration and its handler,
  * `core/src/tools/handlers/send_message_to_user_async.rs`): one `message` string sent to the user mid-turn,
- * returning at once; no file, shell, network or agent. So on the per-turn list only (`TURN_SURFACE.catalogTools`,
- * whose line cannot avoid it) it may be declared or absent, of this kind, in this namespace only, and a call to it
- * is still a stop (`toolCallProblem`): its words would reach the user past the answer Nakama reads. The held
- * conversation does not allow it declared (review, 2026-11-18): its screen is spoken as it appears, so a side
- * message could be said before the record row that names the call is read. A conversation on a model that declares
- * it fails safe at its self-check. Any other tool that is not measured still stops the brain.
+ * returning at once; no file, shell, network or agent. Codex 0.177.1 with gpt-6.3-astra declares it on the
+ * conversation launch as well (measured 2026-12-11: the brain closed at start on this one name). It may be
+ * declared or absent, of this kind, in this namespace only, on the per-turn list and on both conversation lists
+ * (`catalogTools`). A call to it is still a stop (`toolCallProblem`): its words would reach the user past the
+ * answer Nakama reads. While a conversation has declared it, the screen is not spoken (session.ts): the review
+ * of 2026-11-18 refused the declaration because a side message could be said before the call row was read, and
+ * muting the screen is what makes the declaration safe. A sibling name, another kind, another namespace, or a
+ * second copy still stops the start. Any other tool that is not measured still stops the brain.
  */
 const CATALOG_TOOLS: Readonly<Record<string, Readonly<Record<string, Kind>>>> = {
   functions: fnTools('send_message_to_user_async'),
@@ -104,11 +106,14 @@ const HELPER_NAMESPACE = 'collaboration';
 /** Own names only: a tool called `constructor` or `toString` is not a measured one. */
 const helperTool = (name: string): boolean => Object.hasOwn(MEASURED_SURFACE[HELPER_NAMESPACE]!, name);
 
-/** What a conversation session declares: the code runner's namespace and the helper agents, exactly. No catalog
- *  tool: a side message there could be spoken off the screen before Nakama reads its call. */
-export const CONVERSATION_SURFACE: MeasuredSurface = { spaces: MEASURED_SURFACE, core: CORE };
-/** Every list a conversation session was measured declaring, oldest first: a declared list must be exactly one of them. */
-export const CONVERSATION_SURFACES: readonly MeasuredSurface[] = [CONVERSATION_SURFACE, { spaces: MEASURED_SURFACE_0177, core: CORE }];
+/** What a conversation session declares: the code runner's namespace and the helper agents, plus the catalog
+ *  side-message tool, which may be absent. While that tool is declared the screen is not spoken, and a call stops. */
+export const CONVERSATION_SURFACE: MeasuredSurface = { spaces: MEASURED_SURFACE, core: CORE, catalogTools: CATALOG_TOOLS };
+/** Every list a conversation session was measured declaring, oldest first. The catalog tool may be on any of them. */
+export const CONVERSATION_SURFACES: readonly MeasuredSurface[] = [
+  CONVERSATION_SURFACE,
+  { spaces: MEASURED_SURFACE_0177, core: CORE, catalogTools: CATALOG_TOOLS },
+];
 /** What a per-turn role declares, measured on Codex 0.167.0: the code runner's
  *  namespace alone. Four tools on the persona's model, three on the small one, plus the catalog tool its line falls
  *  to with the catalog's default model. */
@@ -218,8 +223,16 @@ function compare(declared: ReadonlyMap<string, string>, namespaces: readonly str
     ...(nested ?? []).filter((name) => !MEASURED_NESTED.includes(name))];
   const core = Object.entries(surface.core ?? {});
   const missing = core.filter(([key]) => !declared.has(key)).map(([key]) => key);
-  const otherKind = core.filter(([key, kind]) => declared.has(key) && declared.get(key) !== kind).map(([key]) => key);
+  const otherKind = [...core, ...optional].filter(([key, kind]) => declared.has(key) && declared.get(key) !== kind).map(([key]) => key);
   return { extra, missing, otherKind };
+}
+
+/** The declared list holds the catalog side-message tool, of its measured kind. A conversation that does
+ *  leaves the screen unspoken (session.ts). A wrong kind is not this: the list is refused before it is asked. */
+export function declaresSideMessage(tools: unknown): boolean {
+  const list = readList(tools);
+  if (typeof list === 'string') return false;
+  return Object.entries(CATALOG_TOOLS.functions!).some(([name, kind]) => list.declared.get(`functions.${name}`) === kind);
 }
 
 /**

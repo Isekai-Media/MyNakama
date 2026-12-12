@@ -1,6 +1,6 @@
 {
   "name": "@nakama/contracts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Every type and constant that crosses the daemon's sockets or HTTP, declared once.",

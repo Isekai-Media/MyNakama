@@ -57,6 +57,14 @@ describe('what an agent must be told (probe P2)', () => {
     expect(text).not.toMatch(/Bearer [A-Za-z0-9_-]{20,}/);
     expect(text).toContain('Keep the token out of every reply and log');
   });
+  it('tells the agent to keep the token, and to delete it only on no_connection', () => {
+    expect(text).toContain('Store it in your own secret store');
+    expect(text).toContain('after a reboot, after Nakama restarts');
+    expect(text).toContain('{ "error": "no_connection" }');
+    expect(text).toContain('Delete your copy only when you sent the stored token and got that answer');
+    expect(text).toContain('Nakama still starting, and a network failure do not return it');
+    expect(text).not.toContain('delete the file when you are done');
+  });
 });
 
 describe('the companion\'s name (H17)', () => {

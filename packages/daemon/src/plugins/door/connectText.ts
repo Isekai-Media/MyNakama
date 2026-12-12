@@ -13,6 +13,7 @@ import {
   PLUGIN_TELL_BUDGET, PLUGIN_TELL_MAX_CHARS, toolInputSchema, type DoorArg,
 } from '@nakama/contracts/plugin';
 import { PLUGIN_ABOUT_MAX_CHARS, plainWords } from './doorStore.js';
+import { NO_CONNECTION } from './mcp.js';
 
 /** The file's name under the daemon's data folder (`~/.nakama/connect.md`). */
 export const CONNECT_FILE = 'connect.md';
@@ -107,7 +108,9 @@ export function connectText(facts: DoorFacts): string {
     '',
     '## 2. Collect your token, once',
     '',
-    `Poll \`GET ${facts.collect.url}\` with the header \`${facts.collect.header}: <claim>\`. It answers a \`status\`: ${facts.collect.statuses.join(', ')}. The answer that reads \`accepted\` carries \`token\` exactly once. Keep the token out of every reply and log: hold it in a scratch file and delete the file when you are done.`,
+    `Poll \`GET ${facts.collect.url}\` with the header \`${facts.collect.header}: <claim>\`. It answers a \`status\`: ${facts.collect.statuses.join(', ')}. The answer that reads \`accepted\` carries \`token\` exactly once. Keep the token out of every reply and log. Store it in your own secret store and keep using it after a reboot, after Nakama restarts, and across your own sessions. This file never holds it.`,
+    '',
+    `On a later call, send the stored token. When Nakama is up and that token is not a connection, it answers 401 with \`{ "error": "${NO_CONNECTION.error}" }\`. That is the same answer for a missing token, a wrong one, and one the user disconnected in Nakama. Delete your copy only when you sent the stored token and got that answer. A reboot, Nakama still starting, and a network failure do not return it: keep the token and try again once Nakama is up. The user removes a connection in Nakama; nothing you send can.`,
     '',
     '## 3. Register Nakama with your CLI',
     '',

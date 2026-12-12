@@ -3,7 +3,8 @@
  * the additive `voice`: the conversation voice's first line since the last On).
  *
  * A read that fails, times out, answers another version, breaks the shape or contradicts itself (loaded while a seat
- * is still holding, starting or briefed) is `null`: unknown, never ready. A daemon older than `voice` reads as off.
+ * is still listed in `holding`) is `null`: unknown, never ready. A seat left at starting or briefed once `holding` is
+ * empty is kept: the daemon gave up on it and the cards read the boot as through. A daemon older than `voice` reads as off.
  */
 import { BRAIN_LOAD_ROUTE, SEAT_STEPS, VOICE_SPOOL, type BrainLoad, type BrainLoadSeat, type SeatStep, type VoiceSpool } from '@nakama/contracts/brain';
 import { daemonHttpUrl } from '../lib/daemon.ts';
@@ -27,10 +28,11 @@ function parse(body: unknown): BrainLoad | null {
   if (typeof o !== 'object' || o === null || o.v !== 1 || typeof o.loaded !== 'boolean') return null;
   if (!Array.isArray(o.holding) || !o.holding.every((h) => typeof h === 'string')) return null;
   if (!Array.isArray(o.seats) || !o.seats.every(isSeat)) return null;
-  // `silent` after loaded is legal (it checked in, then went quiet); still holding, starting or briefed is not.
+  // `silent` after loaded is legal (it checked in, then went quiet). Loaded while `holding` still names a seat
+  // contradicts itself. A seat still starting or briefed with nothing held was given up on (`missed`): keep it.
   const voice = o.voice === undefined ? 'off' : o.voice;
   if (!(VOICE_SPOOL as readonly unknown[]).includes(voice)) return null;
-  if (o.loaded && (o.holding.length > 0 || (o.seats as BrainLoadSeat[]).some((s) => s.step === 'starting' || s.step === 'briefed'))) return null;
+  if (o.loaded && o.holding.length > 0) return null;
   return { v: 1, loaded: o.loaded, holding: o.holding as string[], seats: o.seats as BrainLoadSeat[], voice: voice as VoiceSpool };
 }
 

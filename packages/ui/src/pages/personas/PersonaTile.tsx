@@ -18,7 +18,7 @@ import { useMicInstallBlock } from '../../voice/micRule.tsx';
  * another is on its way); its mic is the one talk mic (slice B); Edit and Open chat go to the persona's pages. The
  * default persona (the one the Overview's Start starts) carries the Default badge; every other one offers Make default.
  */
-export function PersonaTile({ persona, settingsBrain, load, companion, turningOn, held, onPower, onDelete, isDefault = false, onMakeDefault, defaultHeld = false }: {
+export function PersonaTile({ persona, settingsBrain, load, companion, turningOn, held, onPower, onDelete, isDefault = false, onMakeDefault, defaultHeld = false, streamingNow }: {
   persona: BrainPersonaConfig;
   settingsBrain: SettingsBrainRead;
   load: BrainLoad | null | undefined;
@@ -33,6 +33,8 @@ export function PersonaTile({ persona, settingsBrain, load, companion, turningOn
   onMakeDefault?: (id: string) => void;
   /** Another Make default is on its way: this one takes no press until it settles. */
   defaultHeld?: boolean;
+  /** Stream mode, from the Personas page. False keeps an unbriefed Chat seat off this card's warning line. */
+  streamingNow?: boolean;
 }) {
   const navigate = useNavigate();
   const runtime = useRuntime((s) => s.byId[persona.id]);
@@ -41,7 +43,7 @@ export function PersonaTile({ persona, settingsBrain, load, companion, turningOn
   const asking = useBrainQuestion(persona.id);
   const talk = useTalk();
   const owner = useTalkOwner((s) => s.present);
-  const view = personaCardView({ persona, settingsBrain, runtime, warmup, load, turningOn });
+  const view = personaCardView({ persona, settingsBrain, runtime, warmup, load, turningOn, streamingNow });
   const install = useMicInstallBlock();
   const asIs = personaMic(persona.id, talk, owner);
   /** The one mic rule (G2): without the voice engine a mic that is off cannot be turned on, and its hint says why

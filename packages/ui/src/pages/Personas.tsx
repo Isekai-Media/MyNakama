@@ -10,6 +10,7 @@ import { useSettingsBrain } from '../store/settingsBrain.ts';
 import type { SystemIssue } from '../adapters/issues.ts';
 import { AppPage } from '../shell/AppPage.tsx';
 import { useBrainLoadState } from './brainLoad/useBrainLoad.ts';
+import { useStreamerFacts } from '../shell/useStreamerFacts.ts';
 import { NewPersonaCard } from './personas/NewPersonaCard.tsx';
 import { PersonaTile } from './personas/PersonaTile.tsx';
 import { useDefaultPersona } from './personas/defaultPersona.ts';
@@ -73,6 +74,7 @@ export function Personas() {
   // The default persona, read again whenever the list changes (a delete can move it to the fallback).
   const defaultPersona = useDefaultPersona(order.join(','), refresh);
   const load = useBrainLoadState(`${order.filter((id) => byId[id]?.enabled).join(',')}|${togglePending?.id ?? ''}`);
+  const { streamingNow } = useStreamerFacts();
 
   useEffect(() => {
     void refresh();
@@ -151,6 +153,7 @@ export function Personas() {
                 persona={persona}
                 settingsBrain={settingsBrain}
                 load={load}
+                streamingNow={streamingNow}
                 companion={companion ?? id}
                 turningOn={togglePending?.id === id && togglePending.on}
                 held={togglePending !== null}

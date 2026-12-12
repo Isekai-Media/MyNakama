@@ -81,6 +81,23 @@ describe('the power and the spool-up (slice A)', () => {
     // A failed warm-up keeps its own line, which outranks the warning.
     expect(personaCardView(input({ runtime: on, load: load({ voice: 'off' }), warmup: { personaId: 'host', status: 'failed', detail: 'Warm-up failed: x.' } as never })).detailTone).toBe('error');
   });
+  it('stream mode off: Chat left at starting after the hello is not a warning, and the steps are ready', () => {
+    const on = { state: 'running' as const };
+    const live = load({
+      voice: 'spoke',
+      seats: [
+        { id: 'brain', step: 'ready', text: 'checked in and ready', forMs: 1, late: false },
+        { id: 'chat', step: 'starting', text: 'starting its CLI', forMs: 1, late: true },
+        { id: 'data', step: 'ready', text: 'checked in and ready', forMs: 1, late: false },
+      ],
+    });
+    const quiet = personaCardView(input({ runtime: on, load: live, streamingNow: false }));
+    expect(quiet.detail).toBeUndefined();
+    expect(quiet.voice).toBe('spoke');
+    expect(quiet.seats.map((s) => s.step)).toEqual(['ready', 'ready', 'ready']);
+    expect(personaCardView(input({ runtime: on, load: live })).detail).toMatch(/Chat did not check in/);
+    expect(personaCardView(input({ runtime: on, load: live, streamingNow: true })).detail).toMatch(/Chat did not check in/);
+  });
   it('a seat holding things up is its warning line; a process error outranks it', () => {
     const late = load({ loaded: false, holding: ['data'], seats: [{ id: 'data', step: 'briefed', text: 'has its brief, waiting for its check-in', forMs: 52_000, late: true }] });
     expect(personaCardView(input({ runtime: { state: 'running' }, load: late }))).toMatchObject({ detail: 'Held up by Data Scientist: has its brief, waiting for its check-in.', detailTone: 'warning' });
