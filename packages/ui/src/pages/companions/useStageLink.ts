@@ -44,6 +44,7 @@ export function useStageLink() {
   // the first choice; the saved world itself is kept, so the OBS world is back once OBS connects.
   const saved = setup?.overlayWorld ?? null;
   const world = (saved && (stages.length === 0 || stages.some((w) => w.id === saved)) ? saved : stages[0]?.id) ?? saved;
+  // The stream size. Desktop mode does not read it: the studio shows the primary screen and does not save that over this.
   const size: OverlaySize = setup?.overlaySize ?? suggestedSize(displays);
   const screen: Pixels | null = mainScreen(displays) ?? windowScreen();
   return {

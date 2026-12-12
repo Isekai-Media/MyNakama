@@ -1,14 +1,14 @@
 import type { LibraryWorld } from '../../api/avatar.ts';
 import { LIGHTING, STUDIO_COPY, type LightingChoice } from '../../lib/companionStudio.ts';
-import { OVERLAY_SIZES, sizeLabel, stageChoiceLabel, type OverlaySize, type Pixels } from '../../lib/streamerSetup.ts';
+import { OVERLAY_SIZES, desktopStage, pixelLabel, sizeLabel, stageChoiceLabel, type OverlaySize, type Pixels } from '../../lib/streamerSetup.ts';
 import { Switch } from '../settings/rows/Row.tsx';
 import { FrameCapControl } from '../../components/FrameCapControl.tsx';
 import { ObsSources, type ObsSourcesProps } from './ObsSources.tsx';
 
 const SELECT = 'px-2.5 py-1.5 rounded-lg bg-surface-raised border border-line text-ink text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70';
 const LABEL = 'text-[10px] font-semibold text-ink-muted uppercase tracking-wider';
-/** Why the OBS-only options are greyed while the companion is drawn on the desktop. */
-export const DESKTOP_GREYED_LINE = 'For the OBS scene: the desktop companion is drawn on your screen, so stage size and the face cam do not apply.';
+/** Why the stage size is locked, and the face cam greyed, while the companion is drawn on the desktop. */
+export const DESKTOP_GREYED_LINE = 'Desktop mode follows your primary screen: the stage size is that resolution, and the face cam does not apply.';
 
 export interface StripProps {
   stages: readonly LibraryWorld[];
@@ -27,8 +27,8 @@ export interface StripProps {
   facecam: { shown: boolean; onShown: (on: boolean) => void; onReset: () => void; custom: boolean } | null;
   /** The OBS environment's scene list and marks, while the OBS world is chosen (absent elsewhere). */
   obs?: ObsSourcesProps | null;
-  /** Desktop mode is on (the companion is drawn on the desktop): the stage size and the face cam are greyed. The world,
-   *  lighting, shadow and frame rate stay as they are. */
+  /** Desktop mode is on (the companion is drawn on the desktop): the stage size shows the primary screen and cannot
+   *  be changed, and the face cam is greyed. The world, lighting, shadow and frame rate stay as they are. */
   desktop?: boolean;
 }
 
@@ -36,8 +36,11 @@ export interface StripProps {
  *  stage), the lighting (time of day, one dropdown), the stage size, the shadow of this world and, on a world with one, the face-cam
  *  frame (show it over the preview, Reset it to the world's box), and the scene's frame rate (the same FrameCapControl
  *  as Settings › Streamer; the OBS overlay and the preview below both draw at it). The size is what the OBS Browser
- *  Source is set to, so the preview below is that frame. No companion setting belongs here. */
+ *  Source is set to, so the preview below is that frame. In desktop mode that size is the primary screen instead,
+ *  and choosing one is not offered: the saved stream size is left as it is. No companion setting belongs here. */
 export function StudioStrip(p: StripProps) {
+  const desktopPixels = desktopStage(p.screen);
+  const desktopValue = `${desktopPixels.width}x${desktopPixels.height}`;
   return (
     <div role="group" aria-label={STUDIO_COPY.environment} className="flex flex-wrap items-center gap-x-5 gap-y-2">
       <span className="text-[10px] font-semibold text-ink uppercase tracking-wider">{STUDIO_COPY.environment}</span>
@@ -69,10 +72,14 @@ export function StudioStrip(p: StripProps) {
       </label>
       <label data-group="stage-size" className={`flex items-center gap-2 ${p.desktop ? 'opacity-50' : ''}`} title={p.desktop ? DESKTOP_GREYED_LINE : undefined}>
         <span className={LABEL}>Stage size</span>
-        <select aria-label="Stage size" value={p.size} disabled={p.desktop} onChange={(e) => p.onSize(e.target.value as OverlaySize)} className={`${SELECT} disabled:cursor-not-allowed`}>
-          {OVERLAY_SIZES.map((s) => (
-            <option key={s} value={s}>{sizeLabel(s, p.screen)}</option>
-          ))}
+        <select aria-label="Stage size" value={p.desktop ? desktopValue : p.size} disabled={p.desktop} onChange={(e) => { if (!p.desktop) p.onSize(e.target.value as OverlaySize); }} className={`${SELECT} disabled:cursor-not-allowed`}>
+          {p.desktop ? (
+            <option value={desktopValue}>{pixelLabel(desktopPixels)}</option>
+          ) : (
+            OVERLAY_SIZES.map((s) => (
+              <option key={s} value={s}>{sizeLabel(s, p.screen)}</option>
+            ))
+          )}
         </select>
       </label>
       <div className="flex items-center gap-2" title={STUDIO_COPY.shadowSentence}>
