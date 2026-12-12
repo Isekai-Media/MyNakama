@@ -11,7 +11,7 @@
  * `server/discover`) is pinned on its grant; a later call under another name is `suspended` by the door's decision
  * (H27). Every `tools/call` goes through `DoorTools`, which runs `decideDoorCall`.
  */
-import { DOOR_REFUSAL_TEXT, DOOR_TOOLS, DOOR_TOOL_NAMES, toolInputSchema, type PluginGrant } from '@nakama/contracts/plugin';
+import { AGENT_SPEECH, DOOR_REFUSAL_TEXT, DOOR_TOOLS, DOOR_TOOL_NAMES, toolInputSchema, type PluginGrant } from '@nakama/contracts/plugin';
 import { logger } from '../../core/logger.js';
 import { DAEMON_VERSION } from '../../version.js';
 import { declaredNameOf, type DoorStore } from './doorStore.js';
@@ -26,7 +26,8 @@ const DISCOVER_TTL_MS = 60 * 60_000;
 const SERVER_NAME = 'nakama';
 const META = 'io.modelcontextprotocol/';
 const INSTRUCTIONS = `Nakama's companion, under the grant the streamer accepted for you. Tools: ${DOOR_TOOL_NAMES.join(', ')}. `
-  + 'Call companion_skills first for the moves you may ask for; every call is decided by the door, and a refusal says why.';
+  + 'Call companion_skills first for the moves you may ask for; every call is decided by the door, and a refusal says why. '
+  + AGENT_SPEECH;
 
 type WireReply = { status: 200 | 400 | 401; body: unknown } | { status: 202 };
 

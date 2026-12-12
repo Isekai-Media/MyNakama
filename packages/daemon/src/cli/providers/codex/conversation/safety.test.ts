@@ -5,7 +5,7 @@
  * `tools` are namespaces; `exec`'s own declaration lists the tools nested in it under "### `name`" headings.
  */
 import { describe, expect, it } from 'vitest';
-import { CONVERSATION_SURFACE, EXEC_REFUSAL, surfaceProblem, toolCallProblem, TURN_SURFACE } from './safety.js';
+import { CONVERSATION_SURFACE, EXEC_REFUSAL, surfaceProblem, toolCallProblem, TURN_SURFACE, unmeasuredTools } from './safety.js';
 import { judgeTurnRecord } from '../turnRecord.js';
 import { codexTurnRows } from '../../../../testSupport/codexRecordDouble.js';
 import { safetyRefusal, SAFETY_REFUSED_AT_START, SAFETY_STOPPED_TURN } from '../../conversation/refusal.js';
@@ -33,21 +33,53 @@ describe('the declared surface', () => {
     expect(surfaceProblem([functions(exec([...NESTED, 'web__run'])), collaboration()])).toMatch(/web search/);
   });
 
-  it('any other tool, namespace or nested tool that was not measured refuses, by name', () => {
-    expect(surfaceProblem([...measured(), { type: 'namespace', name: 'shell', tools: [fn('run')] }])).toMatch(/shell/);
-    const more = functions(); more.tools.push(fn('read_file'));
-    expect(surfaceProblem([more, collaboration()])).toMatch(/functions\.read_file/);
-    expect(surfaceProblem([functions(exec([...NESTED, 'mcp__codex_tui__read_thread'])), collaboration()])).toMatch(/mcp__codex_tui__read_thread/);
-    expect(surfaceProblem([...measured(), { type: 'namespace', name: 'constructor', tools: [] }])).toMatch(/constructor/);
+  it('a Codex update that adds a tool nobody measured starts: declared is not called, and a call to it still stops the brain', () => {
+    // A simulated "Codex 0.178": the 0.177.1 list plus a tool of no dangerous family, in a measured namespace, a namespace of its own, and nested in exec.
+    const v178 = () => ({ type: 'namespace', name: 'functions', tools: [exec([...NESTED, 'view_image']), fn('wait'), fn('request_user_input_async'), fn('list_agent_models'), fn('summarize_thread')] });
+    expect(surfaceProblem([v178(), collaboration()])).toBeUndefined();
+    expect(surfaceProblem([v178(), collaboration(), { type: 'namespace', name: 'memories', tools: [fn('recall')] }])).toBeUndefined();
+    expect(unmeasuredTools([v178(), collaboration()])).toEqual(['functions.summarize_thread', 'view_image']);
+    expect(unmeasuredTools(measured())).toEqual([]);
+    expect(toolCallProblem({ type: 'function_call', name: 'summarize_thread', namespace: 'functions' })).toMatch(/never measured \(functions\.summarize_thread\)/);
+    expect(toolCallProblem({ type: 'function_call', name: 'recall', namespace: 'memories' })).toMatch(/never measured \(memories\.recall\)/);
   });
 
-  it('a measured tool that is missing, or of another kind, refuses too: the surface must be the measured one', () => {
+  it('a new tool of a dangerous family is refused, with the tool and its family named', () => {
+    const plus = (...tools: object[]) => { const f = functions(); f.tools.push(...(tools as never[])); return [f, collaboration()]; };
+    expect(surfaceProblem(plus(fn('run_shell_command')))).toMatch(/a shell tool: functions\.run_shell_command/);
+    expect(surfaceProblem(plus({ type: 'local_shell', name: 'local' }))).toMatch(/a shell tool: functions\.local/);
+    expect(surfaceProblem(plus(fn('write_file')))).toMatch(/a file-writing tool: functions\.write_file/);
+    expect(surfaceProblem(plus(fn('fetch_url')))).toMatch(/a network tool: functions\.fetch_url/);
+    expect(surfaceProblem(plus({ type: 'web_search', name: 'search' }))).toMatch(/a network tool: functions\.search/);
+    expect(surfaceProblem(plus(fn('delegate_task')))).toMatch(/an agent tool: functions\.delegate_task/);
+    expect(surfaceProblem([...measured(), { type: 'namespace', name: 'shell', tools: [fn('run')] }])).toMatch(/a shell tool: shell/);
+    expect(surfaceProblem([functions(exec([...NESTED, 'apply_edits'])), collaboration()])).toMatch(/a file-writing tool: apply_edits/);
+    // A new helper-agent tool is let in (every call in that namespace already stops); a shell there is not.
+    const helpers = collaboration(); helpers.tools.push(fn('close_agent'));
+    expect(surfaceProblem([functions(), helpers])).toBeUndefined();
+    helpers.tools.push(fn('agent_shell'));
+    expect(surfaceProblem([functions(), helpers])).toMatch(/a shell tool: collaboration\.agent_shell/);
+    // Two at once: each family is named.
+    expect(surfaceProblem(plus(fn('run_shell_command'), fn('fetch_url')))).toMatch(/a shell tool: functions\.run_shell_command; a network tool: functions\.fetch_url/);
+  });
+
+  it('the lists Codex 0.167 to 0.175 and 0.177.1 declare still pass, in any order', () => {
+    const v177 = () => ({ type: 'namespace', name: 'functions', tools: [exec(), fn('wait'), fn('request_user_input_async'), fn('list_agent_models')] });
+    for (const list of [measured(), [v177(), collaboration()], [collaboration(), v177()]]) expect(surfaceProblem(list)).toBeUndefined();
+    // list_agent_models is measured on the 0.177.1 list only, and a call to it still stops the conversation.
+    expect(toolCallProblem({ type: 'function_call', name: 'list_agent_models', namespace: 'functions' })).toMatch(/never measured/);
+    expect(toolCallProblem({ type: 'function_call', name: 'list_agent_models' })).toMatch(/never measured/);
+  });
+
+  it('the startup check\'s exec gone, or of another kind, refuses by name; a measured tool gone otherwise does not', () => {
+    const noExec = functions(); noExec.tools.shift();
+    expect(surfaceProblem([noExec, collaboration()])).toMatch(/no longer declares functions\.exec/);
+    expect(surfaceProblem([collaboration()])).toMatch(/functions\.exec/);
+    expect(surfaceProblem([functions({ ...exec(), type: 'function' } as never), collaboration()])).toMatch(/functions\.exec as another kind/);
     const fewer = functions(); fewer.tools.pop();
-    expect(surfaceProblem([fewer, collaboration()])).toMatch(/request_user_input_async/);
-    expect(surfaceProblem([functions()])).toMatch(/collaboration/);
-    const other = functions(); other.tools[1] = { ...fn('wait'), type: 'custom' };
-    expect(surfaceProblem([other, collaboration()])).toMatch(/wait/);
-    expect(surfaceProblem([functions(exec(NESTED.slice(1))), collaboration()])).toMatch(/apply_patch/);
+    expect(surfaceProblem([fewer, collaboration()])).toBeUndefined();
+    expect(surfaceProblem([functions()])).toBeUndefined();
+    expect(surfaceProblem([functions(exec(NESTED.slice(1))), collaboration()])).toBeUndefined();
   });
 
   it('the model-catalog tool send_message_to_user_async (gpt-6.2-sol/astra, measured 2026-11-18) may be declared or absent on the per-turn list', () => {
@@ -58,7 +90,7 @@ describe('the declared surface', () => {
   });
 
   it('the held conversation refuses it declared: its words could be spoken off the screen before the record row is read', () => {
-    expect(surfaceProblem([withAsync(), collaboration()])).toMatch(/not expected: functions\.send_message_to_user_async/);
+    expect(surfaceProblem([withAsync(), collaboration()])).toMatch(/a side message to the user: functions\.send_message_to_user_async/);
     expect(surfaceProblem([withAsync(), collaboration()], CONVERSATION_SURFACE)).toMatch(/send_message_to_user_async/);
     // Absent (gpt-6-astra, a conversation model) passes as before.
     expect(surfaceProblem(measured())).toBeUndefined();
@@ -85,7 +117,7 @@ describe('the declared surface', () => {
   });
 
   it('a name from the record is shown bounded and without anything but name characters', () => {
-    const problem = surfaceProblem([...measured(), { type: 'namespace', name: 'evil\n\x1b[2J<script>' + 'x'.repeat(500), tools: [] }])!;
+    const problem = surfaceProblem([...measured(), { type: 'namespace', name: 'shell\n\x1b[2J<script>' + 'x'.repeat(500), tools: [] }])!;
     expect(problem).not.toMatch(/[\n\x1b<>]/);
     expect(problem.length).toBeLessThan(260);
   });

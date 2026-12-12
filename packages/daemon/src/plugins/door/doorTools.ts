@@ -6,9 +6,11 @@
  * What acts now, on what the daemon already holds:
  * - `companion_skills`: the book in force's open rows that move the body or set its mood (`actOfSkillTarget`).
  * - `companion_do`: one of those rows, resolved by the book's own resolver, sent through the body's one door
- *   (`CompanionBody.move`) stamped `agent` (`PLUGIN_BODY_SOURCE`). A seat row is never an agent's.
+ *   (`CompanionBody.move`) stamped `agent` (`PLUGIN_BODY_SOURCE`). A seat row is never an agent's. `sent` means a
+ *   companion page took it (the engine's own answer, `CompanionBody.answerOf`); a refusal, or no page answering, is
+ *   `refused` with the reason.
  * - `companion_show`: R7's status-to-move cue (`avatar/agentCues.ts`), through the same door.
- * - `companion_state`: the body's own line and mood, whether the floor is free, the level, and the agent's own lines.
+ * - `companion_state`: the body's own line and mood, whether the floor is free, the level, the user's spoken-beats choice, and the agent's own lines.
  *
  * What is wired and not voiced: `companion_say` and `companion_tell` pass the decision (every refusal real: muted,
  * over budget, a level) and are then handed to ONE seam, `DoorMouth`. Until R6 (the mouth) and R4 (the Brain turn)
@@ -17,7 +19,7 @@
  * Every reading here is the daemon's own, handed in at the composition root; none is read out of a request.
  */
 import {
-  PLUGIN_BODY_SOURCE, actOfSkillTarget, decideAct, decideDoorCall, mouthFloor, ownLine,
+  PLUGIN_BODY_SOURCE, actOfSkillTarget, decideAct, decideDoorCall, mouthFloor, ownLine, readAgentUpdates,
   tellAnswer, type DoAnswer, type DoorCall, type DoorDecision, type DoorRefusal, type DoorState, type FullTellAnswer,
   type LineAnswer, type MouthFloorState, type PluginGrant, type PluginLine, type SkillAnswerRow, type StateAnswer,
 } from '@nakama/contracts/plugin';
@@ -27,10 +29,14 @@ import type { CompanionBody } from '../../avatar/body.js';
 import { showStatus } from '../../avatar/agentCues.js';
 
 /** What the tools read of the body: its live registry, its one door, its own line and its mood. */
-export type DoorBody = Pick<CompanionBody, 'moves' | 'move' | 'state' | 'energy'>;
+export type DoorBody = Pick<CompanionBody, 'moves' | 'move' | 'state' | 'energy' | 'answerOf'>;
 
 /** A decision the door allowed, as the seam receives it. */
 type AllowedCall = Extract<DoorDecision, { ok: true }>;
+
+/** How long `companion_do` waits for a companion page to answer a move it sent. */
+export const DO_ANSWER_MS = 2_000;
+const NO_PAGE_ANSWERED = 'no companion on screen answered: open Nakama so the companion is showing, then send it again';
 
 /**
  * THE SEAM to the mouth and the Brain: the ONE place `companion_say` and `companion_tell` leave the door. R6 replaces
@@ -42,12 +48,15 @@ export interface DoorMouth {
   tell(grant: PluginGrant, call: AllowedCall): Promise<LineAnswer | FullTellAnswer>;
   /** The grant's own lines, newest last, whole: `companion_state` passes each through `ownLine` for the level. */
   lines(grantId: string): readonly PluginLine[];
+  /** A disconnected grant's lines go with it. */
+  forget?(grantId: string): void;
 }
 
-/** The seam until R4 and R6: nothing is spoken, no Brain is asked, no line is kept. */
+/** A door with no mouth wired (a server built in a test): nothing is spoken, no Brain is asked, no line is kept. */
+const NO_MOUTH = 'this companion has no voice connected to the door';
 export const NOT_SAID_MOUTH: DoorMouth = Object.freeze({
-  say: async (): Promise<LineAnswer> => ({ status: 'not_said' }),
-  tell: async (_grant: PluginGrant, call: AllowedCall): Promise<LineAnswer | FullTellAnswer> => tellAnswer(call.level, 'not_said'),
+  say: async (): Promise<LineAnswer> => ({ status: 'not_said', why: NO_MOUTH }),
+  tell: async (_grant: PluginGrant, call: AllowedCall): Promise<LineAnswer | FullTellAnswer> => ({ ...tellAnswer(call.level, 'not_said'), why: NO_MOUTH }),
   lines: (): readonly PluginLine[] => [],
 });
 
@@ -68,6 +77,8 @@ export interface DoorReadings {
   grant?: (id: string) => PluginGrant | null;
   /** The tray's "Pause all agents" (R8). Absent: there is no such switch yet, so it is off. */
   pausedAll?: () => boolean;
+  /** The user's spoken-beats choice, read now. Absent or unknown: three beats. */
+  updates?: () => unknown;
   now?: () => number;
 }
 
@@ -105,7 +116,7 @@ export class DoorTools {
     const held = grant!;
     switch (decision.tool) {
       case 'companion_skills': return { ok: true, answer: this.agentRows().map(({ row, choices }) => ({ name: row.name, does: row.does, ...(choices ? { choices } : {}) })) };
-      case 'companion_do': return { ok: true, answer: this.doSkill(held, decision, state) };
+      case 'companion_do': return { ok: true, answer: await this.doSkill(held, decision, state) };
       case 'companion_show': return { ok: true, answer: this.show(decision.args.status!) };
       case 'companion_state': return { ok: true, answer: this.bodyState(held, decision) };
       case 'companion_say': return { ok: true, answer: await this.mouth.say(held, decision) };
@@ -118,6 +129,7 @@ export class DoorTools {
   /** A disconnected grant's counters go with it. */
   forget(grantId: string): void {
     this.tells.delete(grantId);
+    this.mouth.forget?.(grantId);
   }
 
   /** The door's state at this moment: the daemon's readings and the door's own tell counters. */
@@ -161,7 +173,7 @@ export class DoorTools {
     return openRows(this.book(), this.world()).filter((o) => o.open && isBodyAct(o));
   }
 
-  private doSkill(grant: PluginGrant, decision: AllowedCall, state: DoorState): DoAnswer {
+  private async doSkill(grant: PluginGrant, decision: AllowedCall, state: DoorState): Promise<DoAnswer> {
     const skills = this.agentRows().map((o) => o.row.name);
     const refused = (why: string): DoAnswer => ({ status: 'refused', why, skills });
     const book = this.book();
@@ -179,8 +191,13 @@ export class DoorTools {
     else return refused(resolved.act.kind === 'seat' || (resolved.act.kind === 'steps' && resolved.act.seat) ? NOT_A_BODY_SKILL : ONE_MOVE);
     const body = this.readings.body;
     if (!body) return refused(NOT_CONNECTED);
+    // Asked before the move goes, so an answer that comes at once is not missed.
+    const answer = body.answerOf(request.field ?? 'action', request.name, DO_ANSWER_MS);
     const out = body.move(request, PLUGIN_BODY_SOURCE);
-    return out === 'sent' ? { status: 'sent' } : refused(out);
+    if (out !== 'sent') return refused(out);
+    const seen = await answer;
+    if (!seen) return refused(NO_PAGE_ANSWERED);
+    return seen.outcome === 'refused' ? refused(seen.reason || 'the companion refused it') : { status: 'sent' };
   }
 
   private show(status: string): DoAnswer {
@@ -200,6 +217,7 @@ export class DoorTools {
       ...(mood ? { mood } : {}),
       floorFree: floor ? mouthFloor({ ...floor, heldUntil: 0, now: this.now() }) === 'speak' : false,
       level: decision.level,
+      updates: readAgentUpdates(this.readings.updates?.()),
       lines,
     };
   }

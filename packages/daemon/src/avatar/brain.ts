@@ -8,6 +8,7 @@ import type { AlertEvent } from '../core/events.js';
 import { DEFAULT_ALERT_VOICE, type AvatarCommand } from './types.js';
 import { gateVoiceConfig } from './voiceGate.js';
 import { fitSpoken, sanitizeSpoken } from './spokenText.js';
+import { PLUGIN_SAY_MAX_CHARS, PLUGIN_SOURCE } from '@nakama/contracts/plugin';
 import type { Entitlement } from '../entitlement/entitlement.js';
 import type { LatencyTracker } from './latencyTracker.js';
 import { EVENT_REPLY_MAX_CHARS, type BrainEvent } from './brainTurns.js';
@@ -360,6 +361,22 @@ export class AvatarBrain {
     if (persona && this.stoppedPersonas.has(persona.id)) return false;
     this.sayOnChatLane(line, persona, opts.sayId);
     return true;
+  }
+
+  /**
+   * A CONNECTED AGENT'S LINE (`companion_say`, through the plugin door): said word for word in the active persona's
+   * voice on the same say lane as every other line, stamped `source: 'plugin'`, cleaned for speech and cut to the
+   * door's cap. NEVER PARSED, like a chat line: nothing in it reaches the body, the brain bus or the Brain's turn.
+   * Not said: the reason (no words left, no companion page open, the persona stopped).
+   */
+  sayPluginLine(text: string): { said: true } | { said: false; why: string } {
+    const line = fitSpoken(sanitizeSpoken((text ?? '').trim()), PLUGIN_SAY_MAX_CHARS).text;
+    if (!line) return { said: false, why: 'nothing speakable was left after cleaning the line' };
+    if (!this.deps.hub.connected) return { said: false, why: 'no companion page is open to speak it' };
+    const persona = this.activePersona();
+    if (persona && this.stoppedPersonas.has(persona.id)) return { said: false, why: 'the companion is stopped' };
+    this.deps.hub.send(this.buildSay(line, persona), { personaId: persona?.id, source: PLUGIN_SOURCE });
+    return { said: true };
   }
 
   /**

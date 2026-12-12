@@ -9,6 +9,8 @@ import {
   setupShown,
   shadowOn,
   withShadow,
+  desktopStage,
+  pixelLabel,
   sizeLabel,
   sizeOf,
   offeredStages,
@@ -96,6 +98,14 @@ describe('the stream size', () => {
     expect(sizeOf('full', null)).toEqual({ width: 1920, height: 1080 });
     expect(sizeLabel('full', { width: 3840, height: 2160 })).toBe('Full screen (3840 × 2160)');
     expect(sizeLabel('2560x1440', null)).toBe('2560 × 1440');
+  });
+
+  it('desktop mode is the primary screen itself, not the 1440p stream cap', () => {
+    expect(suggestedSize([display(3840, 2160)])).toBe('2560x1440');
+    expect(desktopStage({ width: 3840, height: 2160 })).toEqual({ width: 3840, height: 2160 });
+    expect(pixelLabel(desktopStage({ width: 3840, height: 2160 }))).toBe('3840 × 2160');
+    expect(desktopStage(null)).toEqual({ width: 1920, height: 1080 });
+    expect(desktopStage({ width: 0, height: 0 })).toEqual({ width: 1920, height: 1080 });
   });
 });
 

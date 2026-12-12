@@ -11,10 +11,10 @@ import { useSettings } from '../../store/settings.ts';
 import { InstallVoiceLink, useMicInstallBlock } from '../../voice/micRule.tsx';
 
 /** THE WAKE SWITCH (wake word design §F): one setting, `conversation.wake.on`; unset, the profile decides
- *  (on at a desk, off on a stream). This mic row, the Streamer section's Read events out loud card and
+ *  (off on every profile until it is turned on). This mic row, the Streamer section's Read events out loud card and
  *  Settings → Mic and speakers all draw it from the one settings store, so a flip in one shows in the others. */
 export const WAKE_LABEL = 'Answer only when named';
-export const WAKE_HINT = 'On by default on the desktop, off for a stream. On: the mic can stay on, and your companion answers only when you say its name, anywhere in what you say.';
+export const WAKE_HINT = 'Off by default. Turn it on to have your companion answer only when you say its name, anywhere in what you say, while the mic stays on.';
 /** The mark beside the switch, in plain words. Nothing is shown with wake off or the mic off. */
 export const WAKE_MARK_WORDS: Readonly<Record<WakeMark, string>> = { waiting: 'Waiting for its name', heard: 'Heard you', listening: 'Listening' };
 

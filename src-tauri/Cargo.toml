@@ -1,6 +1,6 @@
 [package]
 name = "nakama"
-version = "0.1.0"
+version = "0.1.1"
 description = "AI co-hosts for your stream"
 authors = ["Nakama contributors"]
 license = "AGPL-3.0-only"

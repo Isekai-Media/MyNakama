@@ -52,10 +52,12 @@ describe('brainReader', () => {
 });
 
 describe('wakePhrase (D6: the bare name)', () => {
-  it('wake mode is in this build: a fresh desk reads the companion name, bare', () => {
+  it('wake mode is in this build: a desk with wake turned on reads the companion name, bare; a fresh desk has no phrase', () => {
     expect(WAKE_MODE_IN_BUILD).toBe(true);
-    expect(wakePhrase(undefined, 'desktop', 'Tovar')).toBe('Tovar');
-    expect(wakePhrase({}, 'desktop', '  Ember ')).toBe('Ember');
+    expect(wakePhrase({ on: true }, 'desktop', 'Tovar')).toBe('Tovar');
+    expect(wakePhrase({ on: true }, 'desktop', '  Ember ')).toBe('Ember');
+    expect(wakePhrase(undefined, 'desktop', 'Tovar')).toBeNull();
+    expect(wakePhrase({}, 'desktop', 'Tovar')).toBeNull();
   });
   it('follows resolveWakeOn: off by choice, on a stream by default, or with no profile is no phrase', () => {
     expect(wakePhrase({ on: false }, 'desktop', 'Ember')).toBeNull();
@@ -64,9 +66,9 @@ describe('wakePhrase (D6: the bare name)', () => {
     expect(wakePhrase({ on: true }, 'streamer', 'Ember')).toBe('Ember');
   });
   it('no name, no phrase; old wake words and "agent"/"bot" are ignored', () => {
-    expect(wakePhrase({}, 'desktop', null)).toBeNull();
-    expect(wakePhrase({}, 'desktop', '   ')).toBeNull();
-    expect(wakePhrase({ words: ['yo'], general: { agent: true } }, 'desktop', 'Ember')).toBe('Ember');
+    expect(wakePhrase({ on: true }, 'desktop', null)).toBeNull();
+    expect(wakePhrase({ on: true }, 'desktop', '   ')).toBeNull();
+    expect(wakePhrase({ on: true, words: ['yo'], general: { agent: true } }, 'desktop', 'Ember')).toBe('Ember');
   });
 });
 
@@ -83,8 +85,10 @@ describe('arrivalCard', () => {
     const card = arrivalCard({ profile: 'desktop', onboarding: done }, { brain: 'none', micRefused: true });
     expect(card).toEqual({ companionName: null, talk: 'type', wakePhrase: null, brain: 'none', tray: true });
   });
-  it('a fresh desktop names its companion, bare; wake turned off reads type, with no phrase', () => {
+  it('a fresh desktop reads type, with no phrase (it answers without being named); wake turned on names its companion, bare', () => {
     expect(arrivalCard({ profile: 'desktop', onboarding: done }, { brain: 'ready', name: 'Tovar' }))
+      .toMatchObject({ talk: 'type', wakePhrase: null });
+    expect(arrivalCard({ profile: 'desktop', onboarding: done }, { brain: 'ready', name: 'Tovar', wake: { on: true } }))
       .toEqual({ companionName: null, talk: 'wake', wakePhrase: 'Tovar', brain: 'ready', tray: true });
     expect(arrivalCard({ profile: 'desktop', onboarding: done }, { brain: 'ready', wake: { on: false } }))
       .toMatchObject({ talk: 'type', wakePhrase: null });

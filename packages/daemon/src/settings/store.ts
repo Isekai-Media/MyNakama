@@ -18,6 +18,7 @@ import { profileOfFacts, readDataCliTimers, type StreamFacts } from '@nakama/con
 import { lockHelperSafeMode, withoutRetiredKeys } from './helperLock.js';
 import { readSecurityLayerConfig, type SecurityLayerConfig } from '../security/layer/contract.js';
 import { defaultCompanionPrefs, normalizeCompanionPrefs, patchCompanionPrefs } from './companionPrefs.js';
+import { AGENT_UPDATES } from '@nakama/contracts/plugin';
 import { GENERAL_WAKE_NAMES, WAKE_LIMITS, WAKE_WORD_PATTERN, type AudioDeviceChoice, type AudioSettings, type GeneralWakeName, type SettingsPatch, type WakeSettings } from '@nakama/contracts/settings';
 import { clampSilenceMs } from './silence.js';
 export type { SettingsPatch } from '@nakama/contracts/settings';
@@ -501,6 +502,10 @@ export class SettingsStore {
     // "Save everything heard" (desktop mode): a boolean or nothing; refused whole like `wake.on`.
     const saveHeard = (patch.conversation as { saveHeard?: unknown } | undefined)?.saveHeard;
     if (saveHeard !== undefined && typeof saveHeard !== 'boolean') throw badSetting('conversation.saveHeard must be a boolean');
+    const agentUpdates = (patch.conversation as { agentUpdates?: unknown } | undefined)?.agentUpdates;
+    if (agentUpdates !== undefined && !(typeof agentUpdates === 'string' && (AGENT_UPDATES as readonly string[]).includes(agentUpdates))) {
+      throw badSetting('conversation.agentUpdates must be "start, middle and end" or "end only"');
+    }
     const audio = patch.audio === undefined ? undefined : patchAudio(this.settings.audio, patch.audio);
     // The data CLI's two timers: one timer may be patched alone; each is clamped here and on read.
     if (patch.dataCli !== undefined && !isRecord(patch.dataCli)) throw badSetting('dataCli must be an object');

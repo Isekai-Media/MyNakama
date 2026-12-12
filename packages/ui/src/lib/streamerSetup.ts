@@ -93,9 +93,24 @@ export function sizeOf(size: OverlaySize, screen: Pixels | null = null): Pixels 
   return { width, height };
 }
 
+/** "3840 × 2160": the same writing as a fixed stage size. */
+export function pixelLabel({ width, height }: Pixels): string {
+  return `${width} × ${height}`;
+}
+
 export function sizeLabel(size: OverlaySize, screen: Pixels | null): string {
-  const { width, height } = sizeOf(size, screen);
-  return size === FULL_SCREEN ? `Full screen (${width} × ${height})` : `${width} × ${height}`;
+  const label = pixelLabel(sizeOf(size, screen));
+  return size === FULL_SCREEN ? `Full screen (${label})` : label;
+}
+
+/**
+ * Desktop mode's stage: the primary screen's own pixels (`mainScreen` already picks the primary, else the
+ * first screen). A 4K screen stays 4K. The stream suggestion still caps a tall monitor at 1440p; this does
+ * not, and it is never written to the saved stream size. 1080p until the screen is known.
+ */
+export function desktopStage(screen: Pixels | null): Pixels {
+  if (!screen || screen.width <= 0 || screen.height <= 0) return FALLBACK_PIXELS;
+  return { width: screen.width, height: screen.height };
 }
 
 /** The main screen's pixels, from the shell's display list; null when it cannot list them. */

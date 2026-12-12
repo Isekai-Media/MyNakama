@@ -43,7 +43,8 @@ jobs:
           $pkg = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $conf = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
           $cargo = (Select-String -Path src-tauri/Cargo.toml -Pattern '^version = "(.+)"$' | Select-Object -First 1).Matches[0].Groups[1].Value
-          if ($pkg -ne $v -or $conf -ne $v -or $cargo -ne $v) { throw "Version mismatch: tag $v, package.json $pkg, tauri.conf.json $conf, Cargo.toml $cargo." }
+          $daemon = (Select-String -Path packages/daemon/src/version.ts -Pattern "^export const DAEMON_VERSION = '(.+)';" | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ($pkg -ne $v -or $conf -ne $v -or $cargo -ne $v -or $daemon -ne $v) { throw "Version mismatch: tag $v, package.json $pkg, tauri.conf.json $conf, Cargo.toml $cargo, DAEMON_VERSION $daemon." }
           if (-not (Test-Path "docs/releases/v$v.md")) { throw "Missing release notes: docs/releases/v$v.md" }
           "version=$v" >> $env:GITHUB_OUTPUT
 
@@ -101,9 +102,11 @@ jobs:
               }
             }
           }
-          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Path out/latest.json -Encoding utf8NoBOM
+          # LF line endings, so `sha256sum -c` works on Linux and macOS too.
+          $lf = New-Object System.Text.UTF8Encoding $false
+          [IO.File]::WriteAllText("$PWD/out/latest.json", (($manifest | ConvertTo-Json -Depth 5) -replace "`r`n", "`n") + "`n", $lf)
           $sums = foreach ($f in @($setup, "$setup.sig", 'latest.json')) { '{0}  {1}' -f (Get-FileHash "out/$f" -Algorithm SHA256).Hash.ToLower(), $f }
-          $sums | Set-Content -Path out/SHA256SUMS.txt -Encoding utf8NoBOM
+          [IO.File]::WriteAllText("$PWD/out/SHA256SUMS.txt", ($sums -join "`n") + "`n", $lf)
           Get-Content out/SHA256SUMS.txt
 
       # A draft: nothing is public until the maintainer publishes it (as the latest release, never a pre-release).

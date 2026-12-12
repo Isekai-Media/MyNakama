@@ -13,9 +13,10 @@ import type { NakamaSettings } from './types.js';
 import { heardSaving } from '../memory/record/location.js';
 
 describe('the profile decides an unset switch', () => {
-  it('wake: on at a desk, off on a stream and before a profile is chosen; a stored boolean wins', () => {
-    expect(resolveWakeOn(undefined, 'desktop')).toBe(true);
-    expect(resolveWakeOn({}, 'desktop')).toBe(true);
+  it('wake: off at a desk, on a stream and before a profile is chosen; a stored boolean wins', () => {
+    expect(resolveWakeOn(undefined, 'desktop')).toBe(false);
+    expect(resolveWakeOn({}, 'desktop')).toBe(false);
+    expect(resolveWakeOn({ on: true }, 'desktop')).toBe(true);
     expect(resolveWakeOn({}, 'streamer')).toBe(false);
     expect(resolveWakeOn({}, null)).toBe(false);
     expect(resolveWakeOn({}, undefined)).toBe(false);
@@ -38,12 +39,12 @@ describe('a fresh install and the store', () => {
   afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
   const store = (over: Partial<NakamaSettings> = {}) => new SettingsStore({ ...defaultSettings(), dataDir: dir, ...over } as NakamaSettings);
 
-  it('the defaults store no wake choice and no save-heard choice, so a fresh desktop reads wake on and save-heard off', () => {
+  it('the defaults store no wake choice and no save-heard choice, so a fresh desktop reads wake off (it answers without being named) and save-heard off', () => {
     const d = defaultSettings();
     expect(d.conversation.wake?.on).toBeUndefined();
     expect(d.conversation.saveHeard).toBeUndefined();
     const desk = store({ profile: 'desktop' }).get();
-    expect(resolveWakeOn(desk.conversation.wake, desk.profile)).toBe(true);
+    expect(resolveWakeOn(desk.conversation.wake, desk.profile)).toBe(false);
     expect(heardSaving(desk)).toBe(false);
     const stream = store({ profile: 'streamer' }).get();
     expect(resolveWakeOn(stream.conversation.wake, stream.profile)).toBe(false);

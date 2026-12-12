@@ -44,7 +44,17 @@ describe('each say carries its birthplace: personaId and source', () => {
     expect(hub.says).toEqual([{ text: 'Here is the answer.', spoken: { personaId: 'sable', source: 'chat' } }]);
   });
 
-  it('a stream-event line is alert, from the active persona', () => {
+  it('a connected agent\'s line is plugin, word for word, from the active persona; no page open is said with why', () => {
+    const hub = fakeHub();
+    const brain = new AvatarBrain({ bus: new EventBus(), hub: hub as never, manager: manager([persona('tovar')]) });
+    expect(brain.sayPluginLine('The build is done.')).toEqual({ said: true });
+    expect(hub.says).toEqual([{ text: 'The build is done.', spoken: { personaId: 'tovar', source: 'plugin' } }]);
+    hub.connected = false;
+    expect(brain.sayPluginLine('again')).toEqual({ said: false, why: expect.stringContaining('no companion page') });
+    expect(brain.sayPluginLine('   ')).toEqual({ said: false, why: expect.any(String) });
+  });
+
+    it('a stream-event line is alert, from the active persona', () => {
     const hub = fakeHub(), bus = new EventBus();
     new AvatarBrain({ bus, hub: hub as never, manager: manager([persona('tovar')]) });
     bus.publish({ type: 'alert', kind: 'follow', platform: 'twitch', user: 'Alice', ts: Date.now() } as never);

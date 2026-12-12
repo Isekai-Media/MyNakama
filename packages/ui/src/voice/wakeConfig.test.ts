@@ -43,8 +43,9 @@ describe('the wake config: settings in, the gate\'s plain values out', () => {
     expect(persona).not.toHaveBeenCalled();
   });
 
-  it('unset, the profile decides: on at a desk, off on a stream and on an undecided install', async () => {
-    expect(resolveWakeConfig({}, DRAGGY, 'desktop')).toEqual({ names: ['Draggy'] });
+  it('unset, the profile decides: off at a desk, on a stream and on an undecided install; turned on, the name wakes', async () => {
+    expect(resolveWakeConfig({}, DRAGGY, 'desktop')).toBeNull();
+    expect(resolveWakeConfig({ on: true }, DRAGGY, 'desktop')).toEqual({ names: ['Draggy'] });
     expect(resolveWakeConfig({}, DRAGGY, 'streamer')).toBeNull();
     expect(resolveWakeConfig({}, DRAGGY, null)).toBeNull();
     expect(resolveWakeConfig({ on: false }, DRAGGY, 'desktop')).toBeNull();

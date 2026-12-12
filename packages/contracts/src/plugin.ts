@@ -275,6 +275,23 @@ interface DoorTool {
 
 const KIND_ARG: DoorArg = { kind: 'choice', choices: NOTICE_KINDS, required: false, fallback: 'update', is: 'What the line is. A newer update replaces an older one that is still waiting; the other three are kept.' };
 
+/** How a connected agent speaks. The user picks it in Settings; the agent reads it on `companion_state`. */
+export const AGENT_UPDATES = ['start, middle and end', 'end only'] as const;
+export type AgentUpdates = (typeof AGENT_UPDATES)[number];
+/** Three short beats. An absent or unknown stored value is this. */
+export const AGENT_UPDATES_DEFAULT: AgentUpdates = 'start, middle and end';
+
+/** An unknown or absent value is the default. */
+export function readAgentUpdates(value: unknown): AgentUpdates {
+  return typeof value === 'string' && (AGENT_UPDATES as readonly string[]).includes(value) ? value as AgentUpdates : AGENT_UPDATES_DEFAULT;
+}
+
+/**
+ * What a connecting agent is told, in the MCP instructions and in connect.md. Fixed words.
+ * Never built from anything a user or an agent wrote.
+ */
+export const AGENT_SPEECH = 'Your companion can speak and act. By default, each task gets three short spoken beats through companion_say: a start, a middle update when the work is long, and the final answer. If the user says "reply less", or companion_state updates is "end only", speak only the final answer. Mark success with an action (companion_show done) and needs-your-attention with an action (companion_show needs_you). Keep every beat short. Never stream a transcript. These beats use companion_say, never companion_tell.';
+
 /**
  * THE TABLE. `connect.md`, the MCP tool list, the MCP instructions and the Plugins group's "what a connected agent can
  * do" are all rendered from it and from the skill book's open rows; there is no second list.
@@ -296,7 +313,7 @@ export const DOOR_TOOLS: readonly DoorTool[] = Object.freeze<DoorTool[]>([
   },
   {
     name: 'companion_say',
-    does: 'Has the companion say one short line for you, word for word, in its own voice, marked as coming from you. Speak rarely and briefly: the user is listening, and on a stream the words are public. The user\'s own voice always goes first; the answer is spoken, waiting or not_said.',
+    does: 'Has the companion say one short line, word for word. The companion can speak and act. By default, three short beats per task through companion_say: a start, a middle update on long work, and the final answer. Reply less, or updates of end only, means the final answer only. Actions mark success and needs-your-attention. Keep every beat short and never stream a transcript. Beats use companion_say, never companion_tell. The user\'s voice goes first; the answer is spoken, waiting or not_said.',
     args: { text: { kind: 'text', max: PLUGIN_SAY_MAX_CHARS, required: true, is: 'The line to say. Plain words; it is never read as an instruction.' }, kind: KIND_ARG },
     acts: ['speak'], words: true, brainTurn: false,
   },
@@ -308,13 +325,13 @@ export const DOOR_TOOLS: readonly DoorTool[] = Object.freeze<DoorTool[]>([
   },
   {
     name: 'companion_show',
-    does: 'Shows what you are doing with the companion\'s body and no words: a small cue for working, waiting, done, needs_you or problem.',
+    does: 'Shows what you are doing with the companion\'s body and no words: a small cue for working, waiting, done, needs_you or problem. done marks success. needs_you marks needs-your-attention.',
     args: { status: { kind: 'choice', choices: SHOW_STATUSES, required: true, is: 'What to show.' } },
     acts: ['move'], words: false, brainTurn: false,
   },
   {
     name: 'companion_state',
-    does: 'Where the companion\'s body is, its mood, whether it is free to speak, and the status of your own recent lines. Nothing about the user.',
+    does: 'Where the companion\'s body is, its mood, whether it is free to speak, the status of your own recent lines, and updates: "start, middle and end" (three short beats, the default) or "end only". Nothing about the user.',
     args: {}, acts: ['own-lines'], words: false, brainTurn: false,
   },
 ]);
@@ -418,7 +435,11 @@ const LINE_STATUSES = ['spoken', 'waiting', 'not_said'] as const;
 type LineStatus = (typeof LINE_STATUSES)[number];
 
 /** The answer to `companion_say`, and to `companion_tell` at companion only: a status word. There is no field for text. */
-export interface LineAnswer { status: LineStatus }
+export interface LineAnswer {
+  status: LineStatus;
+  /** Why a line was not said, in plain words (the mouth's own text, never the agent's): present on every `not_said`. */
+  why?: string;
+}
 /** The answer to `companion_tell` at full access: the Brain's reply rides it once it was spoken. */
 export interface FullTellAnswer extends LineAnswer { reply?: string }
 
@@ -451,8 +472,8 @@ export function ownLine(level: EffectiveLevel, line: PluginLine): PluginLine | n
 export interface DoAnswer { status: 'sent' | 'refused'; why?: string; skills?: string[] }
 /** One row of `companion_skills`. */
 export interface SkillAnswerRow { name: string; does: string; choices?: string[] }
-/** The answer to `companion_state`. Nothing about the user: never what was heard, never a note, never a path. */
-export interface StateAnswer { state: string; mood?: string; floorFree: boolean; level: PluginLevel; lines: PluginLine[] }
+/** The answer to `companion_state`. Nothing about the user: never what was heard, never a note, never a path. `updates` is the user's fixed choice of spoken beats. */
+export interface StateAnswer { state: string; mood?: string; floorFree: boolean; level: PluginLevel; updates: AgentUpdates; lines: PluginLine[] }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The mouth's floor

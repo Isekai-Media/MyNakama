@@ -8,6 +8,7 @@ import { drawnOnDesktop } from './drawnOnDesktop.ts';
 import { PREVIEW_OFF_AIR } from './stagePreview.ts';
 import { useStagePreview } from './useStagePreview.ts';
 import { STUDIO_COPY, studioTabs, type LightingChoice, type StudioTabId } from '../../lib/companionStudio.ts';
+import { desktopStage } from '../../lib/streamerSetup.ts';
 import { CompanionPicker } from './CompanionPicker.tsx';
 import { StudioStrip } from './StudioStrip.tsx';
 import { ObsPreview } from './ObsPreview.tsx';
@@ -30,6 +31,7 @@ import { useStagedCompanion, useStudioLock } from './useStudioLock.ts';
 import { freshPreview, loadVerdict, wayBackShown, wayBackTo, wayOut } from './companionSwitch.ts';
 import { useLoadRecord } from './useLoadRecord.ts';
 import { currentCompanionId } from '@nakama/contracts/companionIds';
+import { canvasOf } from './facecamFrame.ts';
 import { FacecamFrame } from './FacecamFrame.tsx';
 import { NoMoveZones } from './NoMoveZones.tsx';
 import { noMoveMarks } from './noMoveZones.ts';
@@ -86,9 +88,11 @@ export function CompanionStudio({ hidden = false }: { hidden?: boolean } = {}) {
   // The preview, its load stages and the load verdict: the OBS overlay RUNS (live). Off air its page never reports;
   // going live or off air with the Studio open reads the module's state again (useStagePreview.ts).
   const previewing = useStagePreview(snapshot);
-  // Desktop mode: the companion is drawn on the desktop, so the strip greys the OBS-only stage options.
+  // Desktop mode: the companion is drawn on the desktop. The preview's stage is then the primary screen.
+  // The saved stream size stays in s.stage, so streamer mode and the OBS steps keep the size the streamer chose.
   const desktop = drawnOnDesktop(snapshot);
   const s = useCompanionStudio(previewing);
+  const stage = desktop ? desktopStage(s.screen) : s.stage;
   // Bumped by the overlay's Retry on a preview stage: the page in the frame loads again. A switch of companion loads it again too.
   const [previewRetries, setPreviewRetries] = useState(0);
   // Every Retry, of either target: a new load attempt, so the silence budget restarts. Only ever counts up.
@@ -130,7 +134,7 @@ export function CompanionStudio({ hidden = false }: { hidden?: boolean } = {}) {
   const [popOutFailed, setPopOutFailed] = useState(false);
   const openPreview = async (): Promise<void> => {
     try {
-      await popOutPreview(s.stage);
+      await popOutPreview(stage);
       setPopOutFailed(false);
     } catch {
       setPopOutFailed(true);
@@ -148,15 +152,17 @@ export function CompanionStudio({ hidden = false }: { hidden?: boolean } = {}) {
     if (can.shadow) shadow(s.shadow);
   }, [can.shadow, shadow, s.shadow]);
   // The face-cam frame on a world with an adjustable face-cam box.
+  // The face cam stays on the saved stream canvas. Desktop mode must not retarget it: a new canvas would be
+  // relayed to a live OBS source, and the streamer's frame would be saved at the screen's pixels.
   const frame = useFacecamFrame({ world: s.worldInfo, saved: s.facecamRect, stage: s.stage, save: s.setFacecamRect, bridge: control });
   // The OBS environment: OBS's own scenes and sources, marked by the streamer; while OBS answers, the hand-drawn
   // face-cam frame steps aside (it stays as the fallback when OBS cannot be reached).
   const obsWorld = isObsWorld(s.world);
   const obs = useObsEnvironment(obsWorld && streamer, s.sourceMarks, s.setSourceMark);
   const obsLive = obsWorld && obs.reachable;
-  const frameShown = frame.shown && !obsLive;
+  const frameShown = frame.shown && !obsLive && !desktop;
   const frameRect = frame.rect;
-  const marks = noMoveMarks(NO_MOVE_ZONES, frameShown ? frameRect : null, frame.canvas);
+  const marks = noMoveMarks(NO_MOVE_ZONES, frameShown ? frameRect : null, canvasOf(stage));
   useEffect(() => {
     if (!tabs.some((t) => t.id === tab)) setTab('movements');
   }, [tabs, tab]);
@@ -273,7 +279,7 @@ export function CompanionStudio({ hidden = false }: { hidden?: boolean } = {}) {
             {previewing ? (
               <ObsPreview
                 src={s.preview}
-                stage={s.stage}
+                stage={stage}
                 bridge={control}
                 waiting={STUDIO_COPY.previewWaiting}
                 attempt={previewAttempt}

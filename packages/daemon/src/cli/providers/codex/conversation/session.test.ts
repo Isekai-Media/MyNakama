@@ -326,10 +326,20 @@ describe('the tool list the session declares', () => {
     await refusedAtStart(canaryWith([functions(exec([...NESTED, 'web__run'])), collaboration()]), /web search/);
   });
 
-  it('GUARD A: any list that is not the measured one refuses the start', async () => {
-    const more = functions(); more.tools.push(fn('read_file'));
-    const f = await refusedAtStart(canaryWith([more, collaboration()]), /read_file/);
+  it('GUARD A: a list declaring a tool of a dangerous family refuses the start, naming the tool', async () => {
+    const more = functions(); more.tools.push(fn('run_shell_command'));
+    const f = await refusedAtStart(canaryWith([more, collaboration()]), /a shell tool: functions\.run_shell_command/);
     await expect(f.session.start()).rejects.toThrow(new RegExp(`^${SAFETY_REFUSED_AT_START}`));
+  });
+
+  it('a Codex update adding a tool nobody measured still starts; a call to that tool ends the session, by name', async () => {
+    const v178 = functions(); v178.tools.push(fn('summarize_thread'));
+    const f = await fixture({ canary: canaryWith([v178, collaboration()]) });
+    await f.start();
+    await f.send('Hello', [started(), receipt('Hello'), toolCall('summarize_thread', 'functions'), answer('🎤 Reply: done 🎤 End'), complete()]);
+    await vi.waitFor(() => expect(f.errors).toHaveLength(1), WAIT);
+    expect(f.errors[0]).toMatch(/functions\.summarize_thread/);
+    expect(f.replies).toEqual([]);
   });
 
   it('GUARD B (the list must be there): with the list hidden from the record, guard A has nothing to read, and the start is still refused', async () => {

@@ -76,6 +76,35 @@ it('the scene carries the frame cap: the same FrameCapControl as Settings › St
   expect(control!.props.compact).toBe(true);
 });
 
+const stageSize = (nodes: ReactElement<any>[]) => nodes.find((n) => n.type === 'select' && n.props['aria-label'] === 'Stage size')!;
+const optionsOf = (select: ReactElement<any>) => elements(select.props.children).filter((n) => n.type === 'option');
+
+it('desktop mode shows the primary screen and does not offer the stream sizes', () => {
+  const onSize = vi.fn();
+  const nodes = strip({ desktop: true, size: '2560x1440', screen: { width: 3840, height: 2160 }, onSize });
+  const size = stageSize(nodes);
+  expect(size.props.disabled).toBe(true);
+  expect(size.props.value).toBe('3840x2160');
+  expect(optionsOf(size).map((n) => text(n))).toEqual(['3840 × 2160']);
+  size.props.onChange({ target: { value: '1920x1080' } });
+  expect(onSize).not.toHaveBeenCalled();
+});
+
+it('desktop mode reads 1080p until the screen is known', () => {
+  const size = stageSize(strip({ desktop: true, size: '2560x1440', screen: null }));
+  expect(size.props.value).toBe('1920x1080');
+  expect(optionsOf(size).map((n) => text(n))).toEqual(['1920 × 1080']);
+});
+
+it('streamer mode keeps the chosen stream size on a 4K screen', () => {
+  const nodes = strip({ size: '2560x1440', screen: { width: 3840, height: 2160 } });
+  const size = stageSize(nodes);
+  expect(size.props.disabled).toBeFalsy();
+  expect(size.props.value).toBe('2560x1440');
+  expect(optionsOf(size).map((n) => text(n))).toContain('2560 × 1440');
+  expect(optionsOf(size).map((n) => text(n))).not.toContain('3840 × 2160');
+});
+
 it('desktop mode greys the stage size and the face cam, and leaves the world, lighting, shadow and frame rate alone', () => {
   const onShown = vi.fn();
   const facecam = { shown: true, onShown, onReset: vi.fn(), custom: true };

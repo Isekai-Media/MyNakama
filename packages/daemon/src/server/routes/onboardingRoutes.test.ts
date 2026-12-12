@@ -111,13 +111,15 @@ describe('the Arrive card and the Brain word (design § 11)', () => {
     expect((await app.inject('/api/onboarding')).json()).toMatchObject({ needed: false, arrival: null, brain: 'none' });
   });
 
-  it('a fresh desktop card names the companion, bare (wake by name); wake turned off in Settings reads type on the next read', async () => {
+  it('a fresh desktop card reads type (it answers without being named); wake turned on in Settings names the companion, bare, and off again reads type', async () => {
     await app.close();
     app = Fastify();
     await onboardingRoutes(app, { settings, companionName: async () => 'Tovar' });
     await settings.chooseProfile('desktop');
     const done = (await app.inject({ method: 'POST', url: '/api/onboarding/complete', payload: body })).json();
-    expect(done.arrival).toEqual({ companionName: null, talk: 'wake', wakePhrase: 'Tovar', brain: 'none', tray: true });
+    expect(done.arrival).toEqual({ companionName: null, talk: 'type', wakePhrase: null, brain: 'none', tray: true });
+    await settings.update({ conversation: { wake: { on: true } } });
+    expect((await app.inject('/api/onboarding')).json().arrival).toEqual({ companionName: null, talk: 'wake', wakePhrase: 'Tovar', brain: 'none', tray: true });
     await settings.update({ conversation: { wake: { on: false } } });
     expect((await app.inject('/api/onboarding')).json().arrival).toMatchObject({ talk: 'type', wakePhrase: null });
     await settings.update({ conversation: { wake: { on: true, words: ['yo'], general: { agent: false } } } });

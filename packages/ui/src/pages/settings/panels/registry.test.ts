@@ -32,13 +32,14 @@ it('"How you use Nakama" is gone, and no row reaches a profile panel', () => {
   expect(SETTINGS_PANELS.some((p) => /how you use nakama/i.test(p.title))).toBe(false);
 });
 
-it('the Voice row opens with the Voice Library line (shown by the daemon\'s word), then the voice and plan', async () => {
+it('the Voice row shows the Voice Library line and voice install, with tier offers hidden', async () => {
   const { VoiceLibraryNotice } = await import('../../../components/VoiceLibraryNotice.tsx');
   const { VoiceTierPanel } = await import('../../../components/VoiceTierPanel.tsx');
   const Panel = panelById('voice')!.Panel as () => any;
   const kids = [Panel().props.children].flat().filter(Boolean);
   const { Card } = await import('@nakama/kit');
   const { VoiceInstallPanel } = await import('../../../voice/install/VoiceInstallPanel.tsx');
-  expect(kids.map((k: any) => k.type)).toEqual([VoiceLibraryNotice, Card, VoiceTierPanel]);
+  expect(kids.map((k: any) => k.type)).toEqual([VoiceLibraryNotice, Card]);
+  expect(kids.some((k: any) => k.type === VoiceTierPanel)).toBe(false);
   expect(kids[1].props.children.type).toBe(VoiceInstallPanel);
 });
