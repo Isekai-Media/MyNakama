@@ -11,7 +11,7 @@
  * The fixture is a minimal copy of `session.test.ts`'s (kept apart from it): a terminal double whose screen
  * the test paints, and a record reader fed from a queue.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -54,7 +54,7 @@ async function fixture(canary: ConversationRecord[], canaryMs = 2_000) {
   const errors: string[] = [], queue: ConversationRecord[] = [];
   const screen = { text: IDLE };
   let landed: string | undefined, record!: (r: ConversationRecord) => void;
-  const terminal: ConversationTerminal & { start: ReturnType<typeof vi.fn>; write: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn>; resize: ReturnType<typeof vi.fn>; exited: boolean; snapshot: string } = {
+  const terminal: ConversationTerminal & { start: Mock; write: Mock; close: Mock; resize: Mock; exited: boolean; snapshot: string } = {
     pid: 101, snapshot: '', exited: false, cols: 120, rows: 24,
     start: vi.fn(async () => undefined), text: () => screen.text, write: vi.fn(), resize: vi.fn(),
     close: vi.fn(async () => { terminal.exited = true; }), lines: () => screen.text.split('\n'),

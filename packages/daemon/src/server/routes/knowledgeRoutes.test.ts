@@ -1,7 +1,7 @@
 /** The knowledge routes (the Nakama Knowledge Root contract; review 7d): the status, a path change whose mode is an
  *  enum and which never deletes the old root, and Reveal, which takes no path and opens the re-validated root with an
  *  argv array and no shell. */
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
 const log = vi.hoisted(() => ({ info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() }));
 vi.mock('../../core/logger.js', () => ({ logger: { ...log, child: () => log } }));
 import Fastify, { type FastifyInstance } from 'fastify';
@@ -28,7 +28,7 @@ beforeEach(async () => {
 });
 afterEach(async () => { await app?.close(); await rm(base, { recursive: true, force: true }); });
 
-async function setup(over: { opener?: ReturnType<typeof vi.fn> } = {}) {
+async function setup(over: { opener?: Mock } = {}) {
   const ctx: RootContext = { platform: process.platform, env: {}, homedir: join(base, 'home'), installDir: join(base, 'install'), dataDir: join(base, 'data'), documentsDir: async () => join(base, 'Docs'), driveKind: async () => 'fixed' };
   const holder = new KnowledgeRoot({ root, configured: null, isDefault: true, valid: true, flags: [], fallback: false }, ctx);
   let saved: KnowledgeSetting | undefined = { root: null, migratedAt: '2026-11-04T00:00:00.000Z' };

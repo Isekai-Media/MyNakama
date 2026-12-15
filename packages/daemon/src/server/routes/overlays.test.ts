@@ -2,7 +2,7 @@ import Fastify from 'fastify';
 import { mkdtemp, mkdir, writeFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { installLocalControlGuard } from '../localControl.js';
 import { OVERLAYS } from '@nakama/contracts/overlays';
 import { WS_OPEN_TYPES } from '../ws.js';
@@ -112,8 +112,8 @@ it('the test stage page is gone with the V1 library cut: /overlay/test-stage is 
 describe('NAKAMA_UI_DIST chooses the UI build the overlay serves', () => {
   const CHOSEN = '<!doctype html><title>Nakama snapshot</title><script src="/assets/snap.js"></script>';
   let chosen: string;
-  let warn: ReturnType<typeof vi.fn>;
-  let info: ReturnType<typeof vi.fn>;
+  let warn: Mock;
+  let info: Mock;
   const pick = async (override: string | undefined) => {
     const picked = Fastify();
     installLocalControlGuard(picked, { host: '127.0.0.1', port: 3737 });

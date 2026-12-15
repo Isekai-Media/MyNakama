@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,7 +26,7 @@ let ring: AlertRing;
 let chat: ChatStore;
 let personas: PersonaStore;
 let settings: SettingsStore;
-let published: ReturnType<typeof vi.fn>;
+let published: Mock;
 
 /** Exact JSON byte length, valid for both test doors, including a multibyte character. */
 function payload(bytes: number): string {

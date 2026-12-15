@@ -18,7 +18,7 @@
  * `task_started` and the receipt. A tool call is a `response_item` (`custom_tool_call` for `exec`, `function_call`
  * with a `namespace` for the rest) and its result a `…_output` row with the same `call_id`.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -119,7 +119,7 @@ async function fixture(over: { notes?: string | null; mcp?: () => Promise<string
     return false;
   };
   const watchers = new Set<(chunk: string) => void>();
-  const terminal: ConversationTerminal & { start: ReturnType<typeof vi.fn>; write: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn>; resize: ReturnType<typeof vi.fn>; exited: boolean; snapshot: string } = { pid: 101, snapshot: '', exited: false,
+  const terminal: ConversationTerminal & { start: Mock; write: Mock; close: Mock; resize: Mock; exited: boolean; snapshot: string } = { pid: 101, snapshot: '', exited: false,
     cols: 120, rows: 24,
     ...(over.noOutput ? {} : { onOutput: (listener: (chunk: string) => void) => { watchers.add(listener); return () => { watchers.delete(listener); }; } }),
     start: vi.fn(async () => undefined), text: () => screen.text, write: vi.fn(), resize: vi.fn(),

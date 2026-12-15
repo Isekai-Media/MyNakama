@@ -7,7 +7,7 @@
  * The terminal, the transcript reader and the key are doubles; the cache file is the real one, in a temp folder.
  * No Codex is launched. Record rows are in the live shape (see session.test.ts).
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -55,7 +55,7 @@ async function daemon() {
     let record!: (r: ConversationRecord) => void;
     // The screen the phrase reader reads: with `lines`, a turn gets a real SpokenStream.
     const screen = { lines: [] as string[] };
-    const terminal: ConversationTerminal & { start: ReturnType<typeof vi.fn>; write: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn>; exited: boolean } = {
+    const terminal: ConversationTerminal & { start: Mock; write: Mock; close: Mock; exited: boolean } = {
       pid: 101, snapshot: '', exited: false, start: vi.fn(async () => undefined), text: () => { const last = (terminal.write.mock.calls.at(-1)?.[0] ?? '\r') as string; return last === '\r' ? IDLE : held(last); }, write: vi.fn(), resize: vi.fn(),
       close: vi.fn(async () => { terminal.exited = true; }), lines: () => screen.lines };
     /** The CLI painted its screen: these are its lines now. */

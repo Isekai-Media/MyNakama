@@ -3,7 +3,7 @@
  * run serves its presenter held, and finishing the first run releases it in the same request, because `http.ts` hands
  * the profile service to the onboarding routes.
  */
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -26,7 +26,7 @@ const HEADERS = { host: '127.0.0.1:3749', 'content-type': 'application/json' };
 let app: FastifyInstance;
 let root: string;
 let ring: AlertRing;
-let presenterStart: ReturnType<typeof vi.fn>;
+let presenterStart: Mock;
 
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'nakama-hold-release-'));

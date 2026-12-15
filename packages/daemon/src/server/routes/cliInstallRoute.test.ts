@@ -1,6 +1,6 @@
 /** Choosing which install of a CLI Nakama runs: one of the detected ones, else PATH order. Codex has no pick: it shows
  *  and runs its newest copy. */
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,7 @@ import { ownCliChoice, shownBrain } from '@nakama/contracts/cli';
 
 const FRESH = '/fresh/claude', STALE = '/stale/claude';
 const OLD_CODEX = '/npm/codex', NEW_CODEX = '/programs/codex';
-let dir: string, app: FastifyInstance, settings: SettingsStore, swap: ReturnType<typeof vi.fn>;
+let dir: string, app: FastifyInstance, settings: SettingsStore, swap: Mock;
 
 beforeEach(async () => {
   vi.clearAllMocks();

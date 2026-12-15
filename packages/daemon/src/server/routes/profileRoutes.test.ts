@@ -1,5 +1,5 @@
 /** The profile's daemon surface: read it with every module's state, switch it live. */
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ import { registerProfileModules } from '../../settings/profileModules.js';
 import { ProfileService } from '../../settings/profileService.js';
 import { EventBus } from '../../core/eventBus.js';
 
-let dir: string, app: FastifyInstance, settings: SettingsStore, sb: { start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> };
+let dir: string, app: FastifyInstance, settings: SettingsStore, sb: { start: Mock; stop: Mock };
 
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'nakama-profile-routes-'));

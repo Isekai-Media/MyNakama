@@ -1,5 +1,5 @@
 /** A step of the scene that fails does not keep the companion off the stage. */
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const h = vi.hoisted(() => ({ apply: vi.fn(), worlds: vi.fn() }));
 vi.mock('../api/species.ts', () => ({ getSpecies: async () => { throw new Error('offline'); } }));
 vi.mock('../api/avatar.ts', () => ({
@@ -18,6 +18,7 @@ beforeEach(() => {
   h.apply.mockReset().mockResolvedValue(undefined);
   h.worlds.mockReset().mockResolvedValue({ worlds: [] });
 });
+afterEach(() => { warn.mockRestore(); });
 
 it('an unreadable world list still places the props, and nothing is on stage', async () => {
   h.worlds.mockRejectedValue(new Error('avatar worlds 500'));

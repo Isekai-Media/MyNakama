@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { mkdtemp, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -36,7 +36,7 @@ describe('PersonaLifecycle transcript — a vanished sessions folder never crash
   const onUncaught = (err: unknown) => uncaught.push(err);
   // The warns these tests provoke are asserted here, never printed: a printed
   // `{ err }` stack reads as a failure in a gate's raw output.
-  let warn: ReturnType<typeof vi.spyOn>;
+  let warn: MockInstance;
   const warnedWith = (msg: string, code: RegExp) =>
     warn.mock.calls.some(([obj, text]) => text === msg && code.test(String((obj as { err?: Error }).err?.message)));
 
