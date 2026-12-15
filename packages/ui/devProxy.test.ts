@@ -13,6 +13,10 @@ it('quiets only the expected socket abort, keeping upstream and other errors vis
   expect(error).toHaveBeenCalledTimes(2);
 });
 it('lets avatar HTTP navigation fall through with its URL unchanged', () => {
-  const request = { url: '/avatar?tab=studio' } as Parameters<NonNullable<typeof avatarHttpBypass>>[0];
+  const request = { url: '/avatar?tab=studio', headers: {} } as Parameters<NonNullable<typeof avatarHttpBypass>>[0];
   expect(avatarHttpBypass!(request, {} as never, {})).toBe(request.url);
+});
+it('leaves an avatar WebSocket upgrade to the proxy, which calls bypass on upgrades too', () => {
+  const upgrade = { url: '/avatar', headers: { upgrade: 'websocket' } } as Parameters<NonNullable<typeof avatarHttpBypass>>[0];
+  expect(avatarHttpBypass!(upgrade, undefined as never, {})).toBeUndefined();
 });

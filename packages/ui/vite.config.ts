@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defaultClientConditions, defaultServerConditions, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { avatarHttpBypass, devProxyLogger } from './devProxy.ts';
@@ -10,8 +10,8 @@ const SCRIPT_ASSET = /\.m?js$/i;
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // The contracts package is read from its source, so the UI never builds or tests against a stale build of it.
-  resolve: { conditions: ['nakama-source'] },
-  ssr: { resolve: { conditions: ['nakama-source'] } },
+  resolve: { conditions: ['nakama-source', ...defaultClientConditions] },
+  ssr: { resolve: { conditions: ['nakama-source', ...defaultServerConditions] } },
   clearScreen: false,
   customLogger: devProxyLogger(),
   server: {
@@ -50,7 +50,7 @@ export default defineConfig({
       '/avatar': {
         target: `ws://127.0.0.1:${DAEMON_PORT}`,
         ws: true,
-        // Vite calls bypass for HTTP only; upgrades still reach the avatar WS.
+        // Page navigation is served here; the bypass passes WebSocket upgrades on to the avatar WS.
         bypass: avatarHttpBypass,
       },
     },

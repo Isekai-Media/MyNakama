@@ -1,6 +1,6 @@
 /** The companion-CLI picker's daemon surface: detected CLIs, a token-free re-detect, and a
  *  choice that is saved only when it is usable. Fakes only: Fastify inject, a temp settings dir. */
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ import { CompanionCliDetector } from '../../cli/companion.js';
 import { ConversationCatalog } from '../../cli/conversationCatalog.js';
 
 let resolved: boolean;
-let dir: string, app: FastifyInstance, settings: SettingsStore, probe: ReturnType<typeof vi.fn>;
+let dir: string, app: FastifyInstance, settings: SettingsStore, probe: Mock;
 
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'nakama-companion-cli-'));

@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+import { defaultServerConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /**
@@ -26,10 +27,10 @@ const WORKERS = Math.max(2, Math.min(8, Math.floor(availableParallelism() / 4)))
 // Tests read the contracts package from its source, so they never run against a stale build of it.
 export default defineConfig({
   resolve: { conditions: ['nakama-source'] },
-  ssr: { resolve: { conditions: ['nakama-source'] } },
+  ssr: { resolve: { conditions: ['nakama-source', ...defaultServerConditions] } },
   test: {
     pool: 'forks',
-    poolOptions: { forks: { minForks: 1, maxForks: WORKERS } },
+    maxWorkers: WORKERS,
     testTimeout: 30_000,
     hookTimeout: 60_000,
   },

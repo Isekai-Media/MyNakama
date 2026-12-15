@@ -1,6 +1,6 @@
 /** The five first-screen settings over HTTP: saved through PUT /api/settings, reset by their own
  *  route, and each change published as `companion.prefs` for whoever acts on it. */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,7 @@ import type { DaemonEvent } from '../../core/events.js';
 /** A connected body between stops (or not yet reported): no level lit. */
 const NO_LEVEL = { level: null, connected: true } as const;
 
-let dir: string, app: FastifyInstance, settings: SettingsStore, events: DaemonEvent[], applySb: ReturnType<typeof vi.fn>;
+let dir: string, app: FastifyInstance, settings: SettingsStore, events: DaemonEvent[], applySb: Mock;
 let bus: EventBus, session: SessionEnergy, distance: SessionDistance, body: { connected: boolean }, asked: string[];
 
 beforeEach(async () => {
